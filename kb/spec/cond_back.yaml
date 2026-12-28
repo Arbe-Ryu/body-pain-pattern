@@ -1,0 +1,100 @@
+- id: lumbar_radiculopathy
+  ko: 요추 추간판탈출증 등 신경근병증(좌골신경통)
+  en: Lumbar radiculopathy (disc herniation / sciatica)
+  icd10: [M51, M54]
+  spec: [정형외과, 신경외과, 재활의학과]
+  urg: within_days
+  urg_c: []
+  tier: C
+  reg:
+    - [back_lumbar, primary, [C1]]
+    - [leg_posterior_radiating, primary, [C2]]
+  refer:
+    - [leg_posterior_radiating, [C2]]
+  qual:
+    - [electric, [C2]]
+    - [burning, [C2]]
+  pain:
+    - ["허리통증과 함께 다리로 퍼지는 통증(방사통)이 흔하며 전기가 오는 듯하거나 타는 듯한 양상으로 묘사됨", [C1, C2]]
+  sym:
+    - [radiation_leg, 다리로 퍼지는 통증, [C2]]
+  red:
+    - ["다리 힘 빠짐이 진행하거나 안장 부위 감각 이상·배뇨/배변 이상이 있으면 응급 규칙 우선", [], [RF-CAUDA-EQUINA]]
+  tests: ["신경학적 진찰(근력·감각·반사·하지직거상검사)", "MRI(의료진 판단)"]
+  src: [31788391]
+  C:
+    C1: {s: "31788391", l: "Introduction", v: "리뷰(2019)", t: "환자는 흔히 방사통과 연관된 허리통증을 호소", k: "Patients commonly present with back pain that is associated with their radiculopathy"}
+    C2: {s: "31788391", l: "Introduction", v: "리뷰(2019)", t: "신경근병증은 다리로 퍼지는 통증이며 전기·작열감 등으로 묘사됨", k: "radiculopathy describes pain that radiates down the legs"}
+    C3: {s: "31788391", l: "Review", v: "리뷰(2019)", t: "신경근병증 평가에 선호되는 영상은 조영 없는 요추 MRI", k: "The optimal imaging modality for the evaluation of radiculopathy is MRI of the lumbar spine without contrast"}
+  open: ["하지직거상검사 민감도/특이도는 미확인", "방사 분절(L4/L5/S1) 매핑은 근거 미확보 — 단일 영역으로만 표현"]
+- id: cauda_equina_syndrome
+  ko: 마미증후군
+  en: Cauda equina syndrome
+  icd10: [G83]
+  spec: [신경외과, 정형외과, 응급의학과]
+  urg: emergency
+  urg_c: [C1, C2]
+  tier: B
+  reg:
+    - [back_lumbar, possible, []]
+    - [perineum_saddle, primary, [C2]]
+    - [leg_posterior_radiating, possible, [C3]]
+  pain:
+    - ["허리·다리 통증에 더해 항문·회음부(안장 부위) 감각 이상과 배뇨/배변 기능 이상 — 문헌의 공통 경고 소견", [C2, C3]]
+  sym:
+    - [saddle_anesthesia, 안장 부위 감각 이상, [C2]]
+    - [bladder_bowel_dysfunction, 배뇨·배변 기능 이상, [C2]]
+    - [radiation_leg, 좌골신경통성 다리 통증, [C3]]
+    - [limb_weakness, 새로 생긴 다리 근력 저하, [C3]]
+  red:
+    - ["안장 부위 감각 이상 또는 배뇨/배변 이상 → 즉시 응급(긴급 MRI 필요)", [C1, C2], [RF-CAUDA-EQUINA]]
+  tests: ["긴급 MRI(의료진 판단)", "배뇨 후 잔뇨량 측정"]
+  src: [40000448, 28637110, 35180641]
+  C:
+    C1: {s: "40000448", l: "BACKGROUND", v: "체계적 고찰(2025, 국제 지침 비교)", t: "마미증후군은 영상상 척수 압박과 연관된 응급 임상증후군이며 신속한 인지·치료가 핵심", k: "is an emergency clinical syndrome"}
+    C2: {s: "40000448", l: "RESULTS", v: "체계적 고찰(2025)", t: "검토한 지침 모두 적색경보에 회음부/안장 감각 이상과 방광·장 기능 이상을 포함했고, 경보 소견 시 긴급 MRI를 권고", k: "Red flags included in all papers were perianal/perineal/saddle sensory disturbance and bladder or bowel dysfunction"}
+    C3: {s: "40000448", l: "RESULTS", v: "체계적 고찰(2025)", t: "9편 중 8편이 방사통/좌골신경통, 5편이 새 운동 약화를 포함", k: "8/9 papers included radicular/sciatic pain, 5/9 included new motor weakness"}
+    C4: {s: "28637110", l: "초록", v: "체계적 고찰(2017)", t: "지침의 '적색경보' 증상 상당수는 이미 되돌릴 수 없는 후기 증상이며, 진짜 적색경보는 32%라는 분석 — 조기 위험 환자 의뢰 강조", k: "Only 32% of the symptoms/signs were true"}
+  open: ["★ 직장수지검사(DRE) 항문긴장도는 위음성 위험이 높아 단독 배제에 쓰면 안 됨(PMID 35180641 결론) — 앱은 DRE를 안내하지 않음", "‘조기(불완전) 마미증후군’ 증상 구분은 의료진 검토 필요", "C4 anchor 검증 결과 확인"]
+- id: nonspecific_low_back_pain
+  ko: 비특이적 요통(근골격계 요통)
+  en: Non-specific low back pain
+  icd10: [M54]
+  spec: [정형외과, 재활의학과, 가정의학과]
+  urg: routine
+  urg_c: []
+  tier: D
+  reg:
+    - [back_lumbar, primary, []]
+    - [back_sacral_buttock, possible, []]
+  pain:
+    - ["위험 신호(적색경보)가 없는 요통은 평가 후 위험도에 따라 계층화하여 관리", [C1]]
+  sym: []
+  red:
+    - ["적색경보·경고 증상(발열, 암 병력, 진행하는 신경학적 증상 등)을 먼저 확인", [C1], [RF-CAUDA-EQUINA]]
+  tests: ["문진으로 경고 증상 확인"]
+  src: [38407016, 28192789]
+  C:
+    C1: {s: "38407016", l: "RESULTS", v: "네덜란드 물리치료 지침(2024)", t: "포괄적 평가에는 경고 증상·적색경보 확인이 포함되고, 환자를 위험도별 치료 프로필로 분류", k: "including the identification of alarm symptoms and red flags"}
+  open: ["★ 증상 기술(통증 양상·위치) 근거 없음 — 매핑 unverified", "ACP 2017(28192789)은 비약물/약물 치료 권고 — 증상 문장 없음", "구체적 적색경보 목록·민감도는 미확인(NICE/Cochrane 등 추가 필요)"]
+- id: osteoporotic_vertebral_compression_fracture
+  ko: 척추 압박골절(골다공증성)
+  en: Vertebral compression fracture
+  icd10: [M80, M48]
+  spec: [정형외과, 신경외과, 내분비내과]
+  urg: within_days
+  urg_c: []
+  tier: D
+  reg:
+    - [back_lumbar, possible, []]
+  pain:
+    - ["척추 압박골절의 원인은 외상·골다공증·종양 침윤 등이며 골다공증성이 가장 흔함", [C1, C2]]
+  sym: []
+  red:
+    - ["외상 병력·밤에 심해지는 통증·체중감소·신경학적 증상은 정밀 평가 필요(근거 확인 필요)", [], []]
+  tests: ["영상(X선/MRI 등)은 의료진 판단"]
+  src: [37236738, 39894268]
+  C:
+    C1: {s: "37236738", l: "초록", v: "ACR Appropriateness Criteria(2022)", t: "압박골절은 외상·골다공증·종양 등 다양한 원인; 골다공증성이 가장 흔함", k: "can have a variety of etiologies, including trauma, osteoporosis, or neoplastic infiltration"}
+    C2: {s: "37236738", l: "초록", v: "ACR Appropriateness Criteria(2022)", t: "골다공증 관련 골절이 압박골절의 가장 흔한 원인", k: "Osteoporosis related fractures are the most common cause of VCFs"}
+  open: ["★ 증상(급성 심한 등통증·체위 변화 악화 등) 근거 미확보", "NASS 2025 요약은 초록만 — 본문 확인 필요", "통증 위치는 흉요추 이행부 가능성 — 근거 없음"]

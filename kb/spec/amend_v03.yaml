@@ -1,0 +1,253 @@
+# v3 보강층: 출처 문장이 없던 영역·증상·레드플래그 매핑(unverified)을 새 출처 문장으로 연결. 원본 spec 보존, apply_amend 로 덧씌움.
+# 규칙: 문장(k)은 출처 원문 그대로(gen.py 가 PubMed 초록/PMC 본문에서 대조). '위치 미특정' 문장으로 연결한 매핑은 t 에 명시.
+- id: gout_acute_flare
+  C:
+    C10: {s: "37491293", l: "Introduction", v: "체계적 고찰(2023)", t: "통풍은 간헐적 급성 발작으로 시작하며 주로 하지, 특히 엄지발가락 관절(제1중족지관절)을 침범", k: "typically affecting the lower extremities, especially the first metatarsophalangeal joint of the foot"}
+    C11: {s: "36079783", l: "Introduction", v: "리뷰(2022)", t: "제1중족지관절·무릎·손가락 주변의 요산염 결정 침착이 통풍의 임상 징후", k: "MSU crystal deposition in and around the first metatarsophalangeal joint, knee, and fingers represents a clinical sign of gout"}
+    C12: {s: "28748116", l: "Clinical features", v: "리뷰(2017)", t: "급성 통풍 발작은 보통 한 관절에 생겨 수 시간 안에 정점에 이르며 발적·열감·압통·부종·기능 저하를 보임", k: "cardinal signs of inflammation including redness, hotness, tenderness, swelling and loss of function"}
+    C13: {s: "28748116", l: "Clinical features", v: "리뷰(2017)", t: "무릎·발목 같은 큰 관절에서는 피부 징후(발적)가 드물지만 붓기와 통증은 심할 수 있음", k: "In large joints such as knees and ankles, skin signs are infrequent, but swelling and pain can be intense"}
+  link_reg: {foot_forefoot_toes: [C10, C11], knee: [C11, C13], ankle: [C13]}
+  layer_reg: {foot_forefoot_toes: msk, knee: msk, ankle: msk}
+  link_sym: {joint_swelling: [C12, C13], joint_redness_warmth: [C12]}
+  add_src: [37491293, 36079783, 28748116]
+  drop_open: ["★ 호발 부위(엄지발가락 등)"]
+  add_open: ["v3: 호발 부위(제1중족지관절·무릎·발목) 근거 연결(C10–C13). 큰 관절은 발적이 드물다는 문장(C13) — 앱이 '발적 없음'을 통풍 가능성 하향 근거로 쓰지 않도록 의사 확인"]
+- id: deep_vein_thrombosis
+  C:
+    C6: {s: "27699156", l: "Diagnosis", v: "한국 진료지침(대한혈관외과학회 2016)", t: "급성 DVT의 부종·통증·홍반은 비특이적이며 무증상인 경우도 많음", k: "symptoms of acute DVT, including edema, pain, and erythema, are non-specific"}
+    C7: {s: "27699156", l: "Diagnosis", v: "한국 진료지침(대한혈관외과학회 2016)", t: "혈전은 종아리(원위)·대퇴슬와·장골대퇴 세 형태가 있고 근위부로 갈수록 증상이 심해지는 경향", k: "isolated calf vein (distal), femoropopliteal, and iliofemoral thrombosis, and symptoms tend to be more severe as thrombosis extends more proximally"}
+    C8: {s: "22287864", l: "Clinical presentation", v: "리뷰(2011)", t: "증상이 있는 근위부 DVT는 다리 통증·종아리 압통·다리 부종으로 나타날 수 있음", k: "Symptomatic patients with proximal DVT may present with lower extremity pain, calf tenderness, and lower extremity swelling"}
+    C9: {s: "37680629", l: "초록", v: "리뷰(2023)", t: "DVT는 임상적으로 하지의 부종과 통증으로 나타남", k: "clinically manifests as swelling and pain in the lower limbs"}
+  link_reg: {thigh: [C7]}
+  layer_reg: {thigh: organ, lower_leg_calf: organ}
+  link_sym: {limb_swelling: [C6, C8, C9], calf_tenderness: [C8]}
+  add_src: [27699156, 22287864, 37680629]
+  drop_open: ["limb_swelling·calf_tenderness 증상은 여전히 직접 근거 문장 없음"]
+  add_open: ["v3: 부종·종아리 압통 근거 연결(C6, C8, C9). 단 한국 지침은 증상이 비특이적(C6)이라고 명시 — 증상만으로 DVT 판단 금지"]
+- id: RF-LEG-DVT
+  C:
+    C3: {s: "22287864", l: "Clinical presentation", v: "리뷰(2011)", t: "증상이 있는 근위부 DVT는 다리 통증·종아리 압통·다리 부종으로 나타날 수 있음", k: "Symptomatic patients with proximal DVT may present with lower extremity pain, calf tenderness, and lower extremity swelling"}
+    C4: {s: "27699156", l: "Diagnosis", v: "한국 진료지침(2016)", t: "DVT 증상(부종·통증·홍반)은 비특이적", k: "symptoms of acute DVT, including edema, pain, and erythema, are non-specific"}
+  trigger_claims: {T1: [C3, C4]}
+  add_src: [22287864, 27699156]
+  drop_open: ["★ 부종·통증과 DVT의 직접 근거 문장 미확보"]
+  add_open: ["v3: T1(다리 부종) 근거 연결(C3·C4). 비특이성(C4) 때문에 과다 경보 가능 — 임계·문구는 의사 확정"]
+- id: achilles_tendinopathy
+  C:
+    C3: {s: "37681821", l: "Clinical presentation", v: "리뷰(2023)", t: "통증은 대개 힘줄이 발뒤꿈치뼈에 붙는 곳보다 2–6 cm 위에서 보고됨", k: "Clinically, pain is, generally, reported at 2 to 6 cm above the tendon insertion into the calcaneus"}
+    C4: {s: "32117532", l: "Diagnosis", v: "리뷰(2020, 아킬레스건 파열)", t: "급성 파열 환자는 '툭' 소리를 듣거나 발목 뒤를 차인 느낌을 흔히 묘사", k: "heard a popping sound in the back of the leg in dorsiflexion of the ankle"}
+  link_reg: {ankle: [C3]}
+  layer_reg: {ankle: msk, lower_leg_calf: msk}
+  link_red: {0: [C4]}
+  add_src: [37681821, 32117532]
+  add_open: ["v3: 발목(힘줄 부착부 위 2–6 cm) 근거 연결(C3). 종아리(lower_leg_calf) 매핑은 여전히 출처 문장 없음"]
+- id: achilles_tendon_rupture
+  C:
+    C3: {s: "32117532", l: "Diagnosis", v: "리뷰(2020)", t: "급성 파열 시 다리 뒤에서 '툭' 소리를 듣거나 발목 뒤를 차인 느낌을 흔히 묘사", k: "heard a popping sound in the back of the leg in dorsiflexion of the ankle or had the feeling of being kicked in the back of the ankle"}
+    C4: {s: "33467310", l: "Clinical presentation", v: "리뷰(2020)", t: "다칠 때 종아리(하퇴) 뒤를 차인 느낌, 또는 발뒤꿈치에서 '툭'·힘 빠짐을 호소", k: "they had been kicked in the posterior aspect of the lower leg or complain of a popping or giving way sensation in their heel after pushing off"}
+    C5: {s: "33467310", l: "Clinical presentation", v: "리뷰(2020)", t: "첫 진료에서 최대 25%가 진단을 놓칠 수 있음", k: "The correct diagnosis of ATR may be missed in up to 25% of patients at initial presentation"}
+    C6: {s: "33467310", l: "Clinical presentation", v: "리뷰(2020)", t: "만져지는 힘줄 틈은 대개 부착부에서 2–6 cm 위", k: "a palpable gap may be felt along the course of the tendon, most frequently 2 to 6 cm proximal to the insertion of the tendon"}
+  link_reg: {ankle: [C3, C6], lower_leg_calf: [C4]}
+  layer_reg: {ankle: msk, lower_leg_calf: msk}
+  link_sym: {popping_sensation: [C3, C4]}
+  add_src: [32117532, 33467310]
+  add_open: ["v3: 영역·'툭' 증상 근거 연결. 레드플래그 '치료 지연→재파열' 문구는 여전히 직접 근거 없음 — 대신 '첫 진료에서 25% 놓침'(C5)만 확인"]
+- id: acute_cholecystitis
+  C:
+    C6: {s: "39064469", l: "Diagnosis", v: "리뷰(2024)", t: "급성 담낭염은 우측 늑하부 또는 명치에 국한된 통증·압통과 발열 등 전신 염증 반응이 있으면 의심", k: "pain and tenderness localized to the right hypochondrium or epigastrium"}
+    C7: {s: "26468310", l: "초록", v: "리뷰(2015, 급성 담관염)", t: "급성 세균성 담관염은 생명을 위협할 수 있으며 발열·복통·황달(샤르코 3징후)이 특징", k: "often characterized by fever, abdominal pain, and jaundice (Charcot's triad)"}
+  link_reg: {abd9_epigastric: [C6]}
+  layer_reg: {abd9_epigastric: organ, abd9_right_hypochondriac: organ}
+  link_red: {0: [C7]}
+  add_src: [39064469, 26468310]
+- id: gallstone_biliary_colic
+  C:
+    C5: {s: "24497751", l: "Clinical presentation", v: "리뷰(2013)", t: "증상 있는 담석은 우측 상복부 또는 명치 통증의 반복 발작으로 가장 흔히 나타남", k: "recurrent episodes of right-upper-quadrant or epigastric pain"}
+    C6: {s: "42983363", l: "Introduction", v: "체계적 고찰(2026)", t: "담도 산통은 전형적으로 우상복부 또는 명치의 삽화성 통증이며 오심·구토 동반", k: "Biliary colic typically manifests as episodic right upper quadrant or epigastric pain"}
+    C7: {s: "42983363", l: "Introduction", v: "체계적 고찰(2026)", t: "통증은 등 또는 오른쪽 어깨로 뻗칠 수 있음", k: "with pain that may radiate to the back or right shoulder"}
+    C8: {s: "34366622", l: "Clinical presentation", v: "리뷰(2021)", t: "담도 통증은 같은 쪽 견갑골로 전형적으로 뻗침", k: "This pain has a typical irradiation to the ipsilateral scapula"}
+  link_reg: {abd9_right_hypochondriac: [C5, C6], abd9_epigastric: [C5, C6]}
+  layer_reg: {abd9_right_hypochondriac: organ, abd9_epigastric: organ}
+  add_refer:
+    - [shoulder, [C7]]
+    - [chest_upper_back, [C8]]
+  add_sym:
+    - [radiation_shoulder, 오른쪽 어깨로 뻗치는 통증, [C7]]
+  add_src: [24497751, 42983363, 34366622]
+- id: endometriosis
+  C:
+    C3: {s: "30254991", l: "Diagnosis", v: "대한자궁내막증학회 지침(2018), grade D", t: "월경통·비주기성 골반통·성교통·불임·피로가 있으면 자궁내막증을 의심", k: "dysmenorrhea, non-cyclic pelvic pain, dyspareunia, infertility and fatigue"}
+    C4: {s: "30254991", l: "Diagnosis", v: "대한자궁내막증학회 지침(2018), grade D", t: "주기적인 배변통·배뇨통·혈뇨·직장출혈, 가임기 어깨 통증 같은 비부인과 증상도 의심 단서", k: "dyschezia, dysuria, hematuria and rectal bleeding, and shoulder pain in reproductive age"}
+  link_reg: {abd9_hypogastric: [C3]}
+  layer_reg: {abd9_hypogastric: organ}
+  add_sym:
+    - [dyspareunia, 성교통, [C3]]
+  add_refer:
+    - [shoulder, [C4]]
+  add_src: [30254991]
+  add_open: ["v3: '골반통'(C3)을 하복부(abd9_hypogastric) 영역에 연결 — 골반과 하복부 영역 대응은 해부학자 확인 필요", "한국 지침의 증상 권고는 grade D(전문가 의견 수준)"]
+- id: primary_dysmenorrhea
+  C:
+    C3: {s: "32559803", l: "Introduction", v: "리뷰(2020)", t: "원발성 월경통은 월경 직전·중에 치골 위(하복부)의 쥐어짜는 통증이 허리·허벅지로 뻗치는 것으로 정의", k: "Primary dysmenorrhea is defined as colic pain in the suprapubic region with irradiation to the lumbar and thighs"}
+    C4: {s: "20184717", l: "Dysmenorrhea", v: "리뷰(2010)", t: "이차성 월경통은 자궁내막증 같은 골반 질환과 연관된 월경통", k: "Secondary dysmenorrhea is painful menstruation associated with a pelvic pathology like endometriosis"}
+    C5: {s: "20184717", l: "Dysmenorrhea", v: "리뷰(2010)", t: "이차성 월경통 진단에는 골반 진찰·초음파·복강경 등 추가 검사가 필요", k: "Diagnosis of secondary dysmenorrhea requires further investigation including a pelvic exam"}
+  link_reg: {abd9_hypogastric: [C3]}
+  layer_reg: {abd9_hypogastric: organ}
+  add_qual:
+    - [colicky, [C3]]
+  add_refer:
+    - [back_lumbar, [C3]]
+    - [thigh, [C3]]
+  link_red: {0: [C4, C5]}
+  add_src: [32559803, 20184717]
+  add_open: ["v3: 레드플래그 문구의 '새로 생기거나 갑자기 악화' 조건 자체는 출처 문장 없음 — 이차성 정의·추가검사 필요성(C4·C5)만 확인"]
+- id: irritable_bowel_syndrome
+  C:
+    C3: {s: "29605976", l: "Introduction", v: "대한소화기기능성질환·운동학회 한국 IBS 지침(2017 개정)", t: "IBS의 특징은 배변 습관 변화를 동반한 반복성 복통(복통 부위는 특정되지 않음)", k: "The hallmark of IBS is recurrent abdominal pain accompanying a change in bowel habits"}
+    C4: {s: "29605976", l: "Diagnosis", v: "한국 IBS 지침(2017 개정)", t: "설명되지 않는 체중 감소·혈변·빈혈·최근 배변 습관 변화 같은 경보 징후가 있으면 다른 질환을 먼저 고려", k: "unexplained weight loss, blood in the stool, anemia, and a recent change in bowel habits"}
+  link_reg: {abd_diffuse: [C3]}
+  layer_reg: {abd_diffuse: organ}
+  link_sym: {bowel_habit_change: [C3]}
+  link_red: {0: [C4]}
+  add_src: [29605976]
+  add_open: ["v3: C3은 복통 '부위 미특정' 문장 — abd_diffuse(복부 전체/위치 불분명) 연결은 이 의미로만 사용"]
+- id: nonspecific_low_back_pain
+  C:
+    C4: {s: "38407016", l: "Definition", v: "진료지침(2024)", t: "허리통증은 한쪽 또는 양쪽 엉덩이·다리 통증을 동반할 수 있음", k: "LBP may be accompanied by pain into one or both buttocks and/or legs"}
+  link_reg: {back_sacral_buttock: [C4]}
+  layer_reg: {back_lumbar: msk, back_sacral_buttock: msk}
+- id: cauda_equina_syndrome
+  C:
+    C5: {s: "37141301", l: "Introduction", v: "체계적 고찰(2023)", t: "마미증후군의 흔한 증상·징후: 허리통증, 방광·장 기능 장애, 하지 근력 약화, 안장 부위 감각 저하", k: "Common symptoms and signs of CES include lower back pain, bladder and bowel dysfunction, motor weakness of the lower limbs, and saddle anaesthesia"}
+  link_reg: {back_lumbar: [C5]}
+  layer_reg: {back_lumbar: msk}
+  add_src: [37141301]
+- id: lumbar_radiculopathy
+  C:
+    C4: {s: "37141301", l: "Introduction", v: "체계적 고찰(2023, 마미증후군)", t: "마미증후군의 흔한 증상: 허리통증, 방광·장 기능 장애, 하지 근력 약화, 안장 부위 감각 저하", k: "Common symptoms and signs of CES include lower back pain, bladder and bowel dysfunction, motor weakness of the lower limbs, and saddle anaesthesia"}
+  link_red: {0: [C4]}
+  add_src: [37141301]
+- id: adnexal_torsion
+  C:
+    C4: {s: "26985329", l: "초록", v: "리뷰(2016)", t: "부인과 급성 골반통의 원인 중 난소 염전은 외과적 응급", k: "ovarian torsion represents a surgical emergency"}
+    C5: {s: "35751675", l: "Results", v: "체계적 고찰(2023, 소아·청소년)", t: "병변 쪽은 오른쪽 54.6%, 왼쪽 43.3%, 양측 2.1%(97례)", k: "involvement of the right ovary in 53 cases (54.6%), while the left side was involved in 42 patients (43.3%)"}
+  link_reg: {abd9_hypogastric: [C4], abd9_right_iliac: [C5], abd9_left_iliac: [C5]}
+  layer_reg: {abd9_hypogastric: organ, abd9_right_iliac: organ, abd9_left_iliac: organ}
+  add_src: [26985329, 35751675]
+  add_open: ["v3: 좌우 비율(C5)은 소아·청소년 자료 — 성인 비율 미확인. 우측 우세는 충수염과 감별 필요(추론층 참고)"]
+- id: acute_pyelonephritis
+  C:
+    C4: {s: "29637759", l: "Introduction", v: "대한감염학회 등 한국 지침(2018)", t: "급성 신우신염(상부 요로감염)은 배뇨통·발열·오한·옆구리 통증·오심·구토로 나타남", k: "manifest as pain during urination, fever, chills, flank pain, nausea, and vomiting"}
+    C5: {s: "41597508", l: "Definition", v: "리뷰(2026)", t: "급성 신우신염은 발열(≥38 °C)과 옆구리 통증 또는 늑골척추각 압통, 농뇨·세균뇨로 정의", k: "flank pain or costovertebral angle tenderness, and laboratory evidence of pyuria and bacteriuria"}
+  link_reg: {abd9_right_lumbar: [C4, C5], abd9_left_lumbar: [C4, C5], back_lumbar: [C5]}
+  layer_reg: {abd9_right_lumbar: organ, abd9_left_lumbar: organ, back_lumbar: organ}
+  link_sym: {dysuria: [C4], fever: [C4]}
+  add_src: [41597508]
+  add_open: ["v3: '옆구리'는 좌우 구분 없는 문장 — 앱은 사용자가 표시한 쪽을 사용. 늑골척추각(C5)은 허리 영역 후방에 대응(해부학자 확인)"]
+- id: acute_cystitis
+  C:
+    C5: {s: "32071440", l: "Introduction", v: "리뷰(2020)", t: "방광에 국한된 감염(방광염)은 빈뇨·절박뇨·배뇨통·치골 위 압통 같은 전형적 요로감염 증상을 일으킴", k: "result in the classic urinary tract infection (UTI) symptoms, such as urinary frequency, urinary urgency, dysuria, and suprapubic tenderness"}
+    C6: {s: "29637759", l: "Introduction", v: "한국 지침(2018)", t: "상부 요로감염(신우신염)은 발열·오한·옆구리 통증 등으로 나타남 → 방광염 증상에 이것이 더해지면 상부 감염 가능성", k: "Acute pyelonephritis or upper UTIs are kidney infections that manifest as pain during urination, fever, chills, flank pain"}
+  link_reg: {abd9_hypogastric: [C5]}
+  layer_reg: {abd9_hypogastric: organ}
+  link_red: {0: [C6]}
+  add_src: [32071440]
+- id: acute_coronary_syndrome
+  C:
+    C12: {s: "29922097", l: "Sex differences", v: "리뷰(2018)", t: "남성은 왼쪽 가슴통증이 왼어깨·턱으로 뻗치는 전형적 양상을, 여성은 오른쪽 가슴·목·어깨 통증 같은 비전형 양상을 더 흔히 보인다는 보고", k: "men who experience typical left-sided chest pain radiating to the left shoulder and jaw"}
+  link_reg: {chest_left: [C12]}
+  layer_reg: {chest_left: organ, chest_retrosternal: organ}
+  add_src: [29922097]
+  drop_open: ["ACS의 '왼쪽 가슴' 영역 근거 미확보"]
+  add_open: ["v3: 왼쪽 가슴 근거(C12)는 '남성 전형' 문장 — 여성은 비전형 부위가 더 흔하다는 같은 문장의 앞부분 때문에 영역만으로 ACS 가능성을 낮추면 안 됨"]
+- id: temporomandibular_disorder
+  C:
+    C3: {s: "36760766", l: "Diagnosis", v: "문헌 고찰(2023)", t: "병력에서 턱·관자놀이·귀 또는 귀 앞 통증을 호소할 수 있음", k: "The patient's history may include pain in the jaw, temple, ear, or in front of the ear"}
+  link_reg: {ear: [C3]}
+  layer_reg: {face_jaw: msk, ear: msk}
+  add_refer:
+    - [head_temporal, [C3]]
+- id: urolithiasis_renal_colic
+  C:
+    C5: {s: "22857835", l: "Clinical presentation", v: "리뷰(2012, 소아 요로결석)", t: "성인의 전형적 양상은 갑작스럽고 심한 옆구리 통증이 사타구니로 뻗치는 것", k: "The classic adult presentation of acute, severe flank pain, which radiates to the groin"}
+    C6: {s: "37565942", l: "Complications", v: "리뷰(2023)", t: "신장결석의 합병증에는 감염과 폐색성 신병증에 의한 급성 신손상이 있음", k: "The complications of nephrolithiasis include infection and acute kidney injury from obstructive nephropathy"}
+  link_reg: {abd9_right_lumbar: [C5], abd9_left_lumbar: [C5]}
+  layer_reg: {abd9_right_lumbar: organ, abd9_left_lumbar: organ}
+  add_refer:
+    - [groin, [C5]]
+  link_red: {0: [C6]}
+  add_src: [22857835]
+  add_open: ["v3: 레드플래그(발열·무뇨) 연결은 '합병증=감염·폐색성 신손상'(C6) 수준 — '응급' 등급 자체는 의사 확정", "back_lumbar 매핑은 여전히 출처 문장 없음"]
+- id: subarachnoid_hemorrhage
+  C:
+    C7: {s: "29526058", l: "Diagnosis", v: "한국 진료지침(2018), LOE III, GOR B", t: "목 통증·경직, 의식 소실, 활동 중 갑자기 생긴 벼락두통이 있으면 뇌 CT 권고", k: "complains of neck pain and stiffness, loss of consciousness, and an abrupt and thunderclap-like headache developing during activity"}
+  link_sym: {altered_consciousness: [C7], neck_stiffness: [C7]}
+- id: pelvic_inflammatory_disease
+  C:
+    C5: {s: "36814428", l: "Diagnosis", v: "리뷰(2023)", t: "발열·부정출혈·배뇨 증상·성교통을 보고할 수 있음", k: "Patients may also report fever, metrorrhagia, urinary symptoms, or dyspareunia"}
+    C6: {s: "36814428", l: "Treatment", v: "리뷰(2023)", t: "임신부, 고열·구토·난관난소농양 등 중증 환자, 외래 치료가 어려운 환자는 입원·정맥 항생제 권고", k: "hospitalization and parenteral antibiotics are recommended for pregnant or severely ill patients (eg, high fever, vomiting, tubo-ovarian abscess)"}
+  link_sym: {fever: [C5]}
+  link_red: {0: [C6]}
+  layer_reg: {abd9_hypogastric: organ}
+- id: lateral_ankle_sprain
+  C:
+    C3: {s: "29514819", l: "초록", v: "근거기반 지침(2018)", t: "짧은 고정이 통증과 부기를 줄이는 데 도움될 수 있다고 기술(=염좌에서 부기가 흔함을 전제, 치료 문맥)", k: "a short time of immobilisation may be helpful in relieving pain and swelling"}
+  link_sym: {joint_swelling: [C3]}
+  layer_reg: {ankle: msk}
+  add_open: ["v3: 부종 근거(C3)는 치료 문맥 문장 — 증상 빈도 문장은 여전히 미확보"]
+- id: acute_mesenteric_ischemia
+  C:
+    C4: {s: "28794797", l: "Diagnosis", v: "WSES 지침(2017)", t: "갑작스러운 복통 발생 병력·산증·장기부전의 조합에 대한 높은 의심이 가장 중요", k: "history of abrupt onset of abdominal pain, acidosis, and organ failure"}
+  link_qual: {sudden_severe: [C4]}
+- id: small_bowel_obstruction
+  C:
+    C3: {s: "29946347", l: "Diagnosis", v: "볼로냐 지침(2018)", t: "유착성 장폐색은 전통적으로 간헐적 쥐어짜는 복통·팽만·오심(±구토)·배변 정지로 진단", k: "intermittent colicky abdominal pain, distention, and nausea"}
+  link_qual: {colicky: [C3]}
+- id: acute_rhinosinusitis
+  C:
+    C2: {s: "21310056", l: "Complications", v: "리뷰(2011)", t: "안와 주위·안와 봉와직염이 급성 세균성 부비동염의 가장 흔한 합병증", k: "Periorbital or orbital cellulitis is the most common complication of ABRS"}
+    C3: {s: "21310056", l: "Complications", v: "리뷰(2011)", t: "안와 주위 봉와직염은 눈 주위 통증·부종·고열로 나타남", k: "manifests as orbital pain, edema, and high fever"}
+    C4: {s: "26770282", l: "Complications", v: "리뷰(2015)", t: "시력 저하·안압 상승·안구운동 마비가 있으면 즉시 수술이 필요", k: "Immediate surgery is needed in any case of reduced vision, intraocular pressure elevation, or ophthalmoplegia"}
+  link_reg: {face_periorbital: [C2, C3]}
+  layer_reg: {face_periorbital: organ, face_maxillary: organ}
+  link_red: {0: [C3, C4]}
+  add_src: [21310056, 26770282]
+  add_open: ["v3: 눈 주위 영역은 '합병증' 근거 — 단순 부비동염의 통증 부위로 쓰지 말고 레드플래그 문맥에서만 사용"]
+- id: acute_pharyngitis
+  C:
+    C2: {s: "29299900", l: "Pharyngotonsillitis", v: "대한감염학회 등 한국 상기도감염 항생제 지침(2017)", t: "증상이 심하고 지속되거나 삼키기 어렵고, 기도 폐쇄를 시사하는 증상이 있으면 급성 합병증을 고려", k: "Acute complications of pharyngotonsillitis should be considered when the patient shows severe and persistent symptoms, has difficulty swallowing"}
+    C3: {s: "29299900", l: "Pharyngotonsillitis", v: "한국 상기도감염 지침(2017)", t: "A군 연쇄상구균 인두편도염은 중이염·편도주위농양 같은 화농성 합병증으로 이어질 수 있음", k: "may lead to acute suppurative complications, such as otitis media and peritonsillar abscess"}
+  link_red: {0: [C2]}
+  add_src: [29299900]
+- id: acute_otitis_media
+  C:
+    C2: {s: "22876048", l: "Definition", v: "대한이비인후과학회 등 한국 소아 중이염 진료지침(2012)", t: "급성 중이염 진단은 귀 통증·발열의 갑작스러운 발생과 중이 삼출·고막 발적에 근거", k: "The diagnosis of AOM is based on an abrupt onset of otalgia and fever with fluid in the middle ear"}
+  link_sym: {ear_pain: [C2], fever: [C2]}
+  add_src: [22876048]
+  add_open: ["v3: 한국 지침 대상은 15세 미만 소아 — 성인 적용은 의사 판단", "레드플래그(유양돌기염·안면마비) 문장은 여전히 미확보"]
+- id: community_acquired_pneumonia
+  C:
+    C3: {s: "31573350", l: "Site of care / severity", v: "ATS/IDSA 지침(2019)", t: "중증도 기준들에는 저산소증·의식 혼란·호흡수·다엽성 음영·저혈압이 공통으로 포함", k: "hypoxia, confusion, respiratory rate, multilobar radiographic opacities, and low systolic blood pressure"}
+  link_red: {0: [C3]}
+  add_open: ["v3: 흉부 영역(옆가슴·좌우 가슴) 매핑은 여전히 출처 문장 없음 — '흉막성 흉통'은 부위 미특정"]
+- id: medial_epicondylitis
+  C:
+    C3: {s: "40298125", l: "Plain language summary", v: "코크란 체계적 고찰(2025, 팔꿈치 척골신경병증)", t: "팔꿈치 척골신경병증 증상은 밤에 넷째·다섯째 손가락 저림, 팔꿈치 통증, 팔꿈치를 오래 굽히면 감각 변화", k: "Symptoms of UNE are tingling of the fourth and fifth fingers at night, pain in the elbow"}
+  link_red: {0: [C3]}
+  add_src: [40298125]
+- id: anterior_cruciate_ligament_injury
+  C:
+    C4: {s: "32296548", l: "Key points", v: "리뷰(2020, 다발인대 손상)", t: "다발인대 무릎 손상의 최대 18%에 혈관 손상이 동반", k: "Up to 18% of multiligament knee injuries (MLKI) have an associated vascular injury"}
+    C5: {s: "32296548", l: "Key points", v: "리뷰(2020)", t: "무릎 탈구 후 허혈성 다리는 즉시 수술실로 옮겨 고정·재관류가 필요", k: "An ischaemic limb following knee dislocation must be taken to the operating theatre immediately for stabilization and re-vascularization"}
+  link_red: {0: [C4, C5]}
+  layer_reg: {knee: msk}
+  add_src: [32296548]
+- id: acute_pancreatitis
+  C:
+    C4: {s: "35975642", l: "Diagnosis", v: "대한췌장담도학회 급성 췌장염 진료지침(2023 개정)", t: "등으로 뻗치는 통증이 환자의 40–70%에서 나타남", k: "Radiating back pain is experienced in 40% to 70% of patients"}
+    C5: {s: "35975642", l: "Diagnosis", v: "대한췌장담도학회 지침(2023)", t: "진단 기준 중 하나: 상복부 또는 명치의 급성 복통", k: "Acute abdominal pain in the upper abdomen or the epigastrium"}
+  link_reg: {abd9_epigastric: [C5]}
+  layer_reg: {abd9_epigastric: organ}
+  add_sym:
+    - [radiation_back, 등으로 뻗치는 통증(40–70%), [C4]]
+  add_src: [35975642]

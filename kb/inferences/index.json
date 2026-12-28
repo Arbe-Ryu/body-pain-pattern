@@ -1,0 +1,518 @@
+{
+ "kb_version": "0.3.0",
+ "generated": "2026-11-27",
+ "status": "INFERENCE_NOT_FOR_RELEASE",
+ "label": "추론 (AI 추론, 검증되지 않음)",
+ "note": "추론층 전용 색인(3D 영역 오버레이). 검증된 region_to_conditions 색인과 별개이며 사용자 화면에 쓰지 않음.",
+ "region_overlay": {
+  "chest_lateral": [
+   {
+    "inference_id": "INF-001",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "community_acquired_pneumonia",
+     "pulmonary_embolism",
+     "intercostal_neuralgia"
+    ]
+   },
+   {
+    "inference_id": "INF-004",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "layer_mapping",
+    "confidence": "med",
+    "conditions": [
+     "intercostal_neuralgia"
+    ]
+   }
+  ],
+  "chest_left": [
+   {
+    "inference_id": "INF-001",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "community_acquired_pneumonia",
+     "pulmonary_embolism",
+     "intercostal_neuralgia"
+    ]
+   },
+   {
+    "inference_id": "INF-020",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "acute_coronary_syndrome"
+    ]
+   }
+  ],
+  "chest_right": [
+   {
+    "inference_id": "INF-001",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "community_acquired_pneumonia",
+     "pulmonary_embolism",
+     "intercostal_neuralgia"
+    ]
+   }
+  ],
+  "abd9_right_iliac": [
+   {
+    "inference_id": "INF-002",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "red_flag_candidate",
+    "confidence": "med",
+    "conditions": [
+     "testicular_torsion",
+     "appendicitis"
+    ]
+   },
+   {
+    "inference_id": "INF-010",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "region_condition",
+    "confidence": "med",
+    "conditions": [
+     "appendicitis",
+     "adnexal_torsion"
+    ]
+   },
+   {
+    "inference_id": "INF-021",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "acute_gastroenteritis",
+     "appendicitis"
+    ]
+   }
+  ],
+  "abd9_hypogastric": [
+   {
+    "inference_id": "INF-002",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "red_flag_candidate",
+    "confidence": "med",
+    "conditions": [
+     "testicular_torsion",
+     "appendicitis"
+    ]
+   },
+   {
+    "inference_id": "INF-007",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "endometriosis",
+     "irritable_bowel_syndrome"
+    ]
+   },
+   {
+    "inference_id": "INF-008",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "referred_pain",
+    "confidence": "low",
+    "conditions": [
+     "gallstone_biliary_colic",
+     "endometriosis",
+     "rotator_cuff_disease"
+    ]
+   },
+   {
+    "inference_id": "INF-017",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "symptom_cluster",
+    "confidence": "med",
+    "conditions": [
+     "primary_dysmenorrhea",
+     "endometriosis",
+     "nonspecific_low_back_pain"
+    ]
+   }
+  ],
+  "scrotum_testis": [
+   {
+    "inference_id": "INF-002",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "red_flag_candidate",
+    "confidence": "med",
+    "conditions": [
+     "testicular_torsion",
+     "appendicitis"
+    ]
+   }
+  ],
+  "trunk_dermatomal": [
+   {
+    "inference_id": "INF-003",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "intercostal_neuralgia",
+     "herpes_zoster"
+    ]
+   },
+   {
+    "inference_id": "INF-004",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "layer_mapping",
+    "confidence": "med",
+    "conditions": [
+     "intercostal_neuralgia"
+    ]
+   },
+   {
+    "inference_id": "INF-019",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "symptom_cluster",
+    "confidence": "high",
+    "conditions": [
+     "postherpetic_neuralgia",
+     "herpes_zoster"
+    ]
+   }
+  ],
+  "lower_leg_calf": [
+   {
+    "inference_id": "INF-005",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "lumbar_spinal_stenosis",
+     "peripheral_artery_disease"
+    ]
+   },
+   {
+    "inference_id": "INF-011",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "high",
+    "conditions": [
+     "achilles_tendinopathy",
+     "achilles_tendon_rupture"
+    ]
+   },
+   {
+    "inference_id": "INF-016",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "region_condition",
+    "confidence": "med",
+    "conditions": [
+     "deep_vein_thrombosis",
+     "medial_tibial_stress_syndrome",
+     "achilles_tendon_rupture",
+     "peripheral_artery_disease"
+    ]
+   }
+  ],
+  "leg_posterior_radiating": [
+   {
+    "inference_id": "INF-005",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "lumbar_spinal_stenosis",
+     "peripheral_artery_disease"
+    ]
+   }
+  ],
+  "back_sacral_buttock": [
+   {
+    "inference_id": "INF-005",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "lumbar_spinal_stenosis",
+     "peripheral_artery_disease"
+    ]
+   },
+   {
+    "inference_id": "INF-013",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "axial_spondyloarthritis",
+     "lumbar_spinal_stenosis",
+     "nonspecific_low_back_pain"
+    ]
+   }
+  ],
+  "knee": [
+   {
+    "inference_id": "INF-006",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "high",
+    "conditions": [
+     "gout_acute_flare",
+     "septic_arthritis"
+    ]
+   }
+  ],
+  "ankle": [
+   {
+    "inference_id": "INF-006",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "high",
+    "conditions": [
+     "gout_acute_flare",
+     "septic_arthritis"
+    ]
+   },
+   {
+    "inference_id": "INF-011",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "high",
+    "conditions": [
+     "achilles_tendinopathy",
+     "achilles_tendon_rupture"
+    ]
+   }
+  ],
+  "abd_diffuse": [
+   {
+    "inference_id": "INF-007",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "endometriosis",
+     "irritable_bowel_syndrome"
+    ]
+   },
+   {
+    "inference_id": "INF-021",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "acute_gastroenteritis",
+     "appendicitis"
+    ]
+   }
+  ],
+  "shoulder": [
+   {
+    "inference_id": "INF-008",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "referred_pain",
+    "confidence": "low",
+    "conditions": [
+     "gallstone_biliary_colic",
+     "endometriosis",
+     "rotator_cuff_disease"
+    ]
+   }
+  ],
+  "abd9_right_hypochondriac": [
+   {
+    "inference_id": "INF-008",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "referred_pain",
+    "confidence": "low",
+    "conditions": [
+     "gallstone_biliary_colic",
+     "endometriosis",
+     "rotator_cuff_disease"
+    ]
+   }
+  ],
+  "abd9_right_lumbar": [
+   {
+    "inference_id": "INF-009",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "red_flag_candidate",
+    "confidence": "med",
+    "conditions": [
+     "urolithiasis_renal_colic",
+     "acute_pyelonephritis"
+    ]
+   }
+  ],
+  "abd9_left_lumbar": [
+   {
+    "inference_id": "INF-009",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "red_flag_candidate",
+    "confidence": "med",
+    "conditions": [
+     "urolithiasis_renal_colic",
+     "acute_pyelonephritis"
+    ]
+   }
+  ],
+  "groin": [
+   {
+    "inference_id": "INF-009",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "red_flag_candidate",
+    "confidence": "med",
+    "conditions": [
+     "urolithiasis_renal_colic",
+     "acute_pyelonephritis"
+    ]
+   }
+  ],
+  "foot_forefoot_toes": [
+   {
+    "inference_id": "INF-012",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "layer_mapping",
+    "confidence": "high",
+    "conditions": [
+     "gout_acute_flare",
+     "morton_neuroma"
+    ]
+   }
+  ],
+  "back_lumbar": [
+   {
+    "inference_id": "INF-013",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "axial_spondyloarthritis",
+     "lumbar_spinal_stenosis",
+     "nonspecific_low_back_pain"
+    ]
+   },
+   {
+    "inference_id": "INF-017",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "symptom_cluster",
+    "confidence": "med",
+    "conditions": [
+     "primary_dysmenorrhea",
+     "endometriosis",
+     "nonspecific_low_back_pain"
+    ]
+   }
+  ],
+  "hip": [
+   {
+    "inference_id": "INF-014",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "low",
+    "conditions": [
+     "greater_trochanteric_pain_syndrome",
+     "hip_osteoarthritis",
+     "nonspecific_low_back_pain"
+    ]
+   }
+  ],
+  "wrist_hand": [
+   {
+    "inference_id": "INF-015",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "low",
+    "conditions": [
+     "cubital_tunnel_syndrome",
+     "cervical_radiculopathy"
+    ]
+   }
+  ],
+  "elbow": [
+   {
+    "inference_id": "INF-015",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "low",
+    "conditions": [
+     "cubital_tunnel_syndrome",
+     "cervical_radiculopathy"
+    ]
+   }
+  ],
+  "neck_posterior": [
+   {
+    "inference_id": "INF-015",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "low",
+    "conditions": [
+     "cubital_tunnel_syndrome",
+     "cervical_radiculopathy"
+    ]
+   }
+  ],
+  "thigh": [
+   {
+    "inference_id": "INF-017",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "symptom_cluster",
+    "confidence": "med",
+    "conditions": [
+     "primary_dysmenorrhea",
+     "endometriosis",
+     "nonspecific_low_back_pain"
+    ]
+   }
+  ],
+  "throat": [
+   {
+    "inference_id": "INF-018",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "symptom_cluster",
+    "confidence": "low",
+    "conditions": [
+     "acute_pharyngitis",
+     "acute_otitis_media"
+    ]
+   }
+  ],
+  "ear": [
+   {
+    "inference_id": "INF-018",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "symptom_cluster",
+    "confidence": "low",
+    "conditions": [
+     "acute_pharyngitis",
+     "acute_otitis_media"
+    ]
+   }
+  ],
+  "chest_retrosternal": [
+   {
+    "inference_id": "INF-020",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "acute_coronary_syndrome"
+    ]
+   }
+  ],
+  "abd9_umbilical": [
+   {
+    "inference_id": "INF-021",
+    "label": "추론 (AI 추론, 검증되지 않음)",
+    "kind": "differential_link",
+    "confidence": "med",
+    "conditions": [
+     "acute_gastroenteritis",
+     "appendicitis"
+    ]
+   }
+  ]
+ },
+ "count": 21
+}

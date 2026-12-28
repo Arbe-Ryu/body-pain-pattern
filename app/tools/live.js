@@ -1,0 +1,21 @@
+const { chromium } = require('/workspace/tools-pw/node_modules/playwright-core');
+const U = process.argv[2];
+(async () => {
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  const p = await ctx.newPage(); const errs = [];
+  p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', e => errs.push('PAGEERR ' + e.message)); p.on('requestfailed', r => errs.push('FAIL ' + r.url())); p.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
+  await p.goto(U, { waitUntil: 'networkidle' }); await p.evaluate(() => localStorage.clear()); await p.reload({ waitUntil: 'networkidle' });
+  console.log('title', await p.title(), '| font', await p.evaluate(() => document.fonts.check('700 16px Pretendard')), '| manifest', await p.getAttribute('link[rel=manifest]', 'href'));
+  await p.click('[data-sex=female]'); await p.fill('#age', '28'); await p.check('#consent'); await p.click('#go');
+  await p.waitForSelector('#stageSvg'); await p.waitForTimeout(500);
+  const imgOk = await p.evaluate(() => [...document.images].every(i => i.complete && i.naturalWidth > 0)); console.log('images ok', imgOk);
+  const bb = await p.locator('#stageSvg').boundingBox();
+  await p.mouse.click(bb.x + 300 / 720 * bb.width, bb.y + 580 / 1280 * bb.height);
+  if (await p.locator('.choice').count()) await p.locator('.choice').first().click();
+  await p.waitForSelector('#nrs'); await p.locator('#nrs').fill('8'); await p.click('[data-q=sudden_severe]'); await p.click('[data-o=sudden]'); await p.click('#ok');
+  await p.click('.tabbar [data-tab=results]'); await p.waitForSelector('.cond'); await p.waitForTimeout(500);
+  console.log('emergency banner', await p.locator('.emerg').count(), '| candidates', await p.locator('.cond').count(), '| inference section', await p.locator('#infSec').count());
+  await p.screenshot({ path: '/workspace/medical-app/app/shots/live-phone.png' });
+  console.log('ERRORS', JSON.stringify(errs)); await b.close();
+})();

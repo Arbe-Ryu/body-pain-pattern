@@ -1,0 +1,214 @@
+# 결정론적 레드플래그 규칙(초안). 임계값·조합은 모두 "TBD_physician"인 항목이 있음. LLM 개입 금지.
+- id: RF-CHEST-ACUTE
+  ko: 급성 가슴통증 응급 규칙
+  spec: [응급의학과, 순환기내과]
+  regions: [chest_retrosternal, chest_left, chest_right, chest_lateral, chest_upper_back]
+  level: emergency
+  tier: A
+  purpose: "가슴 영역 통증에서 급성관상동맥증후군·대동맥박리·폐색전증·긴장성 기흉 등 치명적 원인 가능성을 놓치지 않기 위해, 다른 모든 상태 안내보다 먼저 응급 안내를 띄운다(민감도 우선)."
+  trigger:
+    logic: ANY
+    note: "임계값(통증 강도·연령·지속시간)은 응급의학과 확정 전까지 TBD_physician. 현재는 보수적(해당 시 발동)."
+    conditions:
+      - {id: T1, all: [{region_in: [chest_retrosternal, chest_left, chest_right]}, {quality_in: [pressure]}], claims: [C1, C2]}
+      - {id: T2, all: [{region_in: [chest_retrosternal, chest_left, chest_right, chest_lateral, chest_upper_back]}, {symptom_any: [diaphoresis, dyspnea, syncope, radiation_arm_jaw, nausea_vomiting]}], claims: [C1, C2, C3]}
+      - {id: T3, all: [{region_in: [chest_retrosternal, chest_upper_back]}, {quality_in: [tearing, sudden_severe]}], claims: [C4, C5]}
+      - {id: T4, all: [{region_in: [chest_lateral, chest_left, chest_right]}, {symptom_any: [dyspnea]}, {onset: sudden}], claims: [C6, C7]}
+      - {id: T5, all: [{region_in: [chest_retrosternal, chest_left, chest_right, chest_lateral]}, {symptom_any: [limb_swelling, calf_tenderness]}], claims: [C7]}
+  msg: MSG-RF-CHEST-001
+  draft_msg: "가슴 통증은 응급 상황일 수 있습니다. 지금 바로 119에 연락하거나 가까운 응급실로 가세요. 스스로 운전하지 마세요. (문구 초안 — 의사·법무 확정 전)"
+  actions: [show_emergency_screen, hide_condition_list, offer_call_119, log_event]
+  C:
+    C1: {s: "34709879", l: "Section 2.1.4, Rec 1", v: "AHA/ACC 2021, COR 1, LOE C-LD", t: "급성 가슴통증은 응급 호출·응급실 EMS 이송 권고", inh: true}
+    C2: {s: "34709879", l: "Table 2", v: "AHA/ACC 2021 표", t: "허혈성 가슴통증과 흔히 동반: 호흡곤란, 식은땀, 실신, 오심·구토", inh: true}
+    C3: {s: "37904413", l: "Clinical evaluation", v: "리뷰(2023)", t: "STEMI의 흔한 증상에 왼팔·목·턱 방사통 포함", k: "radiation of pain to the left arm, neck, or jaw"}
+    C4: {s: "38983974", l: "Clinical symptoms specific for AD", v: "리뷰(2024)", t: "찢어지는/째지는 통증은 대동맥박리 양성우도비 10.8로 보고", k: "tearing or ripping pain (+LR 10.8)"}
+    C5: {s: "38983974", l: "Clinical symptoms specific for AD", v: "리뷰(2024)", t: "갑작스러운 발병(+LR 2.6)도 의심 단서", k: "Sudden onset pain (+LR 2.6)"}
+    C6: {s: "40374117", l: "Types and characteristics", v: "리뷰(2025)", t: "기흉은 갑작스러운 가슴통증/숨참으로 나타남", k: "usually present with a sudden-onset chest pain and/or breathlessness"}
+    C7: {s: "37207830", l: "초록", v: "리뷰(2023)", t: "폐색전증은 비특이적 증상으로 나타날 수 있고 치료 지연은 치명적일 수 있음", k: "A delay in treatment can be fatal"}
+  src: [34709879, 39308022, 37904413, 38983974, 40374117, 37207830]
+  open: ["★ 가장 중요한 규칙 — 응급의학과·순환기내과 확정 필수", "C1·C2는 inherited_unverified(원문 대조 필요)", "임계값(강도·연령·위험인자)과 '모든 가슴통증에 발동' 여부(과다 경고 vs 놓침) 정책 결정 필요", "T5(가슴통증+다리 부종)는 근거가 간접적 — 의사 판단", "여성·당뇨·고령 비전형 증상 처리 미정"]
+- id: RF-ABD-ACUTE
+  ko: 급성복증(응급 복통) 규칙
+  spec: [응급의학과, 일반외과]
+  regions: [abd9_right_hypochondriac, abd9_epigastric, abd9_left_hypochondriac, abd9_right_iliac, abd9_left_iliac, abd_diffuse, abd9_umbilical, groin]
+  level: emergency
+  tier: B
+  purpose: "복부 통증에서 복막염·장폐색·장간막허혈·담관염·복부대동맥류 파열 같은 응급 상태를 가능성이 있을 때 먼저 안내한다."
+  trigger:
+    logic: ANY
+    note: "복부 영역 지정은 앱의 9분할 id를 사용. 조합은 TBD_physician."
+    conditions:
+      - {id: T1, all: [{region_in: [abd_diffuse, abd9_right_iliac, abd9_left_iliac, abd9_right_hypochondriac, abd9_left_hypochondriac, abd9_epigastric, abd9_umbilical]}, {symptom_any: [peritonitis_signs, shock_signs]}], claims: [C1]}
+      - {id: T2, all: [{region_in: [abd_diffuse, abd9_umbilical, abd9_epigastric]}, {symptom_all: [nausea_vomiting, abdominal_distension, constipation]}], claims: [C2]}
+      - {id: T3, all: [{region_in: [abd9_right_hypochondriac, abd9_epigastric]}, {symptom_all: [fever]}, {quality_in: [colicky, sudden_severe]}], claims: [C3, C4]}
+      - {id: T4, all: [{region_in: [abd_diffuse, abd9_umbilical, abd9_epigastric]}, {quality_in: [sudden_severe]}], claims: [C5]}
+      - {id: T5, all: [{region_in: [groin]}, {symptom_any: [groin_bulge]}, {symptom_any: [nausea_vomiting]}], claims: []}
+      - {id: T6, all: [{symptom_any: [pulsatile_mass]}, {quality_in: [sudden_severe]}], claims: [C6]}
+  msg: MSG-RF-ABD-001
+  draft_msg: "배가 매우 심하게 아프거나, 배가 딱딱하거나, 구토·열·어지러움이 함께 있으면 응급일 수 있습니다. 지금 응급실 진료를 받으세요. (문구 초안 — 의사 확정 전)"
+  actions: [show_emergency_screen, offer_call_119, log_event]
+  C:
+    C1: {s: "3963537", l: "초록", v: "진단 인자 분석(1985)", t: "충수염 진단에 유용한 인자에 반발통 포함(국소 압통·백혈구 증가 등과 함께)", k: "migration of pain"}
+    C2: {s: "34217331", l: "초록", v: "리뷰(2021)", t: "소장 폐색은 외과적 응급; 전형 증상은 복통·구토·팽만·변비", k: "Typical symptoms of small bowel obstruction are abdominal pa"}
+    C3: {s: "34233488", l: "초록", v: "리뷰(2021)", t: "급성 담관염: 발열·쥐어짜는 상복부 통증·압통", k: "fever, colicky upper abdominal pain, and tenderness"}
+    C4: {s: "34023065", l: "초록", v: "리뷰(2021)", t: "담관염은 신속한 인지·치료가 필요한 소화기 응급질환", k: "Cholangitis is a GI emergency requiring prompt recognition a"}
+    C5: {s: "28794797", l: "초록", v: "리뷰(2017, WSES)", t: "진찰 소견에 비해 극심한 복통은 반증될 때까지 급성 장간막 허혈로 간주", k: "Severe abdominal pain out of proportion to physical examinat"}
+    C6: {s: "37576107", l: "초록", v: "리뷰(2023)", t: "증상 있는 AAA는 막연한 복부·허리통증, 박동성 덩어리 호소 가능", k: "diffuse nonspecific abdominal and/or lower back pain"}
+  src: [3963537, 34217331, 34233488, 34023065, 28794797, 37576107]
+  open: ["T5(감돈 탈장)는 근거 문장 미확보 — 의사 판단", "복막자극 징후는 사용자가 스스로 판단하기 어려움 — UI 질문 문구 필요(예: 기침/걸을 때 악화?)", "C1 anchor는 통증 이동 문구라 '반발통' 직접 근거가 아님 — 원문 재확인 필요", "임신 가능 여성은 RF-PELVIS-PREGNANCY 병행"]
+- id: RF-PELVIS-PREGNANCY
+  ko: 임신 가능 여성의 아랫배 통증 응급 규칙
+  spec: [산부인과, 응급의학과]
+  regions: [abd9_hypogastric, abd9_right_iliac, abd9_left_iliac, perineum_saddle]
+  level: emergency
+  tier: B
+  purpose: "임신 가능성이 있는 여성의 아랫배 통증에서 자궁외임신 파열·난소 염전 가능성을 놓치지 않기 위해 응급 안내를 띄운다."
+  trigger:
+    logic: ANY
+    note: "'임신 가능성' 입력(마지막 월경·임신 테스트)은 앱 입력 설계 필요. TBD_physician."
+    conditions:
+      - {id: T1, all: [{region_in: [abd9_hypogastric, abd9_right_iliac, abd9_left_iliac]}, {symptom_any: [vaginal_bleeding, amenorrhea]}, {profile: female_of_reproductive_age}], claims: [C1, C2]}
+      - {id: T2, all: [{region_in: [abd9_hypogastric, abd9_right_iliac, abd9_left_iliac]}, {symptom_any: [syncope, shock_signs]}, {profile: female_of_reproductive_age}], claims: [C2, C3]}
+      - {id: T3, all: [{region_in: [abd9_hypogastric, abd9_right_iliac, abd9_left_iliac]}, {quality_in: [sudden_severe]}, {symptom_any: [nausea_vomiting]}, {profile: female}], claims: [C4, C5]}
+  msg: MSG-RF-PELVIS-001
+  draft_msg: "임신했을 수 있고 아랫배가 아프며 출혈이 있거나 어지럽다면 응급일 수 있습니다. 바로 응급실이나 산부인과 응급 진료를 받으세요. (문구 초안 — 의사 확정 전)"
+  actions: [show_emergency_screen, offer_call_119, log_event]
+  C:
+    C1: {s: "40564186", l: "초록", v: "리뷰(2025)", t: "자궁외임신은 무월경·약간의 질출혈·골반/복부 통증이 특징", k: "amenorrhea with some vaginal bleeding"}
+    C2: {s: "40564186", l: "초록", v: "리뷰(2025)", t: "통증은 주로 아랫배, 퍼지는 통증은 생명 위협 가능성을 시사", k: "It is mostly located in the lower abdomen"}
+    C3: {s: "36999281", l: "초록", v: "리뷰(2023)", t: "자궁외임신 파열은 임신 초기 모성 사망의 주요 원인", k: "ruptures are the leading cause of maternal mortality"}
+    C4: {s: "35770141", l: "초록", v: "리뷰(2022)", t: "난소 염전은 전형적으로 갑작스러운 복통과 구토", k: "Torsion classically presents with sudden onset abdominal pai"}
+    C5: {s: "35770141", l: "초록", v: "리뷰(2022)", t: "수술 시 상당수에서 난소 괴사 확인 — 지연 위험", k: "were found to have necrosis of the affected ovary at the tim"}
+  src: [40564186, 36999281, 35770141]
+  open: ["T3는 임신 여부와 무관(염전) — 성별/연령 프로필 입력 설계 필요", "RLQ 통증은 충수염과 중복 — 동시 표시 정책 필요", "임신 테스트 음성이어도 배제 불가 문구 확정 필요"]
+- id: RF-HEADACHE-THUNDERCLAP
+  ko: 벼락두통·뇌수막염 징후 규칙
+  spec: [응급의학과, 신경과, 신경외과]
+  regions: [head_frontal, head_temporal, head_vertex, head_occipital, head_global, neck_posterior]
+  level: emergency
+  tier: B
+  purpose: "갑작스러운 극심한 두통(지주막하출혈 등), 발열·목경직 동반 두통(수막염), 신경학적 증상 동반 두통을 일반 두통 안내보다 먼저 응급으로 안내한다."
+  trigger:
+    logic: ANY
+    note: "'1분 내 최고 강도' 같은 시간 기준은 신경과·응급의학과 확정(TBD_physician)."
+    conditions:
+      - {id: T1, all: [{region_in: [head_frontal, head_temporal, head_vertex, head_occipital, head_global]}, {quality_in: [sudden_severe]}], claims: [C1, C2]}
+      - {id: T2, all: [{symptom_any: [headache]}, {symptom_any: [fever]}, {symptom_any: [neck_stiffness, altered_consciousness]}], claims: [C3, C4, C5]}
+      - {id: T3, all: [{symptom_any: [headache]}, {symptom_any: [focal_neuro_deficit, altered_consciousness, seizure]}], claims: [C2]}
+  msg: MSG-RF-HEAD-001
+  draft_msg: "갑자기 시작된 극심한 두통, 또는 열·목 뻣뻣함·의식 변화·팔다리 이상이 함께 있는 두통은 응급일 수 있습니다. 지금 응급실로 가세요. (문구 초안 — 의사 확정 전)"
+  actions: [show_emergency_screen, offer_call_119, log_event]
+  C:
+    C1: {s: "30881537", l: "Clinical", v: "리뷰(2019)", t: "SAH 두통은 갑작스럽고 심하며 '생애 최악의 두통'으로 표현", k: "sudden, severe headache often described as the worst of the patient"}
+    C2: {s: "30587518", l: "초록", v: "SNNOOP10 리뷰(2019)", t: "이차성 두통 경고: 갑작스러운 발병, 신경학적 결손(의식 저하 포함)", k: "sudden or abrupt onset"}
+    C3: {s: "30587518", l: "초록", v: "SNNOOP10 리뷰(2019)", t: "경고 징후에 전신 증상(발열) 포함", k: "systemic symptoms including fever"}
+    C4: {s: "15509818", l: "초록", v: "코호트(NEJM 2004)", t: "세균성 수막염 환자 거의 모두 두통·발열·목경직·의식 변화 중 2개 이상", k: "almost all present with at least two of the four symptoms of headache, fever, neck stiffness, and altered mental status"}
+    C5: {s: "32524581", l: "Background", v: "Cochrane 고찰(2020)", t: "급성 수막염은 응급질환, 치료 지연은 중대한 결과", k: "Delay in treatment can lead to serious outcomes"}
+  src: [30881537, 30587518, 15509818, 32524581, 37212182]
+  open: ["벼락두통 정의(1분 내 최고조) 문장 미확보 — SAH 리뷰 본문 재확인", "50세 이상 새 두통 등 SNNOOP10 나머지 항목을 오렌지 플래그(당일)로 둘지 의사 결정", "소아·영아 수막염은 범위 외"]
+- id: RF-CAUDA-EQUINA
+  ko: 마미증후군 의심 규칙
+  spec: [신경외과, 정형외과, 응급의학과]
+  regions: [back_lumbar, back_sacral_buttock, perineum_saddle, leg_posterior_radiating]
+  level: emergency
+  tier: B
+  purpose: "허리·다리 통증에 안장 부위 감각 이상, 배뇨·배변 기능 이상, 진행하는 다리 근력 저하가 있으면 긴급 MRI가 필요한 마미증후군 가능성을 응급으로 안내한다."
+  trigger:
+    logic: ANY
+    note: "경고 소견 중 '1개'로 발동(민감도 우선) — 특이도·과다 경고는 의사 결정(TBD_physician)."
+    conditions:
+      - {id: T1, all: [{region_in: [back_lumbar, back_sacral_buttock, leg_posterior_radiating, perineum_saddle]}, {symptom_any: [saddle_anesthesia]}], claims: [C1]}
+      - {id: T2, all: [{region_in: [back_lumbar, back_sacral_buttock, leg_posterior_radiating, perineum_saddle]}, {symptom_any: [bladder_bowel_dysfunction]}], claims: [C1]}
+      - {id: T3, all: [{region_in: [back_lumbar, leg_posterior_radiating]}, {symptom_any: [limb_weakness]}, {symptom_any: [radiation_leg]}], claims: [C2]}
+  msg: MSG-RF-CES-001
+  draft_msg: "허리 통증과 함께 항문·성기 주변 감각 이상, 소변·대변 조절 문제, 다리 힘 빠짐이 있다면 응급일 수 있습니다. 바로 응급실로 가세요. (문구 초안 — 의사 확정 전)"
+  actions: [show_emergency_screen, offer_call_119, log_event]
+  C:
+    C1: {s: "40000448", l: "RESULTS", v: "체계적 고찰(2025)", t: "지침들의 공통 적색경보: 회음부/안장 감각 이상, 방광·장 기능 이상; 경보 시 긴급 MRI", k: "Red flags included in all papers were perianal/perineal/saddle sensory disturbance and bladder or bowel dysfunction"}
+    C2: {s: "40000448", l: "RESULTS", v: "체계적 고찰(2025)", t: "9편 중 8편 좌골신경통, 5편 새 운동 약화 포함", k: "8/9 papers included radicular/sciatic pain, 5/9 included new motor weakness"}
+    C3: {s: "28637110", l: "초록", v: "체계적 고찰(2017)", t: "'적색경보' 증상 다수가 이미 후기·비가역 소견 — 조기 위험 환자 의뢰 강조", k: "Only 32% of the symptoms/signs were true"}
+  src: [40000448, 28637110, 35180641]
+  open: ["★ 후기 증상만 경고하면 늦음(C3) — 조기 단계 증상(양측 좌골신경통·진행성 약화) 처리를 의사와 설계", "DRE는 앱이 안내하지 않음(35180641)", "허리디스크 환자 전체에 경고가 뜨는 과다 경고 문제"]
+- id: RF-LEG-DVT
+  ko: 다리 부종·통증(심부정맥혈전 의심) 규칙
+  spec: [혈관외과, 응급의학과, 순환기내과]
+  regions: [lower_leg_calf, thigh]
+  level: same_day
+  tier: D
+  purpose: "한쪽 다리의 부종과 통증은 심부정맥혈전·폐색전 위험이 있어 당일 평가를 안내하고, 호흡곤란·가슴통증이 동반되면 응급(RF-CHEST-ACUTE)으로 상향한다."
+  trigger:
+    logic: ANY
+    note: "Wells 점수는 앱에서 계산하지 않음(검증 전). 조합은 TBD_physician."
+    conditions:
+      - {id: T1, all: [{region_in: [lower_leg_calf, thigh]}, {symptom_any: [limb_swelling]}], claims: [C1]}
+      - {id: T2, all: [{region_in: [lower_leg_calf, thigh]}, {symptom_any: [limb_swelling, calf_tenderness]}, {symptom_any: [dyspnea]}], claims: [C2], escalate_to: RF-CHEST-ACUTE}
+  msg: MSG-RF-LEG-001
+  draft_msg: "한쪽 다리가 붓고 아프다면 혈전일 수 있어 오늘 안에 진료를 받으세요. 숨이 차거나 가슴이 아프면 즉시 응급실로 가세요. (문구 초안 — 의사 확정 전)"
+  actions: [show_same_day_alert, log_event]
+  C:
+    C1: {s: "40956909", l: "Conclusion", v: "서술적 리뷰(2025, 원위부 DVT)", t: "원위부 DVT는 양성·자연소실 질환이 아니며 잠재적으로 심각한 위험", k: "is not a benign and self-limiting condition"}
+    C2: {s: "37207830", l: "초록", v: "리뷰(2023)", t: "폐색전증 치료 지연은 치명적일 수 있음", k: "A delay in treatment can be fatal"}
+  src: [40956909, 37207830]
+  open: ["★ 부종·통증과 DVT의 직접 근거 문장 미확보 — 증상 트리거는 unverified", "근거 출처가 원위부 DVT 한정 서술적 리뷰 — 임상 가이드라인(ASH/NICE)으로 보강 필요"]
+- id: RF-EYE-ACUTE
+  ko: 급성 눈 통증·시력 이상 규칙
+  spec: [안과, 응급의학과]
+  regions: [face_periorbital]
+  level: emergency
+  tier: C
+  purpose: "급성 폐쇄각 녹내장 등 시력을 위협하는 상태 가능성에서 응급 안내를 띄운다."
+  trigger:
+    logic: ANY
+    note: "TBD_physician"
+    conditions:
+      - {id: T1, all: [{region_in: [face_periorbital]}, {symptom_any: [visual_disturbance]}, {symptom_any: [nausea_vomiting, headache, eye_redness]}], claims: [C1]}
+  msg: MSG-RF-EYE-001
+  draft_msg: "눈이 갑자기 아프고 시야가 흐려지거나 구토가 있으면 시력을 잃을 수 있는 응급일 수 있습니다. 지금 응급실이나 안과 응급 진료를 받으세요. (문구 초안 — 의사 확정 전)"
+  actions: [show_emergency_screen, log_event]
+  C:
+    C1: {s: "26535174", l: "초록", v: "리뷰(2015)", t: "급성 폐쇄각 녹내장은 안과 응급; 늦은 인지는 실명 초래; 전형 증상은 갑작스러운 눈 통증·두통·시야 흐림·오심·구토", k: "Typical presenting symptoms are acute onset of ocular pain, headache, blurred vision, nausea and vomiting"}
+  src: [26535174]
+  open: ["콘택트렌즈·외상·화학물질 노출 등 다른 안과 응급은 미포함", "충혈 매핑 근거 없음"]
+- id: RF-JOINT-HOT
+  ko: 열감·발열 동반 관절 부종(화농성 관절염 배제) 규칙
+  spec: [정형외과, 류마티스내과, 응급의학과]
+  regions: [knee, ankle, hip, shoulder, elbow, wrist_hand]
+  level: same_day
+  tier: D
+  purpose: "열감·붓기·발열이 있는 한 관절은 화농성 관절염(정형외과 응급) 가능성이 있어 당일 평가를 안내한다."
+  trigger:
+    logic: ANY
+    note: "TBD_physician"
+    conditions:
+      - {id: T1, all: [{region_in: [knee, ankle, hip, shoulder, elbow, wrist_hand]}, {symptom_any: [joint_swelling, joint_redness_warmth]}, {symptom_any: [fever]}], claims: [C1]}
+  msg: MSG-RF-JOINT-001
+  draft_msg: "한 관절이 붓고 뜨겁고 열이 난다면 관절 감염일 수 있어 오늘 안에 진료를 받으세요. (문구 초안 — 의사 확정 전)"
+  actions: [show_same_day_alert, log_event]
+  C:
+    C1: {s: "37249986", l: "Introduction", v: "리뷰(2023)", t: "급성 화농성 관절염은 드물지만 심각한 정형외과 응급이며, 치료하지 않으면 패혈증으로 진행 가능", k: "rare and serious orthopedic emergency"}
+  src: [37249986, 37919201]
+  open: ["★ 증상 조합 근거 문장 미확보 — 트리거는 unverified", "스페인 지침(37919201) 초록은 '의료 응급' 서술만 — 본문 확인 필요"]
+- id: RF-SCROTUM-ACUTE
+  ko: 급성 음낭(고환) 통증 응급 규칙(고환 염전 배제)
+  spec: [비뇨의학과, 응급의학과]
+  regions: [scrotum_testis]
+  level: emergency
+  tier: B
+  purpose: "급성 음낭 통증은 고환 염전 가능성 때문에 시간이 고환 보존을 좌우하므로, 다른 안내보다 먼저 응급 안내를 띄운다(민감도 우선)."
+  trigger:
+    logic: ANY
+    note: "TBD_physician — 현재는 보수적(음낭 영역 통증이면 발동). 소아의 하복부·사타구니 통증 연결은 추론층(INF) 후보로만 존재, 규칙 아님."
+    conditions:
+      - {id: T1, all: [{region_in: [scrotum_testis]}], claims: [C1, C2]}
+      - {id: T2, all: [{region_in: [scrotum_testis]}, {quality_in: [sudden_severe]}], claims: [C3]}
+      - {id: T3, all: [{region_in: [scrotum_testis]}, {symptom_any: [nausea_vomiting]}], claims: [C3]}
+  msg: MSG-RF-SCROTUM-001
+  draft_msg: "갑자기 고환(음낭)이 아프다면 고환이 꼬인 응급 상황일 수 있습니다. 몇 시간 안에 치료해야 고환을 살릴 수 있으니 지금 응급실로 가세요. (문구 초안 — 의사 확정 전)"
+  actions: [show_emergency_screen, hide_condition_list, offer_call_119, log_event]
+  C:
+    C1: {s: "25598931", l: "Testicular torsion", v: "리뷰(대한비뇨의학회지 Korean J Urol 2015)", t: "급성 음낭 통증은 고환 염전 배제를 위해 신속한 처치가 필요한 응급", k: "In its acute form, scrotal pain is a medical emergency requiring prompt attention to rule out testicular torsion"}
+    C2: {s: "40352219", l: "Introduction", v: "체계적 고찰·메타분석(2025)", t: "첫 6시간 내 치료 시 97.2%에서 고환 절제를 피함", k: "can prevent the need for orchiectomy in 97.2% of cases when treated within the first six hours"}
+    C3: {s: "34043256", l: "Testicular torsion", v: "리뷰(2021)", t: "고환 염전은 보통 한쪽 음낭의 심한 급성 통증·오심·구토로 나타남", k: "patients with testicular torsion usually present with symptoms of severe acute unilateral scrotal pain, nausea, and vomiting"}
+  src: [25598931, 40352219, 34043256]
+  open: ["★ 응급 — 비뇨의학과·응급의학과 확정 필수", "T1(음낭 통증만으로 발동)은 과다 경고 가능 — 부고환염 등 비응급 원인과의 정책 결정 필요", "소아 복통만 호소하는 경우 미포함(추론층 INF 참고)"]

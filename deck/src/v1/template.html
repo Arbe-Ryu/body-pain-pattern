@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 몸 위에 기록하는 통증, 진료실까지 — 서비스 컨셉</title>
+<style>
+@font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2-variations"),url("fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:block}
+:root{
+  --ink:#0E2433; --ink2:#47606F; --mute:#8A9DA9; --line:#E3ECF1; --bg:#FFFFFF; --soft:#F4F8FA;
+  --teal:#0F8F8C; --teal-l:#E3F4F3; --blue:#2668C9; --blue-l:#E8F0FB;
+  --p0:#FDE68A; --p1:#FB923C; --p2:#DC2626; --pain:linear-gradient(90deg,#FDE68A,#FB923C 55%,#DC2626);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#E9EFF2;overflow:hidden;font-family:"Pretendard","Noto Sans KR","Noto Sans CJK KR",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all}
+#deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .45s ease;overflow:hidden}
+.slide.active{opacity:1;visibility:visible}
+.kicker{position:absolute;left:80px;top:64px;font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.title{position:absolute;left:80px;top:94px;font-size:42px;font-weight:750;line-height:1.28;letter-spacing:-.02em}
+.foot{position:absolute;left:80px;right:80px;bottom:30px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute);letter-spacing:.02em}
+.abs{position:absolute}
+.cap{font-size:15px;color:var(--ink2);line-height:1.5}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+.pulse2{animation-delay:.9s}
+@keyframes pulse{0%{transform:scale(.6);opacity:.75}100%{transform:scale(2.6);opacity:0}}
+.core{transform-box:fill-box;transform-origin:center;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}}
+.dash{stroke-dasharray:6 7;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+#nav{position:fixed;right:18px;bottom:14px;font:500 12px "Pretendard",sans-serif;color:#7d929e;user-select:none}
+body.shot #nav{display:none}
+body.shot .slide{transition:none}
+.chip{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:17px;font-size:15px;font-weight:600;background:var(--soft);color:var(--ink2);border:1px solid var(--line)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(14,36,51,.07)}
+
+/* s1 */
+.s1 .glow{left:640px;top:-40px;width:640px;height:800px;background:radial-gradient(closest-side,rgba(15,143,140,.10),rgba(38,104,201,.04) 60%,transparent)}
+.s1 h1{position:absolute;left:96px;top:236px;font-size:58px;font-weight:800;line-height:1.24;letter-spacing:-.03em}
+.s1 h1 em{font-style:normal;color:var(--teal)}
+.s1 .sub{position:absolute;left:98px;top:408px;font-size:22px;color:var(--ink2);line-height:1.55}
+.s1 .tag{position:absolute;left:98px;top:184px;font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--teal)}
+.s1 .rule{position:absolute;left:98px;top:500px;width:56px;height:4px;border-radius:2px;background:var(--pain)}
+
+/* s2 */
+.s2 .panel{position:absolute;top:290px;width:520px;height:300px;border-radius:24px;background:var(--soft)}
+.s2 .p-cap{position:absolute;left:0;right:0;bottom:-48px;text-align:center;font-size:18px;color:var(--ink2);font-weight:500}
+.bubble{position:absolute;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 22px;font-size:20px;line-height:1.45;box-shadow:0 8px 24px rgba(14,36,51,.06)}
+.frag{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--ink2);box-shadow:0 6px 18px rgba(14,36,51,.06)}
+.frag b{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:4px;letter-spacing:.04em}
+
+/* s3 */
+.phone{position:absolute;top:226px;width:196px;height:360px;border-radius:30px;background:#fff;border:2px solid #D5E1E8;box-shadow:0 14px 34px rgba(14,36,51,.08);overflow:hidden}
+.phone:before{content:"";position:absolute;left:50%;top:10px;width:54px;height:6px;margin-left:-27px;border-radius:3px;background:#E3ECF1}
+.step-l{position:absolute;top:606px;width:196px;text-align:center}
+.step-l .n{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.1em}
+.step-l .t{font-size:24px;font-weight:750;margin-top:4px;letter-spacing:-.02em}
+.arrow{position:absolute;top:392px;width:40px;height:24px}
+
+/* s4 */
+.seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.seg span{padding:8px 16px;border-radius:10px;font-size:15px;font-weight:600;color:var(--ink2)}
+.seg span.on{background:#fff;color:var(--teal);box-shadow:0 2px 8px rgba(14,36,51,.08)}
+.attr{width:330px;padding:20px 22px}
+.attr .h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.06em;margin-bottom:12px}
+.attr .row{display:flex;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.attr .row .k{width:56px;color:var(--mute);font-size:14px;font-weight:600}
+.attr .row .v{flex:1;font-weight:600}
+.bar{position:relative;height:8px;border-radius:4px;background:var(--pain)}
+.bar i{position:absolute;top:-5px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--p2);margin-left:-9px}
+.guide{width:330px;padding:18px 22px;border-radius:18px;background:var(--teal-l);border:1px solid #BFE5E2}
+.badge{display:inline-block;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:700;background:var(--teal);color:#fff}
+.disc{font-size:13px;color:var(--mute)}
+
+/* s5 */
+.stage-n{position:absolute;top:212px;font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.08em}
+.kv{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.kv .k{width:54px;height:34px;border-radius:10px;background:var(--blue-l);color:var(--blue);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.kv .v{flex:1;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;padding:0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:12px;font-size:16px;font-weight:700}
+
+/* s6 */
+.pillar{position:absolute;top:214px;width:352px;height:246px;padding:34px 30px}
+.pillar .ic{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.pillar h3{font-size:24px;font-weight:750;letter-spacing:-.02em;line-height:1.3}
+.pillar p{margin-top:10px;font-size:17px;color:var(--ink2);line-height:1.5}
+.banner{position:absolute;left:80px;right:80px;top:496px;height:120px;border-radius:22px;background:linear-gradient(100deg,#0C3D52,#0F6F7A);color:#fff;display:flex;align-items:center;padding:0 40px;gap:28px}
+.banner p{font-size:25px;font-weight:650;line-height:1.42;letter-spacing:-.015em}
+
+/* s7 */
+.node{position:absolute;top:262px;width:340px}
+.node .dot{width:22px;height:22px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 2px currentColor;background:currentColor}
+.node h3{margin-top:22px;font-size:27px;font-weight:750;letter-spacing:-.02em}
+.node p{margin-top:8px;font-size:17px;color:var(--ink2);line-height:1.5}
+.node .when{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:8px}
+.next{position:absolute;top:516px;left:80px;right:80px;height:104px;border-radius:22px;background:var(--soft);display:flex;align-items:center;padding:0 36px;gap:22px}
+.next .lab{font-size:15px;font-weight:700;color:var(--teal);letter-spacing:.1em;width:120px}
+.next .it{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;height:60px;padding:0 22px;font-size:19px;font-weight:700}
+.next .it b{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<!-- 공용 SVG 정의 (직접 그린 인체 일러스트) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D7ECF1"/><stop offset="1" stop-color="#C3DDE8"/></linearGradient>
+    <linearGradient id="skinGfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDEFF3" stop-opacity=".9"/><stop offset=".75" stop-color="#C9E1EA" stop-opacity=".7"/><stop offset="1" stop-color="#C9E1EA" stop-opacity="0"/></linearGradient>
+    <linearGradient id="painG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FDE68A"/><stop offset=".55" stop-color="#FB923C"/><stop offset="1" stop-color="#DC2626"/></linearGradient>
+    <radialGradient id="hotG"><stop offset="0" stop-color="#DC2626" stop-opacity=".55"/><stop offset=".6" stop-color="#FB923C" stop-opacity=".22"/><stop offset="1" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+    <g id="silh"><ellipse cx="200" cy="72" rx="40" ry="50"/><path d="{{BODY}}"/></g>
+    <g id="skeleton" fill="none" stroke="#9DB8C6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M200 128 V400" stroke-width="5" stroke-dasharray="7 3"/>
+      <path d="M200 160 Q250 158 292 174 M200 160 Q150 158 108 174" stroke-width="4"/>
+      <path d="M200 176 Q238 182 246 200 M200 176 Q162 182 154 200" stroke-width="3"/>
+      <path d="M200 196 Q246 204 250 228 M200 196 Q154 204 150 228" stroke-width="3"/>
+      <path d="M200 216 Q250 226 252 252 M200 216 Q150 226 148 252" stroke-width="3"/>
+      <path d="M200 236 Q250 248 250 274 M200 236 Q150 248 150 274" stroke-width="3"/>
+      <path d="M200 256 Q244 270 242 292 M200 256 Q156 270 158 292" stroke-width="3"/>
+      <path d="M200 372 Q236 352 262 372 Q268 400 236 412 Q214 414 200 404 Q186 414 164 412 Q132 400 138 372 Q164 352 200 372Z" stroke-width="3.5"/>
+      <path d="M304 192 L318 300 L338 404 M96 192 L82 300 L62 404" stroke-width="4"/>
+      <path d="M240 414 L248 556 L250 712 M160 414 L152 556 L150 712" stroke-width="4.5"/>
+    </g>
+    <g id="organs">
+      <path d="M196 186 C176 186 160 214 158 248 C156 276 168 290 194 286 C198 260 198 214 196 186Z" fill="#F7C9C9" opacity=".85"/>
+      <path d="M204 186 C224 186 240 214 242 248 C244 276 232 290 206 286 C202 260 202 214 204 186Z" fill="#F7C9C9" opacity=".85"/>
+      <path d="M212 238 C232 236 238 256 228 270 C222 280 212 286 204 288 C196 278 192 262 196 250 C200 242 206 239 212 238Z" fill="#E98A8A"/>
+      <path d="M150 292 C176 284 212 286 222 296 C214 314 190 326 162 326 C150 318 148 304 150 292Z" fill="#C98A73" opacity=".9"/>
+      <path d="M218 300 C236 290 254 300 250 318 C246 332 228 336 214 330 C206 322 208 308 218 300Z" fill="#E7B48F" opacity=".95"/>
+      <path d="M166 392 L166 336 Q166 326 178 326 L224 326 Q236 326 236 336 L236 392" fill="none" stroke="#E2B07E" stroke-width="13" stroke-linecap="round" opacity=".9"/>
+      <path d="M182 344 q8 -8 16 0 t16 0 t10 6 M180 358 q8 8 16 0 t16 0 t12 0 M180 372 q8 -8 16 0 t16 0 t12 0 M182 386 q8 8 16 0 t16 0" fill="none" stroke="#EFC49E" stroke-width="7" stroke-linecap="round"/>
+      <path d="M166 394 q-2 10 4 16" fill="none" stroke="#D9773F" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="200" cy="408" rx="13" ry="9" fill="#F2D49B" opacity=".9"/>
+    </g>
+  </defs>
+</svg>
+
+<div id="deck">
+
+<!-- 1. 표지 -->
+<section class="slide s1">
+  <div class="abs glow"></div>
+  <div class="tag">SERVICE CONCEPT</div>
+  <h1>내 몸 위에 기록하는 통증,<br><em>진료실까지</em></h1>
+  <div class="sub">3D 인체 위에 통증을 찍고, 기록하고,<br>진료에 가져가는 앱</div>
+  <div class="rule"></div>
+  <svg class="abs" style="left:742px;top:14px" width="372" height="706" viewBox="0 0 400 760">
+    <use href="#silh" fill="url(#skinG)" stroke="#A9CAD8" stroke-width="1.5" opacity=".55"/>
+    <use href="#organs" opacity=".22"/>
+    <circle cx="176" cy="372" r="34" fill="url(#hotG)"/>
+    <circle class="pulse" cx="176" cy="372" r="12" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+    <circle class="pulse pulse2" cx="176" cy="372" r="12" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+    <circle class="core" cx="176" cy="372" r="8" fill="#DC2626"/>
+  </svg>
+  <div class="foot"><span>사업 컨셉 공유 · 2026.11</span><span>1 / 7</span></div>
+</section>
+
+<!-- 2. 문제 -->
+<section class="slide s2">
+  <div class="kicker">문제</div>
+  <div class="title">통증은 말로 설명하기 어렵고,<br>기록은 흩어진다</div>
+  <div class="panel" style="left:80px">
+    <svg class="abs" style="left:40px;top:28px" width="150" height="250" viewBox="90 20 220 360">
+      <use href="#silh" fill="url(#skinG)" stroke="#A9CAD8" stroke-width="2"/>
+      <circle cx="196" cy="350" r="46" fill="url(#hotG)" opacity=".9"/>
+      <circle cx="176" cy="368" r="30" fill="url(#hotG)" opacity=".7"/>
+    </svg>
+    <div class="bubble" style="left:206px;top:58px;width:270px">“그냥… 이쯤이<br>아픈 것 같아요”</div>
+    <div class="bubble" style="left:236px;top:176px;width:240px;font-size:17px;color:var(--ink2)">언제부터였더라?</div>
+    <div class="p-cap">어디가, 어떻게 아픈지 말로 옮기기 어렵다</div>
+  </div>
+  <div class="panel" style="left:680px">
+    <div class="frag" style="left:34px;top:34px;transform:rotate(-4deg)"><b>메모 앱</b>배 아픔.. 저녁</div>
+    <div class="frag" style="left:262px;top:24px;transform:rotate(3deg)"><b>메신저</b>“아직도 아파?”</div>
+    <div class="frag" style="left:60px;top:150px;transform:rotate(2deg)"><b>사진</b>약 봉투</div>
+    <div class="frag" style="left:300px;top:136px;transform:rotate(-3deg)"><b>기억</b>그제였나, 어제였나</div>
+    <div class="frag" style="left:178px;top:214px;transform:rotate(-1.5deg);opacity:.75"><b>캘린더</b>—</div>
+    <svg class="abs" style="left:0;top:0" width="520" height="300"><path d="M140 82 L250 62 M120 200 L180 236 M340 92 L360 132 M200 190 L300 170" stroke="#C9D7DF" stroke-width="2" stroke-dasharray="3 7" fill="none"/></svg>
+    <div class="p-cap">언제, 어떻게 변했는지 기록이 흩어진다</div>
+  </div>
+  <div class="foot"><span>내 몸 위에 기록하는 통증, 진료실까지</span><span>2 / 7</span></div>
+</section>
+
+<!-- 3. 솔루션 -->
+<section class="slide s3">
+  <div class="kicker">솔루션</div>
+  <div class="title">찍고, 기록하고, 안내받고,<br>진료에 가져간다</div>
+  <!-- phone 1 -->
+  <div class="phone" style="left:80px">
+    <svg class="abs" style="left:18px;top:34px" width="160" height="300" viewBox="80 20 240 450">
+      <use href="#silh" fill="url(#skinG)" stroke="#A9CAD8" stroke-width="2"/>
+      <circle class="pulse" cx="176" cy="372" r="10" fill="none" stroke="#DC2626" stroke-width="3"/>
+      <circle cx="176" cy="372" r="9" fill="#DC2626"/>
+    </svg>
+  </div>
+  <svg class="arrow" style="left:288px" viewBox="0 0 40 24"><path d="M4 12 H32 M24 4 L33 12 L24 20" fill="none" stroke="#9FC9C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="step-l" style="left:80px"><div class="n">01</div><div class="t">찍고</div></div>
+  <!-- phone 2 -->
+  <div class="phone" style="left:332px">
+    <div class="abs" style="left:20px;right:20px;top:48px">
+      <div style="font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em">강도</div>
+      <div class="bar" style="margin-top:14px"><i style="left:70%"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:8px"><span>0</span><span>10</span></div>
+      <div style="font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;margin-top:26px">양상</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+        <span class="chip" style="height:28px;font-size:13px;padding:0 11px;background:var(--teal);color:#fff;border-color:var(--teal)">콕콕</span>
+        <span class="chip" style="height:28px;font-size:13px;padding:0 11px">욱신</span>
+        <span class="chip" style="height:28px;font-size:13px;padding:0 11px">묵직</span>
+        <span class="chip" style="height:28px;font-size:13px;padding:0 11px">쥐어짜는</span>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;margin-top:24px">시작</div>
+      <div style="margin-top:10px;height:34px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:600">어제 저녁</div>
+    </div>
+  </div>
+  <svg class="arrow" style="left:540px" viewBox="0 0 40 24"><path d="M4 12 H32 M24 4 L33 12 L24 20" fill="none" stroke="#9FC9C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="step-l" style="left:332px"><div class="n">02</div><div class="t">기록하고</div></div>
+  <!-- phone 3 -->
+  <div class="phone" style="left:584px">
+    <div class="abs" style="left:18px;right:18px;top:70px;padding:18px 16px;border-radius:16px;background:var(--teal-l);border:1px solid #BFE5E2">
+      <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#0F8F8C"/><path d="M20 10 V22 M20 28 V29" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <div style="margin-top:12px;font-size:17px;font-weight:750;line-height:1.35">오늘 안에<br>진료를 권해요</div>
+      <div style="margin-top:12px;height:6px;border-radius:3px;background:#BFE5E2;width:90%"></div>
+      <div style="margin-top:8px;height:6px;border-radius:3px;background:#BFE5E2;width:70%"></div>
+    </div>
+    <div class="abs" style="left:18px;right:18px;top:262px;height:40px;border-radius:12px;background:var(--teal);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">가까운 진료 안내</div>
+  </div>
+  <svg class="arrow" style="left:792px" viewBox="0 0 40 24"><path d="M4 12 H32 M24 4 L33 12 L24 20" fill="none" stroke="#9FC9C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="step-l" style="left:584px"><div class="n">03</div><div class="t">안내받고</div></div>
+  <!-- phone 4 -->
+  <div class="phone" style="left:836px">
+    <div class="abs" style="left:18px;right:18px;top:44px;bottom:22px;border-radius:14px;border:1px solid var(--line);padding:14px">
+      <div style="font-size:13px;font-weight:750">진료 준비 리포트</div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <svg width="56" height="96" viewBox="110 20 180 330" style="background:var(--soft);border-radius:8px"><use href="#silh" fill="#CFE3EC"/><circle cx="200" cy="342" r="8" fill="#FB923C" opacity=".6"/><path d="M200 342 Q182 352 176 372" stroke="#DC2626" stroke-width="3" fill="none" stroke-dasharray="4 4"/><circle cx="176" cy="372" r="10" fill="#DC2626"/></svg>
+        <div style="flex:1;padding-top:6px">
+          <div style="height:6px;border-radius:3px;background:var(--line)"></div>
+          <div style="height:6px;border-radius:3px;background:var(--line);margin-top:9px;width:80%"></div>
+          <div style="height:6px;border-radius:3px;background:var(--line);margin-top:9px;width:60%"></div>
+          <div class="bar" style="height:6px;margin-top:16px"></div>
+        </div>
+      </div>
+      <div style="margin-top:16px;font-size:11px;font-weight:700;color:var(--mute)">시간 경과</div>
+      <svg width="100%" height="50" viewBox="0 0 130 50" preserveAspectRatio="none" style="margin-top:6px"><path d="M2 40 C30 38 40 30 60 26 S100 12 128 8" stroke="#DC2626" stroke-width="2.5" fill="none"/><path d="M2 46 H128" stroke="#E3ECF1" stroke-width="2"/></svg>
+      <div style="height:6px;border-radius:3px;background:var(--line);margin-top:12px"></div>
+      <div style="height:6px;border-radius:3px;background:var(--line);margin-top:9px;width:70%"></div>
+    </div>
+  </div>
+  <div class="step-l" style="left:836px"><div class="n">04</div><div class="t">진료에 가져간다</div></div>
+  <!-- clinic -->
+  <svg class="abs" style="left:1060px;top:300px" width="140" height="200" viewBox="0 0 140 200">
+    <path d="M6 100 H40" stroke="#9FC9C7" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+    <rect x="52" y="52" width="80" height="100" rx="14" fill="#EAF3FB" stroke="#B9D2EE" stroke-width="2"/>
+    <rect x="80" y="70" width="24" height="24" rx="4" fill="#2668C9"/><path d="M92 75 V89 M85 82 H99" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <rect x="70" y="110" width="44" height="42" rx="4" fill="#fff" stroke="#B9D2EE" stroke-width="2"/>
+    <text x="92" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#47606F" font-family="Pretendard">진료실</text>
+  </svg>
+  <div class="foot"><span>내 몸 위에 기록하는 통증, 진료실까지</span><span>3 / 7</span></div>
+</section>
+
+<!-- 4. 3D 바디 포인팅 -->
+<section class="slide s4">
+  <div class="kicker">핵심 화면 · 3D 바디 포인팅</div>
+  <div class="title">통증을 말 대신,<br>몸 위에 찍는다</div>
+  <div class="abs" style="left:80px;top:262px">
+    <div style="font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.08em;margin-bottom:10px">레이어</div>
+    <div class="seg"><span>피부</span><span>근골격</span><span class="on">장기</span></div>
+    <div style="font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.08em;margin:34px 0 12px">통증 강도</div>
+    <div class="bar" style="width:250px;height:10px"></div>
+    <div style="display:flex;justify-content:space-between;width:250px;font-size:13px;color:var(--mute);margin-top:8px"><span>0</span><span>5</span><span>10</span></div>
+    <div style="font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.08em;margin:34px 0 12px">시간에 따른 이동</div>
+    <div style="display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2)">
+      <svg width="120" height="20" viewBox="0 0 120 20"><circle cx="10" cy="10" r="7" fill="#FB923C" opacity=".55"/><path d="M22 10 H96" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="108" cy="10" r="8" fill="#DC2626"/></svg>
+      <span>어제 저녁 → 오늘 아침</span>
+    </div>
+  </div>
+  <svg class="abs" style="left:400px;top:62px" width="400" height="600" viewBox="50 20 300 450">
+    <defs><linearGradient id="fadeM" x1="0" y1="0" x2="0" y2="1"><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="fadeMask"><rect x="0" y="0" width="400" height="470" fill="url(#fadeM)"/></mask></defs>
+    <g mask="url(#fadeMask)">
+      <use href="#silh" fill="url(#skinG)" stroke="#A9CAD8" stroke-width="1.5" opacity=".5"/>
+      <use href="#skeleton" opacity=".25"/>
+      <use href="#organs" opacity=".85"/>
+    </g>
+    <path d="M166 394 q-2 10 4 16" fill="none" stroke="#DC2626" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+    <circle cx="200" cy="342" r="7" fill="#FB923C" opacity=".6" stroke="#fff" stroke-width="1.5"/>
+    <path class="dash" d="M196 348 Q178 356 174 378" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="172" cy="386" r="24" fill="url(#hotG)"/>
+    <circle class="pulse" cx="172" cy="386" r="8" fill="none" stroke="#DC2626" stroke-width="2"/>
+    <circle class="pulse pulse2" cx="172" cy="386" r="8" fill="none" stroke="#DC2626" stroke-width="2"/>
+    <circle class="core" cx="172" cy="386" r="6.5" fill="#DC2626" stroke="#fff" stroke-width="1.5"/>
+  </svg>
+  <!-- leader -->
+  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1280" height="720"><path d="M572 546 L700 546 L760 300 L840 300" fill="none" stroke="#DC2626" stroke-width="1.5" opacity=".55"/><circle cx="840" cy="300" r="3.5" fill="#DC2626"/></svg>
+  <div class="abs card attr" style="left:840px;top:150px">
+    <div class="h"><svg width="12" height="12"><circle cx="6" cy="6" r="6" fill="#DC2626"/></svg>통증 포인트</div>
+    <div class="row"><span class="k">부위</span><span class="v">오른쪽 아랫배</span></div>
+    <div class="row"><span class="k">강도</span><span class="v" style="display:flex;align-items:center;gap:14px"><span class="bar" style="flex:1"><i style="left:70%"></i></span><span style="width:44px;text-align:right">7/10</span></span></div>
+    <div class="row"><span class="k">양상</span><span class="v">콕콕 찌르는</span></div>
+    <div class="row"><span class="k">시작</span><span class="v">어제 저녁 · 배꼽 주변에서 이동</span></div>
+  </div>
+  <div class="abs guide" style="left:840px;top:456px">
+    <span class="badge">진료 권고</span>
+    <div style="margin-top:12px;font-size:21px;font-weight:750;letter-spacing:-.02em">오늘 안에 진료를 받아보세요</div>
+    <div style="margin-top:8px;font-size:15px;color:var(--ink2);line-height:1.5">배꼽 주변에서 오른쪽 아랫배로 옮겨간 통증은 진료로 확인이 필요해요.</div>
+  </div>
+  <div class="abs disc" style="left:80px;top:640px">ⓘ 진단이 아닌, 진료 준비용 정보입니다 · 예시 화면</div>
+  <div class="foot"><span></span><span>4 / 7</span></div>
+</section>
+
+<!-- 5. AI 서술 분석 -->
+<section class="slide s5">
+  <div class="kicker">AI 서술 분석</div>
+  <div class="title">말하면, 몸 위에 정리된다</div>
+  <div class="stage-n" style="left:80px">① 말하기</div>
+  <div class="stage-n" style="left:376px">② 구조화</div>
+  <div class="stage-n" style="left:672px">③ 위치 제안</div>
+  <div class="stage-n" style="left:948px">④ 사용자 확인</div>
+  <div class="bubble" style="left:80px;top:268px;width:250px;font-size:22px;font-weight:600;padding:24px 26px;border-radius:24px 24px 24px 6px;background:var(--blue-l);border-color:#D2E1F6">“어제부터 오른쪽 아랫배가 콕콕 쑤셔요”</div>
+  <svg class="abs" style="left:80px;top:420px" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#F4F8FA" stroke="#E3ECF1"/><rect x="15" y="9" width="10" height="16" rx="5" fill="#8A9DA9"/><path d="M11 20 a9 9 0 0 0 18 0 M20 29 V33" stroke="#8A9DA9" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+  <div class="abs cap" style="left:130px;top:428px">말이나 글 그대로</div>
+  <div class="abs card" style="left:376px;top:268px;width:250px;padding:22px 20px 10px">
+    <div class="kv"><span class="k">부위</span><span class="v">오른쪽 아랫배</span></div>
+    <div class="kv"><span class="k">양상</span><span class="v">콕콕 쑤심</span></div>
+    <div class="kv"><span class="k">시작</span><span class="v">어제</span></div>
+  </div>
+  <svg class="abs" style="left:672px;top:246px" width="220" height="330" viewBox="90 110 220 330">
+    <use href="#silh" fill="url(#skinG)" stroke="#A9CAD8" stroke-width="1.5" opacity=".7"/>
+    <circle cx="172" cy="380" r="17" fill="none" stroke="#2668C9" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <circle cx="172" cy="380" r="7" fill="#2668C9" opacity=".8"/>
+  </svg>
+  <div class="bubble" style="left:690px;top:430px;font-size:15px;padding:10px 14px;border-radius:12px 12px 12px 4px;color:var(--blue);font-weight:600">여기가 맞나요?</div>
+  <div class="abs card" style="left:948px;top:268px;width:252px;padding:24px 22px">
+    <div style="font-size:18px;font-weight:750;line-height:1.4">이 위치와 내용으로<br>기록할까요?</div>
+    <div class="btn" style="width:100%;margin-top:22px;background:var(--teal);color:#fff">맞아요 ✓</div>
+    <div class="btn" style="width:100%;margin-top:10px;background:var(--soft);color:var(--ink2);border:1px solid var(--line)">위치 수정</div>
+  </div>
+  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1280" height="720">
+    <g fill="none" stroke="#9FC9C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M340 340 H364 M357 333 L365 340 L357 347"/>
+      <path d="M636 340 H660 M653 333 L661 340 L653 347"/>
+      <path d="M908 340 H932 M925 333 L933 340 L925 347"/>
+    </g>
+  </svg>
+  <div class="abs" style="left:80px;right:80px;top:612px;text-align:center;font-size:19px;font-weight:600;color:var(--ink2)">AI는 <span style="color:var(--blue)">제안</span>만 — 기록은 <span style="color:var(--teal)">사용자가 확인</span>해야 저장됩니다</div>
+  <div class="foot"><span></span><span>5 / 7</span></div>
+</section>
+
+<!-- 6. 신뢰 구조 -->
+<section class="slide s6">
+  <div class="kicker">신뢰 구조</div>
+  <div class="title">신뢰는 구조로 만든다</div>
+  <div class="card pillar" style="left:80px">
+    <div class="ic" style="background:var(--blue-l)"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#2668C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6 C9 4 13 4 16 7 C19 4 23 4 27 6 V25 C23 23 19 23 16 26 C13 23 9 23 5 25Z"/><path d="M16 7 V26"/><path d="M20 14 l2.5 2.5 L27 12" stroke="#0F8F8C"/></svg></div>
+    <h3>의사가 검수한<br>의학 지식베이스</h3>
+    <p>논문·진료지침을 근거로</p>
+  </div>
+  <div class="card pillar" style="left:464px">
+    <div class="ic" style="background:#FDECEC"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4 L29 27 H3Z"/><path d="M16 12 V19 M16 23 V23.5"/></svg></div>
+    <h3>위험 신호는<br>규칙으로 즉시</h3>
+    <p>정해진 규칙이 바로 응급 안내</p>
+  </div>
+  <div class="card pillar" style="left:848px">
+    <div class="ic" style="background:var(--teal-l)"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#0F8F8C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="20" height="14" rx="3"/><path d="M10 14 V10 a6 6 0 0 1 12 0 V14"/><path d="M16 19 V23"/></svg></div>
+    <h3>건강정보는<br>내가 통제</h3>
+    <p>별도 동의 · 암호화 · 삭제와 공유는 사용자가</p>
+  </div>
+  <div class="banner">
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M14 8 V22 a10 10 0 0 0 20 0 V8"/><path d="M24 32 V38 a9 9 0 0 0 18 0 V33"/><circle cx="42" cy="28" r="5"/><path d="M11 8 H17 M31 8 H37"/></svg>
+    <p>모든 의학 콘텐츠와 판단 로직은 현업 의사와 조율하고<br>검수한 뒤에만 배포합니다.</p>
+  </div>
+  <div class="foot"><span></span><span>6 / 7</span></div>
+</section>
+
+<!-- 7. 로드맵 & 다음 단계 -->
+<section class="slide s7">
+  <div class="kicker">로드맵 &amp; 다음 단계</div>
+  <div class="title">기록에서 시작해, 진료실까지 잇는다</div>
+  <svg class="abs" style="left:80px;top:262px" width="1120" height="22"><defs><linearGradient id="trk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1060" y2="0"><stop offset="0" stop-color="#0F8F8C"/><stop offset="1" stop-color="#2668C9"/></linearGradient></defs><path d="M11 11 H1060" stroke="url(#trk)" stroke-width="3"/><path d="M1060 11 H1110" stroke="#2668C9" stroke-width="3" stroke-dasharray="3 6"/></svg>
+  <div class="node" style="left:80px;color:var(--teal)"><div class="dot"></div><h3 style="color:var(--ink)">기록 · 시각화</h3><p>3D 바디 위 통증 기록과<br>진료 준비 리포트</p><span class="when" style="background:var(--teal-l);color:var(--teal)">1단계 · 시작</span></div>
+  <div class="node" style="left:466px;color:#1B7FAA"><div class="dot"></div><h3 style="color:var(--ink)">의심 질환 안내</h3><p>식약처 판단을 받은 뒤<br>근거 기반 안내로 확장</p><span class="when" style="background:#E4F1F7;color:#1B7FAA">2단계 · 확장</span></div>
+  <div class="node" style="left:852px;color:var(--blue)"><div class="dot"></div><h3 style="color:var(--ink)">병원 연계</h3><p>리포트를 진료 현장과<br>자연스럽게 연결</p><span class="when" style="background:var(--blue-l);color:var(--blue)">3단계 · 연결</span></div>
+  <div class="next">
+    <div class="lab">다음 단계</div>
+    <div class="it"><b>1</b>의료 자문단 구성</div>
+    <div class="it"><b>2</b>식약처 상담</div>
+    <div class="it"><b>3</b>MVP 개발</div>
+  </div>
+  <div class="foot"><span>내 몸 위에 기록하는 통증, 진료실까지</span><span>7 / 7</span></div>
+</section>
+
+</div>
+<div id="nav">← → 키 또는 클릭으로 이동</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')), i=0, deck=document.getElementById('deck');
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);deck.style.transform='translate(-50%,-50%) scale('+s+')';}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(el,k){el.classList.toggle('active',k===i)});if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));}
+  addEventListener('resize',fit);
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
+  });
+  addEventListener('click',function(e){ if(e.clientX < innerWidth*0.3) show(i-1); else show(i+1); });
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n)show(n-1)});
+  if(/shot/.test(location.search))document.body.classList.add('shot');
+  fit(); show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

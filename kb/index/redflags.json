@@ -1,0 +1,2069 @@
+{
+ "kb_version": "0.3.0",
+ "generated": "2026-11-27",
+ "status": "DRAFT_NOT_FOR_RELEASE",
+ "rules": [
+  {
+   "kb_id": "KB-RF-chest-acute",
+   "rule_id": "RF-CHEST-ACUTE",
+   "kb_version": "0.3.0",
+   "doc_type": "red_flag_rule",
+   "status": "DRAFT_NOT_FOR_RELEASE",
+   "review_status": "draft",
+   "reviewers": [],
+   "clinical_review": {
+    "required_specialties": [
+     "응급의학과",
+     "순환기내과"
+    ],
+    "reviewers": [],
+    "approved_at": null
+   },
+   "created": "2026-11-27",
+   "created_by": "kb-pipeline (AI 보조 초안)",
+   "language": "ko",
+   "rule_type": "deterministic",
+   "name_ko": "급성 가슴통증 응급 규칙",
+   "applies_to_regions": [
+    "chest_retrosternal",
+    "chest_left",
+    "chest_right",
+    "chest_lateral",
+    "chest_upper_back"
+   ],
+   "trigger": {
+    "logic": "ANY",
+    "note": "임계값(통증 강도·연령·지속시간)은 응급의학과 확정 전까지 TBD_physician. 현재는 보수적(해당 시 발동).",
+    "conditions": [
+     {
+      "id": "T1",
+      "all": [
+       {
+        "region_in": [
+         "chest_retrosternal",
+         "chest_left",
+         "chest_right"
+        ]
+       },
+       {
+        "quality_in": [
+         "pressure"
+        ]
+       }
+      ],
+      "claims": [
+       "C1",
+       "C2",
+       "C8"
+      ]
+     },
+     {
+      "id": "T2",
+      "all": [
+       {
+        "region_in": [
+         "chest_retrosternal",
+         "chest_left",
+         "chest_right",
+         "chest_lateral",
+         "chest_upper_back"
+        ]
+       },
+       {
+        "symptom_any": [
+         "diaphoresis",
+         "dyspnea",
+         "syncope",
+         "radiation_arm_jaw",
+         "nausea_vomiting"
+        ]
+       }
+      ],
+      "claims": [
+       "C1",
+       "C2",
+       "C3",
+       "C8",
+       "C9"
+      ]
+     },
+     {
+      "id": "T3",
+      "all": [
+       {
+        "region_in": [
+         "chest_retrosternal",
+         "chest_upper_back"
+        ]
+       },
+       {
+        "quality_in": [
+         "tearing",
+         "sudden_severe"
+        ]
+       }
+      ],
+      "claims": [
+       "C4",
+       "C5"
+      ]
+     },
+     {
+      "id": "T4",
+      "all": [
+       {
+        "region_in": [
+         "chest_lateral",
+         "chest_left",
+         "chest_right"
+        ]
+       },
+       {
+        "symptom_any": [
+         "dyspnea"
+        ]
+       },
+       {
+        "onset": "sudden"
+       }
+      ],
+      "claims": [
+       "C6",
+       "C7"
+      ]
+     },
+     {
+      "id": "T5",
+      "all": [
+       {
+        "region_in": [
+         "chest_retrosternal",
+         "chest_left",
+         "chest_right",
+         "chest_lateral"
+        ]
+       },
+       {
+        "symptom_any": [
+         "limb_swelling",
+         "calf_tenderness"
+        ]
+       }
+      ],
+      "claims": [
+       "C7"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "screen": "EMERGENCY_STOP",
+    "message_id": "MSG-RF-CHEST-001",
+    "draft_message_ko": "가슴 통증은 응급 상황일 수 있습니다. 지금 바로 119에 연락하거나 가까운 응급실로 가세요. 스스로 운전하지 마세요. (문구 초안 — 의사·법무 확정 전)",
+    "message_status": "draft_pending_physician_approval",
+    "actions": [
+     "show_emergency_screen",
+     "hide_condition_list",
+     "offer_call_119",
+     "log_event"
+    ],
+    "llm_override": "forbidden"
+   },
+   "claims": [
+    {
+     "id": "C1",
+     "source_id": "SRC-PMID-34709879",
+     "pmid": "34709879",
+     "location": "Setting Considerations, Rec 2 (COR 1, LOE C-LD)",
+     "source_level": "AHA/ACC 2021 권고(공식 슬라이드)",
+     "summary_ko": "진료실에서 ACS 등 생명 위협 원인이 의심되는 급성 가슴통증은 응급실로 긴급 이송, 가급적 EMS",
+     "anchor_phrase": "should be transported urgently to the ED, ideally by EMS",
+     "grounding": "verified_in_web_text",
+     "verification_url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2021/2021-Chest-Pain-Guideline-Slide-Set-PDF-102821.pdf"
+    },
+    {
+     "id": "C2",
+     "source_id": "SRC-PMID-34709879",
+     "pmid": "34709879",
+     "location": "Table 3, associated symptoms",
+     "source_level": "AHA/ACC 2021 표",
+     "summary_ko": "허혈과 흔히 동반: 호흡곤란, 두근거림, 식은땀, 어지러움, 전실신/실신, 상복부 통증, 오심·구토",
+     "anchor_phrase": "Common symptoms associated with myocardial ischemia include, but are not limited to, dyspnea, palpitations, diaphoresis, lightheadedness, presyncope or syncope, upper abdominal pain, or heartburn unrelated to meals and nausea or vomiting",
+     "grounding": "verified_in_web_text",
+     "verification_url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001029"
+    },
+    {
+     "id": "C3",
+     "source_id": "SRC-PMID-37904413",
+     "pmid": "37904413",
+     "location": "Clinical evaluation",
+     "source_level": "리뷰(2023)",
+     "summary_ko": "STEMI의 흔한 증상에 왼팔·목·턱 방사통 포함",
+     "anchor_phrase": "radiation of pain to the left arm, neck, or jaw",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C4",
+     "source_id": "SRC-PMID-38983974",
+     "pmid": "38983974",
+     "location": "Clinical symptoms specific for AD",
+     "source_level": "리뷰(2024)",
+     "summary_ko": "찢어지는/째지는 통증은 대동맥박리 양성우도비 10.8로 보고",
+     "anchor_phrase": "tearing or ripping pain (+LR 10.8)",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C5",
+     "source_id": "SRC-PMID-38983974",
+     "pmid": "38983974",
+     "location": "Clinical symptoms specific for AD",
+     "source_level": "리뷰(2024)",
+     "summary_ko": "갑작스러운 발병(+LR 2.6)도 의심 단서",
+     "anchor_phrase": "Sudden onset pain (+LR 2.6)",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C6",
+     "source_id": "SRC-PMID-40374117",
+     "pmid": "40374117",
+     "location": "Types and characteristics",
+     "source_level": "리뷰(2025)",
+     "summary_ko": "기흉은 갑작스러운 가슴통증/숨참으로 나타남",
+     "anchor_phrase": "usually present with a sudden-onset chest pain and/or breathlessness",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C7",
+     "source_id": "SRC-PMID-37207830",
+     "pmid": "37207830",
+     "location": "초록",
+     "source_level": "리뷰(2023)",
+     "summary_ko": "폐색전증은 비특이적 증상으로 나타날 수 있고 치료 지연은 치명적일 수 있음",
+     "anchor_phrase": "A delay in treatment can be fatal",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C8",
+     "source_id": "SRC-WEB-kjm_chest_pain_2023",
+     "pmid": null,
+     "location": "우선순위에 따른 급성 흉통의 감별 진단",
+     "source_level": "대한내과학회지 리뷰(2023)",
+     "summary_ko": "즉시 진단·치료가 없으면 생명을 위협하는 초응급 질환: 급성 심근경색증, 대동맥박리, 폐색전증을 우선 감별",
+     "anchor_phrase": "대표적인 질환으로는 급성 심근경색증(myocardial infarction), 대동맥 박리(aortic dissection), 폐동맥 색전(pulmonary embolism) 등이 있다",
+     "grounding": "verified_in_web_text",
+     "verification_url": "https://ekjm.org/journal/view.php?number=25842&viewtype=pubreader"
+    },
+    {
+     "id": "C9",
+     "source_id": "SRC-PMID-34709879",
+     "pmid": "34709879",
+     "location": "Setting Considerations, Rec 3 (COR 1, LOE C-LD)",
+     "source_level": "AHA/ACC 2021 권고(공식 슬라이드)",
+     "summary_ko": "급성 가슴통증은 장소와 무관하게 도착 10분 이내 심전도 획득·STEMI 판독",
+     "anchor_phrase": "an ECG should be acquired and reviewed for STEMI within 10 minutes of arrival",
+     "grounding": "verified_in_web_text",
+     "verification_url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2021/2021-Chest-Pain-Guideline-Slide-Set-PDF-102821.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "id": "SRC-PMID-34709879",
+     "type": "guideline",
+     "pmid": "34709879",
+     "pmcid": null,
+     "doi": "10.1161/CIR.0000000000001029",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34709879/",
+     "year": 2021,
+     "citation": "Gulati M, Levy PD, Mukherjee D, et al. 2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2021;144(22):e368-e454.",
+     "license": "출판사 저작권(CC 확인 불가) — 초록 메타데이터만 확인, 본문·초록 복제 금지",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-39308022",
+     "type": "meta_analysis",
+     "pmid": "39308022",
+     "pmcid": "PMC11834805",
+     "doi": "10.1080/02813432.2024.2406266",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11834805/",
+     "year": 2025,
+     "citation": "Raat W, Nees L, Vaes B. Diagnostic accuracy of signs and symptoms in acute coronary syndrome and acute myocardial infarction. Scand J Prim Health Care. 2025;43(1):111-119.",
+     "license": "CC BY-4.0",
+     "reuse": "excerpt_with_attribution"
+    },
+    {
+     "id": "SRC-PMID-37904413",
+     "type": "narrative_review",
+     "pmid": "37904413",
+     "pmcid": "PMC10615529",
+     "doi": "10.1097/MD.0000000000035687",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10615529/",
+     "year": 2023,
+     "citation": "Elendu C, Amaechi DC, Elendu TC, et al. Comprehensive review of ST-segment elevation myocardial infarction: Understanding pathophysiology, diagnostic strategies, and current treatment approaches. Medicine (Baltimore). 2023;102(43):e35687.",
+     "license": "CC BY-4.0",
+     "reuse": "excerpt_with_attribution"
+    },
+    {
+     "id": "SRC-PMID-38983974",
+     "type": "narrative_review",
+     "pmid": "38983974",
+     "pmcid": "PMC11231041",
+     "doi": "10.1002/emp2.13225",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11231041/",
+     "year": 2024,
+     "citation": "Briggs B, Cline D. Diagnosing aortic dissection: A review of this elusive, lethal diagnosis. J Am Coll Emerg Physicians Open. 2024;5(4):e13225.",
+     "license": "CC BY-NC-ND-4.0",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-40374117",
+     "type": "narrative_review",
+     "pmid": "40374117",
+     "pmcid": "PMC12159893",
+     "doi": "10.1016/j.clinme.2025.100327",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12159893/",
+     "year": 2025,
+     "citation": "Iqbal B, Hallifax R, Rahman NM. Pneumothorax: An update on clinical spectrum, diagnosis and management. Clin Med (Lond). 2025;25(3):100327.",
+     "license": "CC BY-NC-ND-4.0",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-37207830",
+     "type": "narrative_review",
+     "pmid": "37207830",
+     "pmcid": "PMC10568061",
+     "doi": "10.1016/j.ihj.2023.05.007",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10568061/",
+     "year": 2023,
+     "citation": "Khandait H, Harkut P, Khandait V, et al. Acute pulmonary embolism: Diagnosis and management. Indian Heart J. 2023;75(5):335-342.",
+     "license": "CC BY-NC-ND-4.0",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-WEB-kjm_chest_pain_2023",
+     "type": "narrative_review",
+     "pmid": null,
+     "pmcid": null,
+     "doi": null,
+     "url": "https://ekjm.org/journal/view.php?number=25842&viewtype=pubreader",
+     "year": 2023,
+     "citation": "이승헌, 김민철, 심두선, 홍영준, 김주한, 안영근, 정명호. 급성 흉통의 평가 및 감별 진단. Korean J Med. 2023;98(3):125-131.",
+     "license": "저널 라이선스 미확인 — 요약+링크만",
+     "reuse": "summary_and_link_only"
+    }
+   ],
+   "retrieval": {
+    "tool": "NCBI E-utilities",
+    "retrieved_on": "2026-11-27"
+   },
+   "evidence_tier_app": "A",
+   "safety": {
+    "sensitivity_first": true,
+    "llm_override": "forbidden"
+   },
+   "open_questions": [
+    "★ 가장 중요한 규칙 — 응급의학과·순환기내과 확정 필수",
+    "임계값(강도·연령·위험인자)과 '모든 가슴통증에 발동' 여부(과다 경고 vs 놓침) 정책 결정 필요",
+    "T5(가슴통증+다리 부종)는 근거가 간접적 — 의사 판단",
+    "여성·당뇨·고령 비전형 증상 처리 미정",
+    "C1·C2·C9는 공개 웹 본문으로 대조 완료(verified_in_web_text) — 원문 PDF 최종 대조는 검수 시 수행",
+    "AHA 권고 Rec 2는 '진료실' 상황 — 앱(원격 사용자) 상황에 그대로 적용할 수 있는지 의사 판단 필요"
+   ]
+  },
+  {
+   "kb_id": "KB-RF-abd-acute",
+   "rule_id": "RF-ABD-ACUTE",
+   "kb_version": "0.3.0",
+   "doc_type": "red_flag_rule",
+   "status": "DRAFT_NOT_FOR_RELEASE",
+   "review_status": "draft",
+   "reviewers": [],
+   "clinical_review": {
+    "required_specialties": [
+     "응급의학과",
+     "일반외과"
+    ],
+    "reviewers": [],
+    "approved_at": null
+   },
+   "created": "2026-11-27",
+   "created_by": "kb-pipeline (AI 보조 초안)",
+   "language": "ko",
+   "rule_type": "deterministic",
+   "name_ko": "급성복증(응급 복통) 규칙",
+   "applies_to_regions": [
+    "abd9_right_hypochondriac",
+    "abd9_epigastric",
+    "abd9_left_hypochondriac",
+    "abd9_right_iliac",
+    "abd9_left_iliac",
+    "abd_diffuse",
+    "abd9_umbilical",
+    "groin"
+   ],
+   "trigger": {
+    "logic": "ANY",
+    "note": "복부 영역 지정은 앱의 9분할 id를 사용. 조합은 TBD_physician.",
+    "conditions": [
+     {
+      "id": "T1",
+      "all": [
+       {
+        "region_in": [
+         "abd_diffuse",
+         "abd9_right_iliac",
+         "abd9_left_iliac",
+         "abd9_right_hypochondriac",
+         "abd9_left_hypochondriac",
+         "abd9_epigastric",
+         "abd9_umbilical"
+        ]
+       },
+       {
+        "symptom_any": [
+         "peritonitis_signs",
+         "shock_signs"
+        ]
+       }
+      ],
+      "claims": [
+       "C1"
+      ]
+     },
+     {
+      "id": "T2",
+      "all": [
+       {
+        "region_in": [
+         "abd_diffuse",
+         "abd9_umbilical",
+         "abd9_epigastric"
+        ]
+       },
+       {
+        "symptom_all": [
+         "nausea_vomiting",
+         "abdominal_distension",
+         "constipation"
+        ]
+       }
+      ],
+      "claims": [
+       "C2"
+      ]
+     },
+     {
+      "id": "T3",
+      "all": [
+       {
+        "region_in": [
+         "abd9_right_hypochondriac",
+         "abd9_epigastric"
+        ]
+       },
+       {
+        "symptom_all": [
+         "fever"
+        ]
+       },
+       {
+        "quality_in": [
+         "colicky",
+         "sudden_severe"
+        ]
+       }
+      ],
+      "claims": [
+       "C3",
+       "C4"
+      ]
+     },
+     {
+      "id": "T4",
+      "all": [
+       {
+        "region_in": [
+         "abd_diffuse",
+         "abd9_umbilical",
+         "abd9_epigastric"
+        ]
+       },
+       {
+        "quality_in": [
+         "sudden_severe"
+        ]
+       }
+      ],
+      "claims": [
+       "C5"
+      ]
+     },
+     {
+      "id": "T5",
+      "all": [
+       {
+        "region_in": [
+         "groin"
+        ]
+       },
+       {
+        "symptom_any": [
+         "groin_bulge"
+        ]
+       },
+       {
+        "symptom_any": [
+         "nausea_vomiting"
+        ]
+       }
+      ],
+      "claims": []
+     },
+     {
+      "id": "T6",
+      "all": [
+       {
+        "symptom_any": [
+         "pulsatile_mass"
+        ]
+       },
+       {
+        "quality_in": [
+         "sudden_severe"
+        ]
+       }
+      ],
+      "claims": [
+       "C6"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "screen": "EMERGENCY_STOP",
+    "message_id": "MSG-RF-ABD-001",
+    "draft_message_ko": "배가 매우 심하게 아프거나, 배가 딱딱하거나, 구토·열·어지러움이 함께 있으면 응급일 수 있습니다. 지금 응급실 진료를 받으세요. (문구 초안 — 의사 확정 전)",
+    "message_status": "draft_pending_physician_approval",
+    "actions": [
+     "show_emergency_screen",
+     "offer_call_119",
+     "log_event"
+    ],
+    "llm_override": "forbidden"
+   },
+   "claims": [
+    {
+     "id": "C1",
+     "source_id": "SRC-PMID-3963537",
+     "pmid": "3963537",
+     "location": "초록",
+     "source_level": "진단 인자 분석(1985)",
+     "summary_ko": "충수염 진단에 유용한 인자에 반발통 포함(국소 압통·백혈구 증가 등과 함께)",
+     "anchor_phrase": "migration of pain",
+     "grounding": "verified_in_abstract",
+     "verification_url": null
+    },
+    {
+     "id": "C2",
+     "source_id": "SRC-PMID-34217331",
+     "pmid": "34217331",
+     "location": "초록",
+     "source_level": "리뷰(2021)",
+     "summary_ko": "소장 폐색은 외과적 응급; 전형 증상은 복통·구토·팽만·변비",
+     "anchor_phrase": "Typical symptoms of small bowel obstruction are abdominal pa",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C3",
+     "source_id": "SRC-PMID-34233488",
+     "pmid": "34233488",
+     "location": "초록",
+     "source_level": "리뷰(2021)",
+     "summary_ko": "급성 담관염: 발열·쥐어짜는 상복부 통증·압통",
+     "anchor_phrase": "fever, colicky upper abdominal pain, and tenderness",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C4",
+     "source_id": "SRC-PMID-34023065",
+     "pmid": "34023065",
+     "location": "초록",
+     "source_level": "리뷰(2021)",
+     "summary_ko": "담관염은 신속한 인지·치료가 필요한 소화기 응급질환",
+     "anchor_phrase": "Cholangitis is a GI emergency requiring prompt recognition a",
+     "grounding": "verified_in_abstract",
+     "verification_url": null
+    },
+    {
+     "id": "C5",
+     "source_id": "SRC-PMID-28794797",
+     "pmid": "28794797",
+     "location": "초록",
+     "source_level": "리뷰(2017, WSES)",
+     "summary_ko": "진찰 소견에 비해 극심한 복통은 반증될 때까지 급성 장간막 허혈로 간주",
+     "anchor_phrase": "Severe abdominal pain out of proportion to physical examinat",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C6",
+     "source_id": "SRC-PMID-37576107",
+     "pmid": "37576107",
+     "location": "초록",
+     "source_level": "리뷰(2023)",
+     "summary_ko": "증상 있는 AAA는 막연한 복부·허리통증, 박동성 덩어리 호소 가능",
+     "anchor_phrase": "diffuse nonspecific abdominal and/or lower back pain",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "SRC-PMID-3963537",
+     "type": "primary_study",
+     "pmid": "3963537",
+     "pmcid": null,
+     "doi": "10.1016/s0196-0644(86)80993-3",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/3963537/",
+     "year": 1986,
+     "citation": "Alvarado A. A practical score for the early diagnosis of acute appendicitis. Ann Emerg Med. 1986;15(5):557-64.",
+     "license": "출판사 저작권(CC 확인 불가) — 초록 메타데이터만 확인, 본문·초록 복제 금지",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-34217331",
+     "type": "guideline",
+     "pmid": "34217331",
+     "pmcid": "PMC8254282",
+     "doi": "10.1186/s13017-021-00379-8",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8254282/",
+     "year": 2021,
+     "citation": "Amara Y, Leppaniemi A, Catena F, et al. Diagnosis and management of small bowel obstruction in virgin abdomen: a WSES position paper. World J Emerg Surg. 2021;16(1):36.",
+     "license": "CC BY-4.0",
+     "reuse": "excerpt_with_attribution"
+    },
+    {
+     "id": "SRC-PMID-34233488",
+     "type": "narrative_review",
+     "pmid": "34233488",
+     "pmcid": "PMC9327751",
+     "doi": "10.1259/bjr.20210417",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9327751/",
+     "year": 2021,
+     "citation": "Pötter-Lang S, Ba-Ssalamah A, Bastati N, et al. Modern imaging of cholangitis. Br J Radiol. 2021;94(1125):20210417.",
+     "license": "CC BY-NC-4.0",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-34023065",
+     "type": "guideline",
+     "pmid": "34023065",
+     "pmcid": null,
+     "doi": "10.1016/j.gie.2020.12.032",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34023065/",
+     "year": 2021,
+     "citation": "Buxbaum JL, Buitrago C, Lee A, et al. ASGE guideline on the management of cholangitis. Gastrointest Endosc. 2021;94(2):207-221.e14.",
+     "license": "출판사 저작권(CC 확인 불가) — 초록 메타데이터만 확인, 본문·초록 복제 금지",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-28794797",
+     "type": "guideline",
+     "pmid": "28794797",
+     "pmcid": "PMC5545843",
+     "doi": "10.1186/s13017-017-0150-5",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545843/",
+     "year": 2017,
+     "citation": "Bala M, Kashuk J, Moore EE, et al. Acute mesenteric ischemia: guidelines of the World Society of Emergency Surgery. World J Emerg Surg. 2017;12:38.",
+     "license": "CC BY-4.0",
+     "reuse": "excerpt_with_attribution"
+    },
+    {
+     "id": "SRC-PMID-37576107",
+     "type": "narrative_review",
+     "pmid": "37576107",
+     "pmcid": "PMC10416641",
+     "doi": "10.3389/fcvm.2023.1199804",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10416641/",
+     "year": 2023,
+     "citation": "Lin J, Chen S, Yao Y, et al. Status of diagnosis and therapy of abdominal aortic aneurysms. Front Cardiovasc Med. 2023;10:1199804.",
+     "license": "CC BY-4.0",
+     "reuse": "excerpt_with_attribution"
+    }
+   ],
+   "retrieval": {
+    "tool": "NCBI E-utilities",
+    "retrieved_on": "2026-11-27"
+   },
+   "evidence_tier_app": "B",
+   "safety": {
+    "sensitivity_first": true,
+    "llm_override": "forbidden"
+   },
+   "open_questions": [
+    "T5(감돈 탈장)는 근거 문장 미확보 — 의사 판단",
+    "복막자극 징후는 사용자가 스스로 판단하기 어려움 — UI 질문 문구 필요(예: 기침/걸을 때 악화?)",
+    "C1 anchor는 통증 이동 문구라 '반발통' 직접 근거가 아님 — 원문 재확인 필요",
+    "임신 가능 여성은 RF-PELVIS-PREGNANCY 병행"
+   ]
+  },
+  {
+   "kb_id": "KB-RF-pelvis-pregnancy",
+   "rule_id": "RF-PELVIS-PREGNANCY",
+   "kb_version": "0.3.0",
+   "doc_type": "red_flag_rule",
+   "status": "DRAFT_NOT_FOR_RELEASE",
+   "review_status": "draft",
+   "reviewers": [],
+   "clinical_review": {
+    "required_specialties": [
+     "산부인과",
+     "응급의학과"
+    ],
+    "reviewers": [],
+    "approved_at": null
+   },
+   "created": "2026-11-27",
+   "created_by": "kb-pipeline (AI 보조 초안)",
+   "language": "ko",
+   "rule_type": "deterministic",
+   "name_ko": "임신 가능 여성의 아랫배 통증 응급 규칙",
+   "applies_to_regions": [
+    "abd9_hypogastric",
+    "abd9_right_iliac",
+    "abd9_left_iliac",
+    "perineum_saddle"
+   ],
+   "trigger": {
+    "logic": "ANY",
+    "note": "'임신 가능성' 입력(마지막 월경·임신 테스트)은 앱 입력 설계 필요. TBD_physician.",
+    "conditions": [
+     {
+      "id": "T1",
+      "all": [
+       {
+        "region_in": [
+         "abd9_hypogastric",
+         "abd9_right_iliac",
+         "abd9_left_iliac"
+        ]
+       },
+       {
+        "symptom_any": [
+         "vaginal_bleeding",
+         "amenorrhea"
+        ]
+       },
+       {
+        "profile": "female_of_reproductive_age"
+       }
+      ],
+      "claims": [
+       "C1",
+       "C2"
+      ]
+     },
+     {
+      "id": "T2",
+      "all": [
+       {
+        "region_in": [
+         "abd9_hypogastric",
+         "abd9_right_iliac",
+         "abd9_left_iliac"
+        ]
+       },
+       {
+        "symptom_any": [
+         "syncope",
+         "shock_signs"
+        ]
+       },
+       {
+        "profile": "female_of_reproductive_age"
+       }
+      ],
+      "claims": [
+       "C2",
+       "C3"
+      ]
+     },
+     {
+      "id": "T3",
+      "all": [
+       {
+        "region_in": [
+         "abd9_hypogastric",
+         "abd9_right_iliac",
+         "abd9_left_iliac"
+        ]
+       },
+       {
+        "quality_in": [
+         "sudden_severe"
+        ]
+       },
+       {
+        "symptom_any": [
+         "nausea_vomiting"
+        ]
+       },
+       {
+        "profile": "female"
+       }
+      ],
+      "claims": [
+       "C4",
+       "C5"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "screen": "EMERGENCY_STOP",
+    "message_id": "MSG-RF-PELVIS-001",
+    "draft_message_ko": "임신했을 수 있고 아랫배가 아프며 출혈이 있거나 어지럽다면 응급일 수 있습니다. 바로 응급실이나 산부인과 응급 진료를 받으세요. (문구 초안 — 의사 확정 전)",
+    "message_status": "draft_pending_physician_approval",
+    "actions": [
+     "show_emergency_screen",
+     "offer_call_119",
+     "log_event"
+    ],
+    "llm_override": "forbidden"
+   },
+   "claims": [
+    {
+     "id": "C1",
+     "source_id": "SRC-PMID-40564186",
+     "pmid": "40564186",
+     "location": "초록",
+     "source_level": "리뷰(2025)",
+     "summary_ko": "자궁외임신은 무월경·약간의 질출혈·골반/복부 통증이 특징",
+     "anchor_phrase": "amenorrhea with some vaginal bleeding",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C2",
+     "source_id": "SRC-PMID-40564186",
+     "pmid": "40564186",
+     "location": "초록",
+     "source_level": "리뷰(2025)",
+     "summary_ko": "통증은 주로 아랫배, 퍼지는 통증은 생명 위협 가능성을 시사",
+     "anchor_phrase": "It is mostly located in the lower abdomen",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C3",
+     "source_id": "SRC-PMID-36999281",
+     "pmid": "36999281",
+     "location": "초록",
+     "source_level": "리뷰(2023)",
+     "summary_ko": "자궁외임신 파열은 임신 초기 모성 사망의 주요 원인",
+     "anchor_phrase": "ruptures are the leading cause of maternal mortality",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C4",
+     "source_id": "SRC-PMID-35770141",
+     "pmid": "35770141",
+     "location": "초록",
+     "source_level": "리뷰(2022)",
+     "summary_ko": "난소 염전은 전형적으로 갑작스러운 복통과 구토",
+     "anchor_phrase": "Torsion classically presents with sudden onset abdominal pai",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C5",
+     "source_id": "SRC-PMID-35770141",
+     "pmid": "35770141",
+     "location": "초록",
+     "source_level": "리뷰(2022)",
+     "summary_ko": "수술 시 상당수에서 난소 괴사 확인 — 지연 위험",
+     "anchor_phrase": "were found to have necrosis of the affected ovary at the tim",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "SRC-PMID-40564186",
+     "type": "narrative_review",
+     "pmid": "40564186",
+     "pmcid": "PMC12191334",
+     "doi": "10.3390/biomedicines13061465",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191334/",
+     "year": 2025,
+     "citation": "Papageorgiou D, Sapantzoglou I, Prokopakis I, et al. Tubal Ectopic Pregnancy: From Diagnosis to Treatment. Biomedicines. 2025;13(6).",
+     "license": "CC BY-4.0",
+     "reuse": "excerpt_with_attribution"
+    },
+    {
+     "id": "SRC-PMID-36999281",
+     "type": "narrative_review",
+     "pmid": "36999281",
+     "pmcid": "PMC10071153",
+     "doi": "10.1177/17455057231160349",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10071153/",
+     "year": 2023,
+     "citation": "Mullany K, Minneci M, Monjazeb R, et al. Overview of ectopic pregnancy diagnosis, management, and innovation. Womens Health (Lond). 2023;19:17455057231160349.",
+     "license": "CC BY-NC-4.0",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-35770141",
+     "type": "narrative_review",
+     "pmid": "35770141",
+     "pmcid": "PMC9236466",
+     "doi": "10.2147/OAEM.S342725",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9236466/",
+     "year": 2022,
+     "citation": "Scheier E. Diagnosis and Management of Pediatric Ovarian Torsion in the Emergency Department: Current Insights. Open Access Emerg Med. 2022;14:283-291.",
+     "license": "CC BY-NC-3.0",
+     "reuse": "summary_and_link_only"
+    }
+   ],
+   "retrieval": {
+    "tool": "NCBI E-utilities",
+    "retrieved_on": "2026-11-27"
+   },
+   "evidence_tier_app": "B",
+   "safety": {
+    "sensitivity_first": true,
+    "llm_override": "forbidden"
+   },
+   "open_questions": [
+    "T3는 임신 여부와 무관(염전) — 성별/연령 프로필 입력 설계 필요",
+    "RLQ 통증은 충수염과 중복 — 동시 표시 정책 필요",
+    "임신 테스트 음성이어도 배제 불가 문구 확정 필요"
+   ]
+  },
+  {
+   "kb_id": "KB-RF-headache-thunderclap",
+   "rule_id": "RF-HEADACHE-THUNDERCLAP",
+   "kb_version": "0.3.0",
+   "doc_type": "red_flag_rule",
+   "status": "DRAFT_NOT_FOR_RELEASE",
+   "review_status": "draft",
+   "reviewers": [],
+   "clinical_review": {
+    "required_specialties": [
+     "응급의학과",
+     "신경과",
+     "신경외과"
+    ],
+    "reviewers": [],
+    "approved_at": null
+   },
+   "created": "2026-11-27",
+   "created_by": "kb-pipeline (AI 보조 초안)",
+   "language": "ko",
+   "rule_type": "deterministic",
+   "name_ko": "벼락두통·뇌수막염 징후 규칙",
+   "applies_to_regions": [
+    "head_frontal",
+    "head_temporal",
+    "head_vertex",
+    "head_occipital",
+    "head_global",
+    "neck_posterior"
+   ],
+   "trigger": {
+    "logic": "ANY",
+    "note": "'1분 내 최고 강도' 같은 시간 기준은 신경과·응급의학과 확정(TBD_physician).",
+    "conditions": [
+     {
+      "id": "T1",
+      "all": [
+       {
+        "region_in": [
+         "head_frontal",
+         "head_temporal",
+         "head_vertex",
+         "head_occipital",
+         "head_global"
+        ]
+       },
+       {
+        "quality_in": [
+         "sudden_severe"
+        ]
+       }
+      ],
+      "claims": [
+       "C1",
+       "C2",
+       "C6"
+      ]
+     },
+     {
+      "id": "T2",
+      "all": [
+       {
+        "symptom_any": [
+         "headache"
+        ]
+       },
+       {
+        "symptom_any": [
+         "fever"
+        ]
+       },
+       {
+        "symptom_any": [
+         "neck_stiffness",
+         "altered_consciousness"
+        ]
+       }
+      ],
+      "claims": [
+       "C3",
+       "C4",
+       "C5"
+      ]
+     },
+     {
+      "id": "T3",
+      "all": [
+       {
+        "symptom_any": [
+         "headache"
+        ]
+       },
+       {
+        "symptom_any": [
+         "focal_neuro_deficit",
+         "altered_consciousness",
+         "seizure"
+        ]
+       }
+      ],
+      "claims": [
+       "C2"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "screen": "EMERGENCY_STOP",
+    "message_id": "MSG-RF-HEAD-001",
+    "draft_message_ko": "갑자기 시작된 극심한 두통, 또는 열·목 뻣뻣함·의식 변화·팔다리 이상이 함께 있는 두통은 응급일 수 있습니다. 지금 응급실로 가세요. (문구 초안 — 의사 확정 전)",
+    "message_status": "draft_pending_physician_approval",
+    "actions": [
+     "show_emergency_screen",
+     "offer_call_119",
+     "log_event"
+    ],
+    "llm_override": "forbidden"
+   },
+   "claims": [
+    {
+     "id": "C1",
+     "source_id": "SRC-PMID-30881537",
+     "pmid": "30881537",
+     "location": "Clinical",
+     "source_level": "리뷰(2019)",
+     "summary_ko": "SAH 두통은 갑작스럽고 심하며 '생애 최악의 두통'으로 표현",
+     "anchor_phrase": "sudden, severe headache often described as the worst of the patient",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C2",
+     "source_id": "SRC-PMID-30587518",
+     "pmid": "30587518",
+     "location": "초록",
+     "source_level": "SNNOOP10 리뷰(2019)",
+     "summary_ko": "이차성 두통 경고: 갑작스러운 발병, 신경학적 결손(의식 저하 포함)",
+     "anchor_phrase": "sudden or abrupt onset",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C3",
+     "source_id": "SRC-PMID-30587518",
+     "pmid": "30587518",
+     "location": "초록",
+     "source_level": "SNNOOP10 리뷰(2019)",
+     "summary_ko": "경고 징후에 전신 증상(발열) 포함",
+     "anchor_phrase": "systemic symptoms including fever",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C4",
+     "source_id": "SRC-PMID-15509818",
+     "pmid": "15509818",
+     "location": "초록",
+     "source_level": "코호트(NEJM 2004)",
+     "summary_ko": "세균성 수막염 환자 거의 모두 두통·발열·목경직·의식 변화 중 2개 이상",
+     "anchor_phrase": "almost all present with at least two of the four symptoms of headache, fever, neck stiffness, and altered mental status",
+     "grounding": "verified_in_abstract",
+     "verification_url": null
+    },
+    {
+     "id": "C5",
+     "source_id": "SRC-PMID-32524581",
+     "pmid": "32524581",
+     "location": "Background",
+     "source_level": "Cochrane 고찰(2020)",
+     "summary_ko": "급성 수막염은 응급질환, 치료 지연은 중대한 결과",
+     "anchor_phrase": "Delay in treatment can lead to serious outcomes",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C6",
+     "source_id": "SRC-PMID-29526058",
+     "pmid": "29526058",
+     "location": "Diagnosis",
+     "source_level": "대한신경외과학회 진료지침(2018), class I LOE B",
+     "summary_ko": "갑자기 발생한 심한 두통에서는 지주막하출혈 의심, CT 후 필요 시 요추천자",
+     "anchor_phrase": "A high level of suspicion for aSAH should exist in patients with acute onset of severe headache",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "SRC-PMID-30881537",
+     "type": "narrative_review",
+     "pmid": "30881537",
+     "pmcid": "PMC6404699",
+     "doi": "10.5811/westjem.2019.1.37352",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6404699/",
+     "year": 2019,
+     "citation": "Marcolini E, Hine J. Approach to the Diagnosis and Management of Subarachnoid Hemorrhage. West J Emerg Med. 2019;20(2):203-211.",
+     "license": "CC BY-4.0",
+     "reuse": "excerpt_with_attribution"
+    },
+    {
+     "id": "SRC-PMID-30587518",
+     "type": "narrative_review",
+     "pmid": "30587518",
+     "pmcid": "PMC6340385",
+     "doi": "10.1212/WNL.0000000000006697",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6340385/",
+     "year": 2019,
+     "citation": "Do TP, Remmers A, Schytz HW, et al. Red and orange flags for secondary headaches in clinical practice: SNNOOP10 list. Neurology. 2019;92(3):134-144.",
+     "license": "PMC 게재(CC 라이선스 표기 없음/맞춤 약관) — 재사용 조건 미확인",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-15509818",
+     "type": "primary_study",
+     "pmid": "15509818",
+     "pmcid": null,
+     "doi": "10.1056/NEJMoa040845",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15509818/",
+     "year": 2004,
+     "citation": "van de Beek D, de Gans J, Spanjaard L, et al. Clinical features and prognostic factors in adults with bacterial meningitis. N Engl J Med. 2004;351(18):1849-59.",
+     "license": "출판사 저작권(CC 확인 불가) — 초록 메타데이터만 확인, 본문·초록 복제 금지",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-32524581",
+     "type": "meta_analysis",
+     "pmid": "32524581",
+     "pmcid": "PMC7386453",
+     "doi": "10.1002/14651858.CD012824.pub2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386453/",
+     "year": 2020,
+     "citation": "Iguchi M, Noguchi Y, Yamamoto S, et al. Diagnostic test accuracy of jolt accentuation for headache in acute meningitis in the emergency setting. Cochrane Database Syst Rev. 2020;6(6):CD012824.",
+     "license": "PMC 게재(CC 라이선스 표기 없음/맞춤 약관) — 재사용 조건 미확인",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-37212182",
+     "type": "guideline",
+     "pmid": "37212182",
+     "pmcid": null,
+     "doi": "10.1161/STR.0000000000000436",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37212182/",
+     "year": 2023,
+     "citation": "Hoh BL, Ko NU, Amin-Hanjani S, et al. 2023 Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage: A Guideline From the American Heart Association/American Stroke Association. Stroke. 2023;54(7):e314-e370.",
+     "license": "출판사 저작권(CC 확인 불가) — 초록 메타데이터만 확인, 본문·초록 복제 금지",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-29526058",
+     "type": "guideline",
+     "pmid": "29526058",
+     "pmcid": "PMC5853198",
+     "doi": "10.3340/jkns.2017.0404.005",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5853198/",
+     "year": 2018,
+     "citation": "Cho WS, Kim JE, Park SQ, et al. Korean Clinical Practice Guidelines for Aneurysmal Subarachnoid Hemorrhage. J Korean Neurosurg Soc. 2018;61(2):127-166.",
+     "license": "CC BY-NC-4.0",
+     "reuse": "summary_and_link_only"
+    }
+   ],
+   "retrieval": {
+    "tool": "NCBI E-utilities",
+    "retrieved_on": "2026-11-27"
+   },
+   "evidence_tier_app": "B",
+   "safety": {
+    "sensitivity_first": true,
+    "llm_override": "forbidden"
+   },
+   "open_questions": [
+    "벼락두통 정의(1분 내 최고조) 문장 미확보 — SAH 리뷰 본문 재확인",
+    "50세 이상 새 두통 등 SNNOOP10 나머지 항목을 오렌지 플래그(당일)로 둘지 의사 결정",
+    "소아·영아 수막염은 범위 외"
+   ]
+  },
+  {
+   "kb_id": "KB-RF-cauda-equina",
+   "rule_id": "RF-CAUDA-EQUINA",
+   "kb_version": "0.3.0",
+   "doc_type": "red_flag_rule",
+   "status": "DRAFT_NOT_FOR_RELEASE",
+   "review_status": "draft",
+   "reviewers": [],
+   "clinical_review": {
+    "required_specialties": [
+     "신경외과",
+     "정형외과",
+     "응급의학과"
+    ],
+    "reviewers": [],
+    "approved_at": null
+   },
+   "created": "2026-11-27",
+   "created_by": "kb-pipeline (AI 보조 초안)",
+   "language": "ko",
+   "rule_type": "deterministic",
+   "name_ko": "마미증후군 의심 규칙",
+   "applies_to_regions": [
+    "back_lumbar",
+    "back_sacral_buttock",
+    "perineum_saddle",
+    "leg_posterior_radiating"
+   ],
+   "trigger": {
+    "logic": "ANY",
+    "note": "경고 소견 중 '1개'로 발동(민감도 우선) — 특이도·과다 경고는 의사 결정(TBD_physician).",
+    "conditions": [
+     {
+      "id": "T1",
+      "all": [
+       {
+        "region_in": [
+         "back_lumbar",
+         "back_sacral_buttock",
+         "leg_posterior_radiating",
+         "perineum_saddle"
+        ]
+       },
+       {
+        "symptom_any": [
+         "saddle_anesthesia"
+        ]
+       }
+      ],
+      "claims": [
+       "C1"
+      ]
+     },
+     {
+      "id": "T2",
+      "all": [
+       {
+        "region_in": [
+         "back_lumbar",
+         "back_sacral_buttock",
+         "leg_posterior_radiating",
+         "perineum_saddle"
+        ]
+       },
+       {
+        "symptom_any": [
+         "bladder_bowel_dysfunction"
+        ]
+       }
+      ],
+      "claims": [
+       "C1"
+      ]
+     },
+     {
+      "id": "T3",
+      "all": [
+       {
+        "region_in": [
+         "back_lumbar",
+         "leg_posterior_radiating"
+        ]
+       },
+       {
+        "symptom_any": [
+         "limb_weakness"
+        ]
+       },
+       {
+        "symptom_any": [
+         "radiation_leg"
+        ]
+       }
+      ],
+      "claims": [
+       "C2"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "screen": "EMERGENCY_STOP",
+    "message_id": "MSG-RF-CES-001",
+    "draft_message_ko": "허리 통증과 함께 항문·성기 주변 감각 이상, 소변·대변 조절 문제, 다리 힘 빠짐이 있다면 응급일 수 있습니다. 바로 응급실로 가세요. (문구 초안 — 의사 확정 전)",
+    "message_status": "draft_pending_physician_approval",
+    "actions": [
+     "show_emergency_screen",
+     "offer_call_119",
+     "log_event"
+    ],
+    "llm_override": "forbidden"
+   },
+   "claims": [
+    {
+     "id": "C1",
+     "source_id": "SRC-PMID-40000448",
+     "pmid": "40000448",
+     "location": "RESULTS",
+     "source_level": "체계적 고찰(2025)",
+     "summary_ko": "지침들의 공통 적색경보: 회음부/안장 감각 이상, 방광·장 기능 이상; 경보 시 긴급 MRI",
+     "anchor_phrase": "Red flags included in all papers were perianal/perineal/saddle sensory disturbance and bladder or bowel dysfunction",
+     "grounding": "verified_in_abstract",
+     "verification_url": null
+    },
+    {
+     "id": "C2",
+     "source_id": "SRC-PMID-40000448",
+     "pmid": "40000448",
+     "location": "RESULTS",
+     "source_level": "체계적 고찰(2025)",
+     "summary_ko": "9편 중 8편 좌골신경통, 5편 새 운동 약화 포함",
+     "anchor_phrase": "8/9 papers included radicular/sciatic pain, 5/9 included new motor weakness",
+     "grounding": "verified_in_abstract",
+     "verification_url": null
+    },
+    {
+     "id": "C3",
+     "source_id": "SRC-PMID-28637110",
+     "pmid": "28637110",
+     "location": "초록",
+     "source_level": "체계적 고찰(2017)",
+     "summary_ko": "'적색경보' 증상 다수가 이미 후기·비가역 소견 — 조기 위험 환자 의뢰 강조",
+     "anchor_phrase": "Only 32% of the symptoms/signs were true",
+     "grounding": "verified_in_abstract",
+     "verification_url": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "SRC-PMID-40000448",
+     "type": "guideline",
+     "pmid": "40000448",
+     "pmcid": null,
+     "doi": "10.1007/s00586-025-08732-0",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40000448/",
+     "year": 2025,
+     "citation": "Hennessy O, Devitt AT, Synnott K, et al. Assessment and early investigation of cauda equina syndrome- a systematic review of existing international guidelines and summary of the current evidence. Eur Spine J. 2025;34(4):1545-1551.",
+     "license": "출판사 저작권(CC 확인 불가) — 초록 메타데이터만 확인, 본문·초록 복제 금지",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-28637110",
+     "type": "guideline",
+     "pmid": "28637110",
+     "pmcid": null,
+     "doi": "10.1080/02688697.2017.1297364",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28637110/",
+     "year": 2017,
+     "citation": "Todd NV. Guidelines for cauda equina syndrome. Red flags and white flags. Systematic review and implications for triage. Br J Neurosurg. 2017;31(3):336-339.",
+     "license": "출판사 저작권(CC 확인 불가) — 초록 메타데이터만 확인, 본문·초록 복제 금지",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-35180641",
+     "type": "meta_analysis",
+     "pmid": "35180641",
+     "pmcid": null,
+     "doi": "10.1016/j.msksp.2022.102523",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35180641/",
+     "year": 2022,
+     "citation": "Tabrah J, Wilson N, Phillips D, et al. Can digital rectal examination be used to detect cauda equina compression in people presenting with acute cauda equina syndrome? A systematic review and meta-analysis of diagnostic test accuracy studies. Musculoskelet Sci Pract. 2022;58:102523.",
+     "license": "출판사 저작권(CC 확인 불가) — 초록 메타데이터만 확인, 본문·초록 복제 금지",
+     "reuse": "summary_and_link_only"
+    }
+   ],
+   "retrieval": {
+    "tool": "NCBI E-utilities",
+    "retrieved_on": "2026-11-27"
+   },
+   "evidence_tier_app": "B",
+   "safety": {
+    "sensitivity_first": true,
+    "llm_override": "forbidden"
+   },
+   "open_questions": [
+    "★ 후기 증상만 경고하면 늦음(C3) — 조기 단계 증상(양측 좌골신경통·진행성 약화) 처리를 의사와 설계",
+    "DRE는 앱이 안내하지 않음(35180641)",
+    "허리디스크 환자 전체에 경고가 뜨는 과다 경고 문제"
+   ]
+  },
+  {
+   "kb_id": "KB-RF-leg-dvt",
+   "rule_id": "RF-LEG-DVT",
+   "kb_version": "0.3.0",
+   "doc_type": "red_flag_rule",
+   "status": "DRAFT_NOT_FOR_RELEASE",
+   "review_status": "draft",
+   "reviewers": [],
+   "clinical_review": {
+    "required_specialties": [
+     "혈관외과",
+     "응급의학과",
+     "순환기내과"
+    ],
+    "reviewers": [],
+    "approved_at": null
+   },
+   "created": "2026-11-27",
+   "created_by": "kb-pipeline (AI 보조 초안)",
+   "language": "ko",
+   "rule_type": "deterministic",
+   "name_ko": "다리 부종·통증(심부정맥혈전 의심) 규칙",
+   "applies_to_regions": [
+    "lower_leg_calf",
+    "thigh"
+   ],
+   "trigger": {
+    "logic": "ANY",
+    "note": "Wells 점수는 앱에서 계산하지 않음(검증 전). 조합은 TBD_physician.",
+    "conditions": [
+     {
+      "id": "T1",
+      "all": [
+       {
+        "region_in": [
+         "lower_leg_calf",
+         "thigh"
+        ]
+       },
+       {
+        "symptom_any": [
+         "limb_swelling"
+        ]
+       }
+      ],
+      "claims": [
+       "C1",
+       "C3",
+       "C4"
+      ]
+     },
+     {
+      "id": "T2",
+      "all": [
+       {
+        "region_in": [
+         "lower_leg_calf",
+         "thigh"
+        ]
+       },
+       {
+        "symptom_any": [
+         "limb_swelling",
+         "calf_tenderness"
+        ]
+       },
+       {
+        "symptom_any": [
+         "dyspnea"
+        ]
+       }
+      ],
+      "claims": [
+       "C2"
+      ],
+      "escalate_to": "RF-CHEST-ACUTE"
+     }
+    ]
+   },
+   "output": {
+    "screen": "SAME_DAY_ALERT",
+    "message_id": "MSG-RF-LEG-001",
+    "draft_message_ko": "한쪽 다리가 붓고 아프다면 혈전일 수 있어 오늘 안에 진료를 받으세요. 숨이 차거나 가슴이 아프면 즉시 응급실로 가세요. (문구 초안 — 의사 확정 전)",
+    "message_status": "draft_pending_physician_approval",
+    "actions": [
+     "show_same_day_alert",
+     "log_event"
+    ],
+    "llm_override": "forbidden"
+   },
+   "claims": [
+    {
+     "id": "C1",
+     "source_id": "SRC-PMID-40956909",
+     "pmid": "40956909",
+     "location": "Conclusion",
+     "source_level": "서술적 리뷰(2025, 원위부 DVT)",
+     "summary_ko": "원위부 DVT는 양성·자연소실 질환이 아니며 잠재적으로 심각한 위험",
+     "anchor_phrase": "is not a benign and self-limiting condition",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C2",
+     "source_id": "SRC-PMID-37207830",
+     "pmid": "37207830",
+     "location": "초록",
+     "source_level": "리뷰(2023)",
+     "summary_ko": "폐색전증 치료 지연은 치명적일 수 있음",
+     "anchor_phrase": "A delay in treatment can be fatal",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C3",
+     "source_id": "SRC-PMID-22287864",
+     "pmid": "22287864",
+     "location": "Clinical presentation",
+     "source_level": "리뷰(2011)",
+     "summary_ko": "증상이 있는 근위부 DVT는 다리 통증·종아리 압통·다리 부종으로 나타날 수 있음",
+     "anchor_phrase": "Symptomatic patients with proximal DVT may present with lower extremity pain, calf tenderness, and lower extremity swelling",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C4",
+     "source_id": "SRC-PMID-27699156",
+     "pmid": "27699156",
+     "location": "Diagnosis",
+     "source_level": "한국 진료지침(2016)",
+     "summary_ko": "DVT 증상(부종·통증·홍반)은 비특이적",
+     "anchor_phrase": "symptoms of acute DVT, including edema, pain, and erythema, are non-specific",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "SRC-PMID-40956909",
+     "type": "narrative_review",
+     "pmid": "40956909",
+     "pmcid": "PMC12441256",
+     "doi": "10.1177/00368504251364934",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12441256/",
+     "year": 2025,
+     "citation": "Tang Y, Luo Z, Ye X. Isolated distal deep vein thrombosis: Diagnosis and management. Sci Prog. 2025;108(3):368504251364934.",
+     "license": "CC BY-NC-4.0",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-37207830",
+     "type": "narrative_review",
+     "pmid": "37207830",
+     "pmcid": "PMC10568061",
+     "doi": "10.1016/j.ihj.2023.05.007",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10568061/",
+     "year": 2023,
+     "citation": "Khandait H, Harkut P, Khandait V, et al. Acute pulmonary embolism: Diagnosis and management. Indian Heart J. 2023;75(5):335-342.",
+     "license": "CC BY-NC-ND-4.0",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-22287864",
+     "type": "primary_study",
+     "pmid": "22287864",
+     "pmcid": "PMC3262341",
+     "doi": "10.2147/JBM.S19009",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3262341/",
+     "year": 2011,
+     "citation": "Kesieme E, Kesieme C, Jebbin N, et al. Deep vein thrombosis: a clinical review. J Blood Med. 2011;2:59-69.",
+     "license": "PMC 게재(CC 라이선스 표기 없음/맞춤 약관) — 재사용 조건 미확인",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-27699156",
+     "type": "guideline",
+     "pmid": "27699156",
+     "pmcid": "PMC5045251",
+     "doi": "10.5758/vsi.2016.32.3.77",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5045251/",
+     "year": 2016,
+     "citation": "Min SK, Kim YH, Joh JH, et al. Diagnosis and Treatment of Lower Extremity Deep Vein Thrombosis: Korean Practice Guidelines. Vasc Specialist Int. 2016;32(3):77-104.",
+     "license": "CC BY-NC-4.0",
+     "reuse": "summary_and_link_only"
+    }
+   ],
+   "retrieval": {
+    "tool": "NCBI E-utilities",
+    "retrieved_on": "2026-11-27"
+   },
+   "evidence_tier_app": "D",
+   "safety": {
+    "sensitivity_first": true,
+    "llm_override": "forbidden"
+   },
+   "open_questions": [
+    "근거 출처가 원위부 DVT 한정 서술적 리뷰 — 임상 가이드라인(ASH/NICE)으로 보강 필요",
+    "v3: T1(다리 부종) 근거 연결(C3·C4). 비특이성(C4) 때문에 과다 경보 가능 — 임계·문구는 의사 확정"
+   ]
+  },
+  {
+   "kb_id": "KB-RF-eye-acute",
+   "rule_id": "RF-EYE-ACUTE",
+   "kb_version": "0.3.0",
+   "doc_type": "red_flag_rule",
+   "status": "DRAFT_NOT_FOR_RELEASE",
+   "review_status": "draft",
+   "reviewers": [],
+   "clinical_review": {
+    "required_specialties": [
+     "안과",
+     "응급의학과"
+    ],
+    "reviewers": [],
+    "approved_at": null
+   },
+   "created": "2026-11-27",
+   "created_by": "kb-pipeline (AI 보조 초안)",
+   "language": "ko",
+   "rule_type": "deterministic",
+   "name_ko": "급성 눈 통증·시력 이상 규칙",
+   "applies_to_regions": [
+    "face_periorbital"
+   ],
+   "trigger": {
+    "logic": "ANY",
+    "note": "TBD_physician",
+    "conditions": [
+     {
+      "id": "T1",
+      "all": [
+       {
+        "region_in": [
+         "face_periorbital"
+        ]
+       },
+       {
+        "symptom_any": [
+         "visual_disturbance"
+        ]
+       },
+       {
+        "symptom_any": [
+         "nausea_vomiting",
+         "headache",
+         "eye_redness"
+        ]
+       }
+      ],
+      "claims": [
+       "C1"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "screen": "EMERGENCY_STOP",
+    "message_id": "MSG-RF-EYE-001",
+    "draft_message_ko": "눈이 갑자기 아프고 시야가 흐려지거나 구토가 있으면 시력을 잃을 수 있는 응급일 수 있습니다. 지금 응급실이나 안과 응급 진료를 받으세요. (문구 초안 — 의사 확정 전)",
+    "message_status": "draft_pending_physician_approval",
+    "actions": [
+     "show_emergency_screen",
+     "log_event"
+    ],
+    "llm_override": "forbidden"
+   },
+   "claims": [
+    {
+     "id": "C1",
+     "source_id": "SRC-PMID-26535174",
+     "pmid": "26535174",
+     "location": "초록",
+     "source_level": "리뷰(2015)",
+     "summary_ko": "급성 폐쇄각 녹내장은 안과 응급; 늦은 인지는 실명 초래; 전형 증상은 갑작스러운 눈 통증·두통·시야 흐림·오심·구토",
+     "anchor_phrase": "Typical presenting symptoms are acute onset of ocular pain, headache, blurred vision, nausea and vomiting",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "SRC-PMID-26535174",
+     "type": "narrative_review",
+     "pmid": "26535174",
+     "pmcid": "PMC4614311",
+     "doi": "10.5339/qmj.2015.6",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4614311/",
+     "year": 2015,
+     "citation": "Ah-Kee EY, Egong E, Shafi A, et al. A review of drug-induced acute angle closure glaucoma for non-ophthalmologists. Qatar Med J. 2015;2015(1):6.",
+     "license": "PMC 게재(CC 라이선스 표기 없음/맞춤 약관) — 재사용 조건 미확인",
+     "reuse": "summary_and_link_only"
+    }
+   ],
+   "retrieval": {
+    "tool": "NCBI E-utilities",
+    "retrieved_on": "2026-11-27"
+   },
+   "evidence_tier_app": "C",
+   "safety": {
+    "sensitivity_first": true,
+    "llm_override": "forbidden"
+   },
+   "open_questions": [
+    "콘택트렌즈·외상·화학물질 노출 등 다른 안과 응급은 미포함",
+    "충혈 매핑 근거 없음"
+   ]
+  },
+  {
+   "kb_id": "KB-RF-joint-hot",
+   "rule_id": "RF-JOINT-HOT",
+   "kb_version": "0.3.0",
+   "doc_type": "red_flag_rule",
+   "status": "DRAFT_NOT_FOR_RELEASE",
+   "review_status": "draft",
+   "reviewers": [],
+   "clinical_review": {
+    "required_specialties": [
+     "정형외과",
+     "류마티스내과",
+     "응급의학과"
+    ],
+    "reviewers": [],
+    "approved_at": null
+   },
+   "created": "2026-11-27",
+   "created_by": "kb-pipeline (AI 보조 초안)",
+   "language": "ko",
+   "rule_type": "deterministic",
+   "name_ko": "열감·발열 동반 관절 부종(화농성 관절염 배제) 규칙",
+   "applies_to_regions": [
+    "knee",
+    "ankle",
+    "hip",
+    "shoulder",
+    "elbow",
+    "wrist_hand"
+   ],
+   "trigger": {
+    "logic": "ANY",
+    "note": "TBD_physician",
+    "conditions": [
+     {
+      "id": "T1",
+      "all": [
+       {
+        "region_in": [
+         "knee",
+         "ankle",
+         "hip",
+         "shoulder",
+         "elbow",
+         "wrist_hand"
+        ]
+       },
+       {
+        "symptom_any": [
+         "joint_swelling",
+         "joint_redness_warmth"
+        ]
+       },
+       {
+        "symptom_any": [
+         "fever"
+        ]
+       }
+      ],
+      "claims": [
+       "C1",
+       "C2"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "screen": "SAME_DAY_ALERT",
+    "message_id": "MSG-RF-JOINT-001",
+    "draft_message_ko": "한 관절이 붓고 뜨겁고 열이 난다면 관절 감염일 수 있어 오늘 안에 진료를 받으세요. (문구 초안 — 의사 확정 전)",
+    "message_status": "draft_pending_physician_approval",
+    "actions": [
+     "show_same_day_alert",
+     "log_event"
+    ],
+    "llm_override": "forbidden"
+   },
+   "claims": [
+    {
+     "id": "C1",
+     "source_id": "SRC-PMID-37249986",
+     "pmid": "37249986",
+     "location": "Introduction",
+     "source_level": "리뷰(2023)",
+     "summary_ko": "급성 화농성 관절염은 드물지만 심각한 정형외과 응급이며, 치료하지 않으면 패혈증으로 진행 가능",
+     "anchor_phrase": "rare and serious orthopedic emergency",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C2",
+     "source_id": "SRC-PMID-37919201",
+     "pmid": "37919201",
+     "location": "초록",
+     "source_level": "스페인 지침 요약(2024)",
+     "summary_ko": "화농성 관절염은 관절 파괴 위험 때문에 의학적 응급",
+     "anchor_phrase": "is a medical emergency because of the risk of joint destruction and subsequent sequelae",
+     "grounding": "verified_in_abstract",
+     "verification_url": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "SRC-PMID-37249986",
+     "type": "narrative_review",
+     "pmid": "37249986",
+     "pmcid": "PMC10214960",
+     "doi": "10.3389/fcimb.2023.1193645",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10214960/",
+     "year": 2023,
+     "citation": "He M, Arthur Vithran DT, Pan L, et al. An update on recent progress of the epidemiology, etiology, diagnosis, and treatment of acute septic arthritis: a review. Front Cell Infect Microbiol. 2023;13:1193645.",
+     "license": "CC BY-4.0",
+     "reuse": "excerpt_with_attribution"
+    },
+    {
+     "id": "SRC-PMID-37919201",
+     "type": "guideline",
+     "pmid": "37919201",
+     "pmcid": null,
+     "doi": "10.1016/j.eimce.2023.07.007",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37919201/",
+     "year": 2024,
+     "citation": "Benito N, Martínez-Pastor JC, Lora-Tamayo J, et al. Executive summary: Guidelines for the diagnosis and treatment of septic arthritis in adults and children, developed by the GEIO (SEIMC), SEIP and SECOT. Enferm Infecc Microbiol Clin (Engl Ed). 2024;42(4):208-214.",
+     "license": "출판사 저작권(CC 확인 불가) — 초록 메타데이터만 확인, 본문·초록 복제 금지",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-31899698",
+     "type": "narrative_review",
+     "pmid": "31899698",
+     "pmcid": null,
+     "doi": "10.2106/JBJS.RVW.19.00059",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31899698/",
+     "year": 2020,
+     "citation": "Elsissy JG, Liu JN, Wilton PJ, et al. Bacterial Septic Arthritis of the Adult Native Knee Joint: A Review. JBJS Rev. 2020;8(1):e0059.",
+     "license": "출판사 저작권(CC 확인 불가) — 초록 메타데이터만 확인, 본문·초록 복제 금지",
+     "reuse": "summary_and_link_only"
+    }
+   ],
+   "retrieval": {
+    "tool": "NCBI E-utilities",
+    "retrieved_on": "2026-11-27"
+   },
+   "evidence_tier_app": "D",
+   "safety": {
+    "sensitivity_first": true,
+    "llm_override": "forbidden"
+   },
+   "open_questions": [
+    "★ 증상 조합 근거 문장 미확보 — 트리거는 unverified",
+    "스페인 지침(37919201) 초록은 '의료 응급' 서술만 — 본문 확인 필요",
+    "출처가 '화농성 관절염은 응급'임을 확인 — 발열+열감+붓기 조합 트리거는 여전히 근거 문장 없음(unverified)",
+    "출처상 응급인데 규칙 수준은 same_day — 의사 확정 필요(상향 검토)"
+   ]
+  },
+  {
+   "kb_id": "KB-RF-scrotum-acute",
+   "rule_id": "RF-SCROTUM-ACUTE",
+   "kb_version": "0.3.0",
+   "doc_type": "red_flag_rule",
+   "status": "DRAFT_NOT_FOR_RELEASE",
+   "review_status": "draft",
+   "reviewers": [],
+   "clinical_review": {
+    "required_specialties": [
+     "비뇨의학과",
+     "응급의학과"
+    ],
+    "reviewers": [],
+    "approved_at": null
+   },
+   "created": "2026-11-27",
+   "created_by": "kb-pipeline (AI 보조 초안)",
+   "language": "ko",
+   "rule_type": "deterministic",
+   "name_ko": "급성 음낭(고환) 통증 응급 규칙(고환 염전 배제)",
+   "applies_to_regions": [
+    "scrotum_testis"
+   ],
+   "trigger": {
+    "logic": "ANY",
+    "note": "TBD_physician — 현재는 보수적(음낭 영역 통증이면 발동). 소아의 하복부·사타구니 통증 연결은 추론층(INF) 후보로만 존재, 규칙 아님.",
+    "conditions": [
+     {
+      "id": "T1",
+      "all": [
+       {
+        "region_in": [
+         "scrotum_testis"
+        ]
+       }
+      ],
+      "claims": [
+       "C1",
+       "C2"
+      ]
+     },
+     {
+      "id": "T2",
+      "all": [
+       {
+        "region_in": [
+         "scrotum_testis"
+        ]
+       },
+       {
+        "quality_in": [
+         "sudden_severe"
+        ]
+       }
+      ],
+      "claims": [
+       "C3"
+      ]
+     },
+     {
+      "id": "T3",
+      "all": [
+       {
+        "region_in": [
+         "scrotum_testis"
+        ]
+       },
+       {
+        "symptom_any": [
+         "nausea_vomiting"
+        ]
+       }
+      ],
+      "claims": [
+       "C3"
+      ]
+     }
+    ]
+   },
+   "output": {
+    "screen": "EMERGENCY_STOP",
+    "message_id": "MSG-RF-SCROTUM-001",
+    "draft_message_ko": "갑자기 고환(음낭)이 아프다면 고환이 꼬인 응급 상황일 수 있습니다. 몇 시간 안에 치료해야 고환을 살릴 수 있으니 지금 응급실로 가세요. (문구 초안 — 의사 확정 전)",
+    "message_status": "draft_pending_physician_approval",
+    "actions": [
+     "show_emergency_screen",
+     "hide_condition_list",
+     "offer_call_119",
+     "log_event"
+    ],
+    "llm_override": "forbidden"
+   },
+   "claims": [
+    {
+     "id": "C1",
+     "source_id": "SRC-PMID-25598931",
+     "pmid": "25598931",
+     "location": "Testicular torsion",
+     "source_level": "리뷰(대한비뇨의학회지 Korean J Urol 2015)",
+     "summary_ko": "급성 음낭 통증은 고환 염전 배제를 위해 신속한 처치가 필요한 응급",
+     "anchor_phrase": "In its acute form, scrotal pain is a medical emergency requiring prompt attention to rule out testicular torsion",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C2",
+     "source_id": "SRC-PMID-40352219",
+     "pmid": "40352219",
+     "location": "Introduction",
+     "source_level": "체계적 고찰·메타분석(2025)",
+     "summary_ko": "첫 6시간 내 치료 시 97.2%에서 고환 절제를 피함",
+     "anchor_phrase": "can prevent the need for orchiectomy in 97.2% of cases when treated within the first six hours",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    },
+    {
+     "id": "C3",
+     "source_id": "SRC-PMID-34043256",
+     "pmid": "34043256",
+     "location": "Testicular torsion",
+     "source_level": "리뷰(2021)",
+     "summary_ko": "고환 염전은 보통 한쪽 음낭의 심한 급성 통증·오심·구토로 나타남",
+     "anchor_phrase": "patients with testicular torsion usually present with symptoms of severe acute unilateral scrotal pain, nausea, and vomiting",
+     "grounding": "verified_in_fulltext",
+     "verification_url": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "SRC-PMID-25598931",
+     "type": "narrative_review",
+     "pmid": "25598931",
+     "pmcid": "PMC4294852",
+     "doi": "10.4111/kju.2015.56.1.3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4294852/",
+     "year": 2015,
+     "citation": "Gordhan CG, Sadeghi-Nejad H. Scrotal pain: evaluation and management. Korean J Urol. 2015;56(1):3-11.",
+     "license": "CC BY-NC-3.0",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-40352219",
+     "type": "meta_analysis",
+     "pmid": "40352219",
+     "pmcid": "PMC12059872",
+     "doi": "10.52225/narra.v5i1.1785",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12059872/",
+     "year": 2025,
+     "citation": "Brodjonegoro SR, Rizal DM, Arfian N, et al. Association of MPV, NLR, PLR and CRP on testicular salvage in testicular torsion: A systematic review and meta-analysis. Narra J. 2025;5(1):e1785.",
+     "license": "CC BY-NC-4.0",
+     "reuse": "summary_and_link_only"
+    },
+    {
+     "id": "SRC-PMID-34043256",
+     "type": "narrative_review",
+     "pmid": "34043256",
+     "pmcid": "PMC8640938",
+     "doi": "10.1111/andr.13057",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8640938/",
+     "year": 2021,
+     "citation": "Tenuta M, Sesti F, Bonaventura I, et al. Use of contrast enhanced ultrasound in testicular diseases: A comprehensive review. Andrology. 2021;9(5):1369-1382.",
+     "license": "CC BY-4.0",
+     "reuse": "excerpt_with_attribution"
+    }
+   ],
+   "retrieval": {
+    "tool": "NCBI E-utilities",
+    "retrieved_on": "2026-11-27"
+   },
+   "evidence_tier_app": "B",
+   "safety": {
+    "sensitivity_first": true,
+    "llm_override": "forbidden"
+   },
+   "open_questions": [
+    "★ 응급 — 비뇨의학과·응급의학과 확정 필수",
+    "T1(음낭 통증만으로 발동)은 과다 경고 가능 — 부고환염 등 비응급 원인과의 정책 결정 필요",
+    "소아 복통만 호소하는 경우 미포함(추론층 INF 참고)"
+   ]
+  }
+ ]
+}

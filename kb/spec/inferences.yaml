@@ -1,0 +1,480 @@
+# v3 추론층 — "추론 (AI 추론, 검증되지 않음)". 검증된 claim(카드)과 절대 섞지 않음. kb.json 에 들어가지 않음.
+# 전제(premises)는 모두 PubMed 실재 PMID + 원문 문장(gen 이 PMC 본문/초록에서 재검증). 결론은 출처에 '없는' AI 조합 가설.
+- id: INF-001
+  kind: differential_link
+  title: 흉막성(숨 쉴 때 아픈) 가슴통증 → 폐·근골격·심낭 3갈래 감별 묶음
+  hypothesis: "옆가슴/앞가슴에 '숨 쉴 때 찌르는 통증'이 선택되면 폐렴·폐색전·근골격(늑간신경통 포함)·심낭염을 한 묶음으로 동시에 제시해야 하며, 어느 하나만 띄우면 놓침 위험이 있다."
+  premises:
+    - {s: "20660809", l: "Clinical history", v: "리뷰(Circulation 2010)", t: "흉막성 가슴통증은 폐 질환·근골격 질환·심낭염과 부합", k: "Pleuritic chest pain is consistent with a pulmonary condition, musculoskeletal disease, or pericarditis"}
+    - {from: "community_acquired_pneumonia.C1"}
+    - {from: "pulmonary_embolism.C1"}
+  reasoning:
+    - "P1은 흉막성 통증 하나가 서로 다른 3개 장기계와 모두 부합한다고 말함"
+    - "P2(폐렴)·P3(폐색전 비특이 증상)은 같은 증상이 폐 원인 카드들에 걸친다는 점을 보강"
+    - "따라서 3D 몸의 흉부 영역에서 pleuritic_pain 은 단일 카드 매칭이 아니라 '감별 묶음' 트리거로 다루는 것이 안전하다고 추론"
+  confidence: med
+  confidence_why: "P1이 직접 3갈래를 명시하지만 앱의 묶음 표시 방식(UX)은 출처에 없음"
+  confirm: ["흉막성 통증 환자 코호트에서 최종 진단 분포(폐·근골격·심낭) 보고", "응급의학과 검토에서 묶음 제시가 놓침을 줄인다는 합의"]
+  refute: ["묶음 제시가 과다 경고·불안만 늘리고 놓침 감소가 없다는 사용성 연구"]
+  conditions: [community_acquired_pneumonia, pulmonary_embolism, intercostal_neuralgia]
+  regions: [chest_lateral, chest_left, chest_right]
+  symptoms: [pleuritic_pain]
+  layer: organ
+  spec: [응급의학과, 호흡기내과]
+  open: ["심낭염 카드가 KB에 없음 — 추가 필요"]
+- id: INF-002
+  kind: red_flag_candidate
+  title: 어린 남아의 하복부·오른쪽 아랫배 통증 → 고환 염전 확인 질문 후보
+  hypothesis: "남아(특히 어린 소아)가 하복부/오른쪽 아랫배 통증만 호소해도 '고환(음낭)이 아픈가/부었는가'를 묻는 질문을 띄우면 고환 염전 놓침을 줄일 수 있다."
+  premises:
+    - {s: "29468365", l: "Discussion", v: "리뷰(Pediatr Radiol 2018)", t: "3–6세 최연소 환자들은 모두 복통·오심·구토로 내원해 충수염 배제 검사를 받았음", k: "we noted that they all presented with abdominal pain, nausea and vomiting"}
+    - {s: "29468365", l: "Discussion", v: "리뷰(2018)", t: "오른쪽 아랫배 통증이 있는 모든 남아에서 음낭 진찰 권고", k: "A clinical examination of the scrotum is recommended in all boys with right lower quadrant pain"}
+    - {from: "testicular_torsion.C3"}
+  reasoning:
+    - "P1: 어린 소아의 고환 염전은 음낭 통증이 아니라 복통으로 나타날 수 있음"
+    - "P2: 저자들은 오른쪽 아랫배 통증 남아 전원에서 음낭 진찰을 권고"
+    - "P3: 6시간 내 치료 여부가 고환 보존을 크게 좌우"
+    - "→ 3D 몸에서 남아가 abd9_right_iliac/hypogastric 를 고르면 scrotum_testis 확인 질문을 덧붙이는 규칙 후보(현재 RF-SCROTUM-ACUTE 는 음낭 영역 선택 시에만 발동)"
+  confidence: med
+  confidence_why: "P1은 소수 사례 관찰(관찰 연구 수준), P2는 저자 권고 — 지침 수준 아님"
+  confirm: ["소아 고환 염전 코호트에서 복통 단독 호소 비율 보고", "소아비뇨의학 지침의 동일 권고"]
+  refute: ["복통만 호소한 고환 염전이 극히 드물다는 대규모 자료", "질문 추가가 응급 방문만 늘린다는 자료"]
+  conditions: [testicular_torsion, appendicitis]
+  regions: [abd9_right_iliac, abd9_hypogastric, scrotum_testis]
+  symptoms: [nausea_vomiting]
+  layer: organ
+  spec: [비뇨의학과, 소아외과, 응급의학과]
+  open: ["앱이 나이·성별을 받는지(개인정보) 결정 필요"]
+- id: INF-003
+  kind: differential_link
+  title: 발진 없는 띠 모양 몸통 통증 = 늑간신경통 vs 발진 전 대상포진
+  hypothesis: "한쪽 몸통 띠 모양(trunk_dermatomal) 통증이 발진 없이 시작되면, 며칠 안에 같은 자리에 물집이 생기는지 재확인(후속 알림)하도록 하는 것이 대상포진 조기 발견에 도움이 될 수 있다."
+  premises:
+    - {from: "intercostal_neuralgia.C4"}
+    - {from: "herpes_zoster.C2"}
+    - {from: "intercostal_neuralgia.C1"}
+  reasoning:
+    - "P1: 급성 대상포진은 발진 없이 신경통·늑간신경통 형태로 먼저 올 수 있음"
+    - "P2: 대상포진 통증은 발진보다 먼저 나타날 수 있음"
+    - "P3: 늑간신경통 자체도 흉추 신경근/늑간신경 분포의 띠 모양 통증"
+    - "→ 같은 3D 영역·같은 양상이라 첫날에는 구분 불가 → 시간축(발진 출현) 질문이 감별 핵심이라고 추론"
+  confidence: med
+  confidence_why: "전제는 각각 리뷰 수준으로 직접적이나, '후속 확인 알림'의 효과는 근거 없음"
+  confirm: ["발진 전 통증 기간(일수) 분포 자료", "후속 알림이 항바이러스제 조기 투여를 늘린다는 자료"]
+  refute: ["발진 전 통증이 매우 드물거나 특징적이어서 첫날 구분 가능하다는 자료"]
+  conditions: [intercostal_neuralgia, herpes_zoster]
+  regions: [trunk_dermatomal]
+  symptoms: [rash_vesicular]
+  layer: skin
+  spec: [피부과, 통증의학과]
+  open: []
+- id: INF-004
+  kind: layer_mapping
+  title: 늑간신경 경로 = 옆가슴(chest_lateral) msk/skin 레이어
+  hypothesis: "늑간신경통은 trunk_dermatomal 외에 chest_lateral 의 msk(늑골·늑간근) 레이어에도 표시하는 것이 해부학적으로 타당하다."
+  premises:
+    - {s: "26897642", l: "Plain language summary", v: "코크란 체계적 고찰(2016)", t: "늑간신경 = 늑골을 따라 주행하는 신경", k: "intercostal nerve (nerves that run along the ribs)"}
+    - {from: "intercostal_neuralgia.C1"}
+  reasoning:
+    - "P1: 늑간신경은 늑골을 따라 주행"
+    - "P2: 늑간신경통은 늑간신경 분포의 통증"
+    - "→ 통증 위치가 늑골 주행선 = 옆가슴 영역과 겹친다고 추론(증상 위치 문장은 없음)"
+  confidence: med
+  confidence_why: "해부 사실은 확실하나 '환자가 옆가슴을 가리킨다'는 직접 문장 없음"
+  confirm: ["늑간신경통 환자의 통증 도식(pain drawing) 연구"]
+  refute: ["통증이 주로 등쪽(척추 옆)이나 앞가슴에 국한된다는 자료"]
+  conditions: [intercostal_neuralgia]
+  regions: [chest_lateral, trunk_dermatomal]
+  symptoms: []
+  layer: msk
+  spec: [통증의학과, 해부학]
+  open: ["현재 카드의 chest_lateral 매핑은 unverified — 이 추론이 근거가 아님(검증 전)"]
+- id: INF-005
+  kind: differential_link
+  title: 다리 파행 — 자세 의존(요추관 협착) vs 휴식 의존(말초동맥질환)
+  hypothesis: "'걸으면 다리가 아프다'는 사용자에게 '멈춰 서기만 해도 나아지나, 앉거나 숙여야 나아지나'를 묻는 한 문항이 요추관 협착증과 말초동맥질환을 가르는 핵심 질문이 될 수 있다."
+  premises:
+    - {from: "lumbar_spinal_stenosis.C2"}
+    - {from: "lumbar_spinal_stenosis.C4"}
+    - {from: "peripheral_artery_disease.C1"}
+  reasoning:
+    - "P1·P2: 신경성 파행은 서기·허리 펴기로 악화, 숙이기·앉기로 호전(자세 의존)"
+    - "P3: 혈관성 파행은 운동 시 종아리 통증이 휴식 10분 내 소실(자세 언급 없음)"
+    - "→ '서 있기만 해도 나아짐' = 혈관성, '앉거나 숙여야 나아짐' = 신경성이라는 감별 질문을 추론"
+  confidence: med
+  confidence_why: "교과서적 구분과 일치하지만 이 KB 출처들은 두 질환을 직접 비교하지 않음. PAD의 전형 파행은 10–30%뿐(P3)"
+  confirm: ["두 질환 비교 진단정확도 연구(자세 질문의 민감도·특이도)"]
+  refute: ["두 질환 동반이 흔해 단일 질문의 감별력이 낮다는 자료"]
+  conditions: [lumbar_spinal_stenosis, peripheral_artery_disease]
+  regions: [lower_leg_calf, leg_posterior_radiating, back_sacral_buttock]
+  symptoms: [claudication]
+  layer: msk
+  spec: [혈관외과, 정형외과, 신경외과]
+  open: []
+- id: INF-006
+  kind: differential_link
+  title: 무릎·발목처럼 큰 관절의 발적 없는 심한 붓기 → 통풍 가능성을 지우지 말고, 열이 있으면 화농성 관절염 우선
+  hypothesis: "큰 관절(무릎·발목)에서 '빨갛지 않다'는 이유로 통풍 후보를 제외하면 안 되며, 발열이 동반되면 화농성 관절염 규칙(RF-JOINT-HOT)이 통풍 안내보다 앞서야 한다."
+  premises:
+    - {from: "gout_acute_flare.C13"}
+    - {from: "septic_arthritis.C3"}
+    - {from: "septic_arthritis.C1"}
+  reasoning:
+    - "P1: 큰 관절 통풍은 피부 징후(발적)가 드물지만 붓기·통증은 심할 수 있음"
+    - "P2: 화농성 관절염은 무릎이 가장 흔한 부위"
+    - "P3: 화농성 관절염은 관절 파괴 위험이 있는 응급"
+    - "→ 같은 무릎에서 두 질환이 겹치고, 발적 유무로는 구분 불가 → 우선순위는 응급 쪽(감염)으로 둬야 한다고 추론"
+  confidence: high
+  confidence_why: "세 전제 모두 직접적이며 결론은 '응급 우선'이라는 기존 안전 원칙과 일치"
+  confirm: ["류마티스·정형외과 검토 합의", "급성 단관절염 감별 지침의 동일 권고"]
+  refute: ["발적 유무가 통풍·감염 감별에 유의한 정보라는 진단정확도 자료"]
+  conditions: [gout_acute_flare, septic_arthritis]
+  regions: [knee, ankle]
+  symptoms: [joint_swelling, joint_redness_warmth, fever]
+  layer: msk
+  spec: [류마티스내과, 정형외과]
+  open: []
+- id: INF-007
+  kind: differential_link
+  title: 만성 골반통 + 장 증상 → 자궁내막증과 과민성장증후군 겹침
+  hypothesis: "가임기 여성이 하복부 통증 + 배변 시 통증/배변 습관 변화를 고르면 과민성장증후군만이 아니라 자궁내막증도 함께 제시해야 한다(서로 오인 가능)."
+  premises:
+    - {from: "endometriosis.C4"}
+    - {from: "irritable_bowel_syndrome.C3"}
+    - {from: "endometriosis.C3"}
+  reasoning:
+    - "P1: 자궁내막증은 배변통(dyschezia)·직장 출혈 등 장 증상을 보일 수 있음"
+    - "P2: IBS의 핵심은 배변 습관 변화를 동반한 반복 복통"
+    - "P3: 자궁내막증의 비주기성 골반통"
+    - "→ 증상 집합이 겹치므로 둘 중 하나만 제시하면 진단 지연 가능성이 있다고 추론"
+  confidence: med
+  confidence_why: "증상 겹침은 직접 근거, '진단 지연' 부분은 이 KB 출처에 없음"
+  confirm: ["자궁내막증 진단 전 IBS 오진 비율 연구"]
+  refute: ["증상 패턴(월경 주기 연관)으로 쉽게 구분된다는 자료"]
+  conditions: [endometriosis, irritable_bowel_syndrome]
+  regions: [abd9_hypogastric, abd_diffuse]
+  symptoms: [pain_on_defecation, bowel_habit_change, dysmenorrhea]
+  layer: organ
+  spec: [산부인과, 소화기내과]
+  open: []
+- id: INF-008
+  kind: referred_pain
+  title: 오른쪽 어깨 통증의 복부·골반 기원 가능성
+  hypothesis: "외상·운동 제한 없는 오른쪽 어깨 통증에서 식후 윗배 통증(담석) 또는 월경 연관 골반통(자궁내막증)이 함께 있으면 어깨 근골격 카드보다 연관통 원인을 먼저 묻는 것이 타당할 수 있다."
+  premises:
+    - {from: "gallstone_biliary_colic.C7"}
+    - {from: "endometriosis.C4"}
+    - {from: "rotator_cuff_disease.C1"}
+  reasoning:
+    - "P1: 담석 산통은 오른쪽 어깨로 뻗칠 수 있음"
+    - "P2: 자궁내막증은 가임기에 어깨 통증을 보일 수 있음"
+    - "P3: 그러나 어깨 통증의 다수(약 2/3)는 회전근개 원인"
+    - "→ 사전확률은 근골격이 높으므로 '동반 복부/골반 증상이 있을 때만' 연관통 질문을 띄우는 조건부 규칙을 추론"
+  confidence: low
+  confidence_why: "연관통 문장은 있으나 빈도·동반 조건의 판별력 근거 없음"
+  confirm: ["어깨 통증 1차 진료 환자 중 복부 기원 비율 자료"]
+  refute: ["연관 어깨통 단독 호소가 극히 드물다는 자료"]
+  conditions: [gallstone_biliary_colic, endometriosis, rotator_cuff_disease]
+  regions: [shoulder, abd9_right_hypochondriac, abd9_hypogastric]
+  symptoms: [radiation_shoulder]
+  layer: organ
+  spec: [소화기내과, 산부인과, 정형외과]
+  open: ["자궁내막증 어깨통의 좌우(오른쪽 우세 여부) 출처 없음"]
+- id: INF-009
+  kind: red_flag_candidate
+  title: 요로결석 통증 + 발열 → 감염된 폐쇄 의심(응급 상향 후보)
+  hypothesis: "옆구리→사타구니로 뻗치는 산통에 발열·오한이 함께 있으면 단순 결석(routine/within_days)이 아니라 감염 동반 폐쇄로 보고 당일~응급으로 상향하는 규칙이 필요할 수 있다."
+  premises:
+    - {from: "urolithiasis_renal_colic.C5"}
+    - {from: "urolithiasis_renal_colic.C6"}
+    - {from: "acute_pyelonephritis.C4"}
+  reasoning:
+    - "P1: 결석의 전형은 사타구니로 뻗치는 급성 옆구리 통증"
+    - "P2: 결석 합병증에 감염·폐쇄성 급성 신손상"
+    - "P3: 신우신염은 발열·오한·옆구리 통증으로 나타남(한국 요로감염 지침)"
+    - "→ 같은 옆구리 영역에서 두 카드 증상이 합쳐지면 '감염+폐쇄'라는 더 위험한 상태를 시사한다고 추론"
+  confidence: med
+  confidence_why: "임상적으로 널리 알려진 개념이나 이 KB 출처에는 '응급 상향'을 직접 말하는 문장이 없음"
+  confirm: ["비뇨의학 지침의 '발열 동반 폐쇄 결석 = 응급 감압' 문장 확보"]
+  refute: ["(해당 시) 발열 동반 결석이 대부분 외래 처치로 충분하다는 자료"]
+  conditions: [urolithiasis_renal_colic, acute_pyelonephritis]
+  regions: [abd9_right_lumbar, abd9_left_lumbar, groin]
+  symptoms: [fever, chills_rigors, flank_pain]
+  layer: organ
+  spec: [비뇨의학과, 응급의학과]
+  open: ["확인되면 RF 규칙으로 승격 — 그때는 새 검증 claim 필요"]
+- id: INF-010
+  kind: region_condition
+  title: 여성의 오른쪽 아랫배 통증 = 충수염 + 난소 염전 동시 고려
+  hypothesis: "가임기·소아 여성의 오른쪽 아랫배 급성 통증에서는 충수염과 난소(부속기) 염전을 함께 제시해야 한다."
+  premises:
+    - {from: "adnexal_torsion.C5"}
+    - {from: "adnexal_torsion.C1"}
+    - {from: "appendicitis.C6"}
+  reasoning:
+    - "P1: 소아 난소 염전은 오른쪽이 54.6%로 약간 더 많음"
+    - "P2: 염전은 갑작스러운 복통·구토로 나타남"
+    - "P3: 충수염은 오른쪽 아랫배 통증(기침·뛰기 시 악화)"
+    - "→ 같은 영역·같은 급성 양상이라 두 응급 수술 질환을 함께 띄워야 한다고 추론"
+  confidence: med
+  confidence_why: "좌우 비율 차이가 작아(54.6 vs 43.3%) 오른쪽 '우세' 근거는 약함; 공존 제시 자체는 안전 쪽"
+  confirm: ["오른쪽 아랫배 통증 여성의 최종 진단 분포"]
+  refute: ["난소 염전이 오른쪽 아랫배 통증 여성의 최종 진단에서 극히 드물어(예: <0.5%) 동시 제시가 과다 경고만 만든다는 자료"]
+  conditions: [appendicitis, adnexal_torsion]
+  regions: [abd9_right_iliac]
+  symptoms: [nausea_vomiting]
+  layer: organ
+  spec: [산부인과, 일반외과, 응급의학과]
+  open: []
+- id: INF-011
+  kind: differential_link
+  title: 아킬레스건 2–6cm 구간 — 힘줄병증과 파열의 같은 위치, '딱 소리' 질문이 분기점
+  hypothesis: "발뒤꿈치 위 2–6cm 통증에서 '다칠 때 딱/툭 소리·걷어차인 느낌'이 있으면 힘줄병증 안내를 멈추고 파열(당일 평가) 경로로 보내야 한다."
+  premises:
+    - {from: "achilles_tendinopathy.C3"}
+    - {from: "achilles_tendon_rupture.C6"}
+    - {from: "achilles_tendon_rupture.C4"}
+    - {from: "achilles_tendon_rupture.C5"}
+  reasoning:
+    - "P1·P2: 힘줄병증 통증과 파열의 만져지는 틈이 모두 부착부 위 2–6cm"
+    - "P3: 파열 환자는 걷어차인 느낌·툭 하는 느낌을 호소"
+    - "P4: 파열은 첫 진료에서 최대 25% 놓침"
+    - "→ 위치로는 구분 불가, 손상 순간의 감각 질문이 분기점이라고 추론"
+  confidence: high
+  confidence_why: "네 전제 모두 직접적이고 결론은 위치 겹침에서 바로 따라옴"
+  confirm: ["정형외과 검토", "'popping' 질문의 파열 진단 민감도 자료"]
+  refute: ["만성 힘줄병증 환자도 툭 소리를 흔히 보고한다는 자료"]
+  conditions: [achilles_tendinopathy, achilles_tendon_rupture]
+  regions: [ankle, lower_leg_calf]
+  symptoms: [popping_sensation]
+  layer: msk
+  spec: [정형외과]
+  open: []
+- id: INF-012
+  kind: layer_mapping
+  title: 앞발 하위 영역 분할 — 엄지발가락 관절(통풍) vs 3번째 발가락 사이(모턴 신경종)
+  hypothesis: "3D 모델의 foot_forefoot_toes 를 '제1중족지관절'과 '2–4 지간(발가락 사이)'으로 나누면 통풍과 모턴 신경종을 위치만으로 상당 부분 가를 수 있다."
+  premises:
+    - {from: "gout_acute_flare.C10"}
+    - {from: "morton_neuroma.C1"}
+    - {from: "morton_neuroma.C3"}
+  reasoning:
+    - "P1: 통풍은 특히 제1중족지관절"
+    - "P2: 모턴 신경종은 셋째 지간이 가장 흔함"
+    - "P3: 모턴 통증은 타는 듯·조약돌 느낌(양상도 다름)"
+    - "→ 현재 한 덩어리 영역을 둘로 나누면 감별 정보가 늘어난다고 추론"
+  confidence: high
+  confidence_why: "위치 전제가 직접적; 하위 영역 신설은 데이터 모델 변경이라 해부학자 확인 필요"
+  confirm: ["해부학자 검토 + 사용자 테스트에서 정확한 지점 선택 가능 확인"]
+  refute: ["사용자가 모바일 3D에서 지간을 정확히 못 고른다는 사용성 자료"]
+  conditions: [gout_acute_flare, morton_neuroma]
+  regions: [foot_forefoot_toes]
+  symptoms: []
+  layer: msk
+  spec: [해부학, 정형외과]
+  open: []
+- id: INF-013
+  kind: differential_link
+  title: 허리통증 3분기 — 젊은 나이·운동 시 호전(축성 척추관절염) / 걷기·서기 악화(협착증) / 그 외(비특이)
+  hypothesis: "허리·엉덩이 통증에서 (1) 45세 이전 시작·3개월 이상·운동 시 호전·야간통 → 축성 척추관절염 류마티스 의뢰 후보, (2) 서기·걷기 악화 + 숙이면 호전 → 요추관 협착증, (3) 그 외 → 비특이 요통으로 나누는 질문 흐름을 추론."
+  premises:
+    - {from: "axial_spondyloarthritis.C2"}
+    - {from: "lumbar_spinal_stenosis.C2"}
+    - {from: "nonspecific_low_back_pain.C4"}
+    - {from: "axial_spondyloarthritis.C3"}
+  reasoning:
+    - "P1: 축성 척추관절염은 45세 이전·운동 시 호전·야간통"
+    - "P2: 협착증은 서기·걷기 악화, 숙이기·앉기 호전"
+    - "P3: 비특이 요통도 엉덩이·다리로 뻗칠 수 있어 위치만으로 구분 불가"
+    - "P4: 번갈아 나타나는 엉덩이 통증은 척추관절염 특징"
+    - "→ 위치가 같으므로 시간·활동 반응 질문으로 분기해야 한다고 추론"
+  confidence: med
+  confidence_why: "각 특징은 직접 근거, 세 갈래 분기의 진단 성능은 근거 없음"
+  confirm: ["질문 흐름의 류마티스 의뢰 적중률 연구"]
+  refute: ["염증성 요통 기준의 특이도가 낮아 과다 의뢰된다는 자료"]
+  conditions: [axial_spondyloarthritis, lumbar_spinal_stenosis, nonspecific_low_back_pain]
+  regions: [back_lumbar, back_sacral_buttock]
+  symptoms: [night_pain, morning_stiffness, claudication]
+  layer: msk
+  spec: [류마티스내과, 정형외과, 재활의학과]
+  open: []
+- id: INF-014
+  kind: differential_link
+  title: 엉덩이 바깥쪽 통증 — 대전자 통증 증후군 vs 고관절 골관절염 vs 허리 연관통
+  hypothesis: "hip 영역 선택 시 대전자 통증 증후군을 고관절 골관절염보다 먼저(또는 동등하게) 제시하고, 허리통증 동반 여부를 물어 허리 연관통을 분리해야 한다."
+  premises:
+    - {from: "greater_trochanteric_pain_syndrome.C1"}
+    - {from: "greater_trochanteric_pain_syndrome.C3"}
+    - {from: "hip_osteoarthritis.C1"}
+  reasoning:
+    - "P1: 둔근 힘줄병증은 바깥쪽 엉덩이 통증의 가장 흔한 원인 중 하나"
+    - "P2: 허리 연관통도 같은 위치 통증을 만듦"
+    - "P3: 고관절 통증 환자 중 방사선 골관절염은 34%"
+    - "→ 같은 영역의 3개 원인, 흔한 순서를 반영한 제시 순서를 추론"
+  confidence: low
+  confidence_why: "P3은 '고관절 통증' 전체 대상이라 '바깥쪽' 통증과 대상이 달라 비교가 불완전"
+  confirm: ["바깥쪽 엉덩이 통증 1차 진료 코호트의 진단 분포"]
+  refute: ["바깥쪽 통증에서도 골관절염이 가장 흔하다는 자료"]
+  conditions: [greater_trochanteric_pain_syndrome, hip_osteoarthritis, nonspecific_low_back_pain]
+  regions: [hip]
+  symptoms: []
+  layer: msk
+  spec: [정형외과, 재활의학과]
+  open: ["hip 영역을 앞(사타구니)/옆(대전자)으로 나누는 안 검토"]
+- id: INF-015
+  kind: differential_link
+  title: 넷째·다섯째 손가락 저림 — 팔꿈치(주관 증후군) vs 목(경추 신경근병증)
+  hypothesis: "넷째·다섯째 손가락 저림은 팔꿈치를 오래 굽히면 심해지는지, 목 움직임·목 통증과 연관되는지를 물어 두 원인을 나눠야 한다."
+  premises:
+    - {from: "cubital_tunnel_syndrome.C1"}
+    - {from: "cervical_radiculopathy.C1"}
+  reasoning:
+    - "P1: 팔꿈치 척골신경병증은 밤 4·5지 저림, 팔꿈치 굽힘 시 감각 변화"
+    - "P2: 경추 신경근병증은 목에서 해당 신경근 영역으로 뻗치는 통증"
+    - "→ 손 증상 부위가 겹칠 수 있어(C8 신경근 가정) 유발 자세가 감별 질문이 된다고 추론"
+  confidence: low
+  confidence_why: "C8 신경근 분포가 4·5지와 겹친다는 문장은 KB 출처에 없음(해부 지식 기반)"
+  confirm: ["C8 피부분절 분포 출처 확보", "두 질환 감별 진단 연구"]
+  refute: ["4·5지 저림의 원인이 대부분 한쪽(예: 팔꿈치)으로 쏠려 감별 질문의 정보량이 낮다는 자료", "C8 피부분절이 4·5지와 겹치지 않는다는 해부 자료"]
+  conditions: [cubital_tunnel_syndrome, cervical_radiculopathy]
+  regions: [wrist_hand, elbow, neck_posterior]
+  symptoms: [paresthesia]
+  layer: skin
+  spec: [신경과, 재활의학과, 수부외과]
+  open: []
+- id: INF-016
+  kind: region_condition
+  title: 종아리 통증 4갈래 — DVT·정강이 통증·아킬레스 파열·말초동맥질환, 그리고 '대부분은 혈전이 아님'
+  hypothesis: "종아리 통증·부종에서 DVT 규칙은 유지하되, 대부분이 비혈전 원인이라는 점을 반영해 정강이 통증(운동)·아킬레스 파열(외상)·파행(보행) 질문을 병렬 제시하면 불필요한 불안을 줄일 수 있다."
+  premises:
+    - {s: "27699156", l: "Diagnosis", v: "대한혈관외과학회 DVT 진료지침(2016)", t: "DVT와 부합하는 하지 증상 환자의 최소 3/4은 비혈전성 원인", k: "At least three-quarters of patients having lower extremity symptoms consistent with DVT have a non-thrombotic cause of their symptoms"}
+    - {from: "medial_tibial_stress_syndrome.C1"}
+    - {from: "peripheral_artery_disease.C1"}
+    - {from: "achilles_tendon_rupture.C4"}
+  reasoning:
+    - "P1: 증상만으로는 DVT 의심 환자 대부분이 혈전이 아님(한국 지침)"
+    - "P2–P4: 같은 종아리 영역의 다른 원인들"
+    - "→ 안전 규칙(RF-LEG-DVT)은 그대로 두고, 감별 질문을 병렬로 추가한다고 추론"
+  confidence: med
+  confidence_why: "P1이 직접적이지만 '불안 감소' 효과는 근거 없음"
+  confirm: ["사용성 연구"]
+  refute: ["병렬 제시가 DVT 경고를 약화시킨다는 자료"]
+  conditions: [deep_vein_thrombosis, medial_tibial_stress_syndrome, achilles_tendon_rupture, peripheral_artery_disease]
+  regions: [lower_leg_calf]
+  symptoms: [limb_swelling, calf_tenderness, claudication]
+  layer: msk
+  spec: [혈관외과, 정형외과, 응급의학과]
+  open: ["DVT 레드플래그를 약화시키지 않는다는 원칙은 의사 확정 필요"]
+- id: INF-017
+  kind: symptom_cluster
+  title: 월경 주기와 겹치는 허리·허벅지 통증 → 월경통 연관통 질문
+  hypothesis: "가임기 여성이 허리·허벅지 통증을 고를 때 '생리 직전·중에만 심해지나'를 물으면 월경통(1차/2차) 연관통을 근골격 원인과 나눌 수 있다."
+  premises:
+    - {from: "primary_dysmenorrhea.C3"}
+    - {from: "primary_dysmenorrhea.C4"}
+    - {from: "endometriosis.C3"}
+  reasoning:
+    - "P1: 1차 월경통은 치골 위 산통이 허리·허벅지로 뻗침"
+    - "P2: 2차 월경통은 자궁내막증 등 골반 질환 연관"
+    - "P3: 자궁내막증은 월경통·비주기 골반통"
+    - "→ 허리 영역 카드에 '월경 주기 연관' 질문을 붙이는 것이 타당하다고 추론"
+  confidence: med
+  confidence_why: "방사 부위 문장이 직접적; 질문의 감별력은 근거 없음"
+  confirm: ["월경 연관 요통 비율 자료"]
+  refute: ["월경 주기 연관 질문이 허리통증 원인 감별에 유의한 차이를 만들지 못한다는 자료"]
+  conditions: [primary_dysmenorrhea, endometriosis, nonspecific_low_back_pain]
+  regions: [back_lumbar, thigh, abd9_hypogastric]
+  symptoms: [dysmenorrhea]
+  layer: organ
+  spec: [산부인과]
+  open: []
+- id: INF-018
+  kind: symptom_cluster
+  title: 인후통(목구멍 통증) 뒤 귀 통증 → 중이염 합병 가능성 질문
+  hypothesis: "인후통 기록 후 며칠 내 귀 통증·발열이 새로 기록되면 단순 인두염 경과가 아니라 중이염 합병 가능성을 안내할 수 있다."
+  premises:
+    - {from: "acute_pharyngitis.C3"}
+    - {from: "acute_otitis_media.C2"}
+  reasoning:
+    - "P1: 인두편도염은 중이염 같은 화농성 합병증으로 이어질 수 있음(한국 지침)"
+    - "P2: 급성 중이염은 갑작스러운 귀 통증·발열로 진단(한국 소아 지침)"
+    - "→ 앱의 시간순 통증 기록에서 throat → ear 이동을 감지하는 규칙 후보를 추론"
+  confidence: low
+  confidence_why: "합병 빈도 근거 없음; P2는 소아 대상"
+  confirm: ["인두염 후 중이염 발생률·시점 자료"]
+  refute: ["성인에서 해당 합병이 매우 드물다는 자료"]
+  conditions: [acute_pharyngitis, acute_otitis_media]
+  regions: [throat, ear]
+  symptoms: [sore_throat, ear_pain, fever]
+  layer: organ
+  spec: [이비인후과, 소아청소년과]
+  open: ["귀 통증은 인두에서 오는 연관통일 수도 — 출처 필요"]
+- id: INF-019
+  kind: symptom_cluster
+  title: 같은 띠 부위의 과거 대상포진 + 90일 넘는 통증 → 대상포진 후 신경통 분류
+  hypothesis: "앱 통증 기록에 같은 피부분절의 대상포진(발진) 이력이 있고 그 뒤 90일 넘게 통증이 계속되면 대상포진 후 신경통 카드를 우선 제시하고 통증의학과를 안내할 수 있다."
+  premises:
+    - {from: "postherpetic_neuralgia.C2"}
+    - {from: "herpes_zoster.C1"}
+    - {from: "postherpetic_neuralgia.C5"}
+  reasoning:
+    - "P1: 발진 후 90일 넘는 통증 = PHN(대한통증학회)"
+    - "P2: 대상포진은 한쪽 피부분절의 물집 발진"
+    - "P3: 고령·심한 전구통·심한 발진은 PHN 위험인자"
+    - "→ 정의 자체가 시간 기준이므로 통증 기록 앱의 시간축 데이터로 분류 가능하다고 추론"
+  confidence: high
+  confidence_why: "정의 문장이 직접적; 단, 자가 기록의 정확도는 미검증"
+  confirm: ["통증의학과 검토"]
+  refute: ["자가 기록 발진 이력의 정확도가 낮다는 자료"]
+  conditions: [postherpetic_neuralgia, herpes_zoster]
+  regions: [trunk_dermatomal]
+  symptoms: [allodynia, rash_vesicular]
+  layer: skin
+  spec: [통증의학과, 피부과]
+  open: []
+- id: INF-020
+  kind: differential_link
+  title: 여성 가슴통증을 '비전형'이라 낮춰 보지 말 것
+  hypothesis: "여성 사용자의 가슴통증에서도 RF-CHEST-ACUTE 를 남성과 동일하게 적용해야 하며, 성별로 가슴통증 가중치를 낮추는 로직은 넣지 않아야 한다."
+  premises:
+    - {s: "29922097", l: "초록", v: "리뷰(Int J Womens Health 2018)", t: "여성은 고전적으로 비전형 가슴통증이라 여겨지지만 남녀의 가슴통증 빈도는 비슷하고 강도·지속·방사·표현만 다소 다름", k: "several observational data confirm that men and women experience similar rates of chest pain"}
+    - {from: "acute_coronary_syndrome.C12"}
+    - {from: "acute_coronary_syndrome.C6"}
+  reasoning:
+    - "P1: 남녀 가슴통증 빈도 유사"
+    - "P2: 전형적 왼쪽 가슴→어깨·턱 방사 설명은 남성 기준으로 서술됨"
+    - "P3: 동반 증상(호흡곤란·식은땀·오심 등)이 허혈과 흔히 동반"
+    - "→ 성별 가중치 하향은 근거 없고 위험, 동반 증상 질문을 성별 무관하게 유지해야 한다고 추론"
+  confidence: med
+  confidence_why: "P1이 직접적; 앱 로직 정책은 출처 밖"
+  confirm: ["AHA/ACC 2021 원문 성별 섹션 확인"]
+  refute: ["여성에서 가슴통증 외 증상만으로 나타나는 ACS가 다수라서 가슴통증 중심 규칙 자체를 바꿔야 한다는 자료(이 경우 결론 보완 필요)"]
+  conditions: [acute_coronary_syndrome]
+  regions: [chest_retrosternal, chest_left]
+  symptoms: [radiation_arm_jaw, dyspnea, diaphoresis]
+  layer: organ
+  spec: [순환기내과, 응급의학과]
+  open: []
+- id: INF-021
+  kind: differential_link
+  title: 설사 없는 복통이 배꼽→오른쪽 아랫배로 옮겨가면 위장관염보다 충수염 우선
+  hypothesis: "abd_diffuse 로 시작한 복통이 오른쪽 아랫배로 이동하고 설사가 없으면 급성 위장관염 카드보다 충수염 카드를 우선 제시해야 한다."
+  premises:
+    - {from: "acute_gastroenteritis.C1"}
+    - {from: "appendicitis.C1"}
+    - {from: "appendicitis.C6"}
+  reasoning:
+    - "P1: 위장관염 대부분은 급성 설사로 나타남"
+    - "P2: 충수염은 통증 이동이 특징"
+    - "P3: 충수염은 오른쪽 아랫배 통증(기침·뛰기 시 악화)"
+    - "→ '설사 없음 + 통증 이동'이 두 카드의 우선순위를 뒤집는 조합이라고 추론"
+  confidence: med
+  confidence_why: "각 특징은 직접적, 조합의 진단 성능은 근거 없음"
+  confirm: ["복통 이동·설사 유무의 충수염 우도비 자료"]
+  refute: ["충수염 환자에서도 설사가 흔하다는 자료"]
+  conditions: [acute_gastroenteritis, appendicitis]
+  regions: [abd_diffuse, abd9_umbilical, abd9_right_iliac]
+  symptoms: [diarrhea]
+  layer: organ
+  spec: [일반외과, 응급의학과]
+  open: []

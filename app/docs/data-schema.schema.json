@@ -1,0 +1,698 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "p2c-data-schema-v2",
+ "title": "Pain-to-Clinic (가칭) TEST — export file, schema_version 2",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "export_kind",
+  "exported_at",
+  "entries"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": 2
+  },
+  "export_kind": {
+   "const": "p2c-export"
+  },
+  "exported_at": {
+   "type": "string"
+  },
+  "tz": {
+   "type": "object"
+  },
+  "app": {
+   "type": "string"
+  },
+  "kb": {
+   "anyOf": [
+    {
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "profile": {
+   "anyOf": [
+    {
+     "type": "object",
+     "required": [
+      "sex",
+      "age_bracket"
+     ],
+     "properties": {
+      "sex": {
+       "enum": [
+        "male",
+        "female"
+       ]
+      },
+      "age_bracket": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "note": {
+   "type": "string"
+  },
+  "entries": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/entry"
+   }
+  }
+ },
+ "$defs": {
+  "entry": {
+   "type": "object",
+   "required": [
+    "id",
+    "schema_version",
+    "ts",
+    "ts_ms",
+    "tz",
+    "local",
+    "kind",
+    "episode_id",
+    "parent_id",
+    "source",
+    "sex",
+    "age_bracket",
+    "points",
+    "symptoms",
+    "free_text",
+    "matcher",
+    "red_flags_fired",
+    "candidates_shown",
+    "kb_version",
+    "context",
+    "followup"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "schema_version": {
+     "const": 2
+    },
+    "ts": {
+     "type": "string",
+     "format": "date-time",
+     "description": "ISO 8601 with local UTC offset"
+    },
+    "ts_ms": {
+     "type": "integer"
+    },
+    "tz": {
+     "type": "object",
+     "required": [
+      "name",
+      "offset_min"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "offset_min": {
+       "type": "integer"
+      }
+     }
+    },
+    "local": {
+     "type": "object",
+     "required": [
+      "weekday",
+      "hour",
+      "time_of_day"
+     ],
+     "properties": {
+      "weekday": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 6,
+       "description": "0=Sun"
+      },
+      "hour": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 23
+      },
+      "time_of_day": {
+       "enum": [
+        "night",
+        "morning",
+        "afternoon",
+        "evening"
+       ]
+      }
+     }
+    },
+    "kind": {
+     "enum": [
+      "initial",
+      "followup"
+     ]
+    },
+    "episode_id": {
+     "type": "string"
+    },
+    "parent_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "source": {
+     "enum": [
+      "user",
+      "demo"
+     ]
+    },
+    "sex": {
+     "enum": [
+      "male",
+      "female"
+     ]
+    },
+    "age_bracket": {
+     "anyOf": [
+      {
+       "enum": [
+        "0-17",
+        "18-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70+"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "points": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/point"
+     }
+    },
+    "symptoms": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "free_text": {
+     "type": "string"
+    },
+    "matcher": {
+     "anyOf": [
+      {
+       "type": "object",
+       "required": [
+        "version"
+       ],
+       "properties": {
+        "version": {
+         "type": "string"
+        },
+        "regions": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "id",
+           "kw",
+           "applied"
+          ],
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "kw": {
+            "type": "string"
+           },
+           "applied": {
+            "type": "boolean"
+           },
+           "side": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "symptoms": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "id",
+           "kw",
+           "applied"
+          ],
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "kw": {
+            "type": "string"
+           },
+           "applied": {
+            "type": "boolean"
+           },
+           "side": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "quality": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "id",
+           "kw",
+           "applied"
+          ],
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "kw": {
+            "type": "string"
+           },
+           "applied": {
+            "type": "boolean"
+           },
+           "side": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "onset": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "id",
+           "kw",
+           "applied"
+          ],
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "kw": {
+            "type": "string"
+           },
+           "applied": {
+            "type": "boolean"
+           },
+           "side": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "red_flags_fired": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "KB red-flag rule ids"
+    },
+    "candidates_shown": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "score"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "KB condition id"
+       },
+       "score": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      }
+     }
+    },
+    "kb_version": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "kb_commit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "context": {
+     "anyOf": [
+      {
+       "type": "object",
+       "required": [
+        "recorded",
+        "sleep_poor",
+        "ate_recently",
+        "exercised",
+        "stress",
+        "menstrual_phase",
+        "medication_taken",
+        "medication_names"
+       ],
+       "properties": {
+        "recorded": {
+         "const": true
+        },
+        "sleep_poor": {
+         "type": "boolean"
+        },
+        "ate_recently": {
+         "type": "boolean"
+        },
+        "exercised": {
+         "type": "boolean"
+        },
+        "stress": {
+         "type": "boolean"
+        },
+        "menstrual_phase": {
+         "anyOf": [
+          {
+           "enum": [
+            "period",
+            "pms",
+            "ovulation",
+            "none"
+           ]
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "medication_taken": {
+         "type": "boolean"
+        },
+        "medication_names": {
+         "type": "string"
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "followup": {
+     "type": "object",
+     "required": [
+      "status",
+      "visited",
+      "department",
+      "diagnosis_text",
+      "updated_ms"
+     ],
+     "properties": {
+      "status": {
+       "anyOf": [
+        {
+         "enum": [
+          "better",
+          "same",
+          "worse"
+         ]
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "visited": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "department": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "diagnosis_text": {
+       "anyOf": [
+        {
+         "type": "string",
+         "description": "Doctor's diagnosis as typed by the user (ground truth for later analysis)"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "updated_ms": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     }
+    },
+    "migration": {
+     "type": "object",
+     "description": "present only on entries migrated from schema 1"
+    }
+   }
+  },
+  "point": {
+   "type": "object",
+   "required": [
+    "id",
+    "region_id",
+    "side",
+    "view",
+    "layer",
+    "x",
+    "y",
+    "nrs",
+    "character",
+    "onset",
+    "duration",
+    "time_of_day_pattern",
+    "symptoms",
+    "from_text"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "region_id": {
+     "type": "string",
+     "description": "KB region id (kb/spec/regions.yaml), e.g. abd9_right_iliac"
+    },
+    "side": {
+     "enum": [
+      "R",
+      "L",
+      "M"
+     ]
+    },
+    "view": {
+     "enum": [
+      "front",
+      "back"
+     ]
+    },
+    "layer": {
+     "anyOf": [
+      {
+       "enum": [
+        "skin",
+        "msk",
+        "organ"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "x": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "y": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "nrs": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 10
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "character": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "sharp",
+       "dull",
+       "colicky",
+       "burning",
+       "pressure",
+       "tearing",
+       "throbbing",
+       "electric",
+       "aching",
+       "sudden_severe"
+      ]
+     }
+    },
+    "onset": {
+     "anyOf": [
+      {
+       "enum": [
+        "sudden",
+        "hours",
+        "days",
+        "weeks",
+        "recurrent"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "duration": {
+     "anyOf": [
+      {
+       "enum": [
+        "lt1h",
+        "h1_6",
+        "h6_24",
+        "d1_3",
+        "d3_7",
+        "w1_4",
+        "gt1m"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "time_of_day_pattern": {
+     "anyOf": [
+      {
+       "enum": [
+        "morning",
+        "afternoon",
+        "evening",
+        "night",
+        "all_day"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "symptoms": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "KB symptom vocabulary ids"
+    },
+    "from_text": {
+     "type": "boolean"
+    }
+   }
+  }
+ }
+}

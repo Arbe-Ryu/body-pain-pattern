@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 몸 위에 기록하는 통증, 진료실까지 — 서비스 컨셉</title>
+<style>
+@font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2-variations"),url("fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:block}
+:root{
+  --bg:#030B1A; --bg2:#071629; --ink:#F1F5F9; --ink2:#A9BBCB; --mute:#6E8499; --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
+  --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.07);
+  --cyan:#22D3EE; --teal:#2DD4BF; --cyan-d:rgba(34,211,238,.14);
+  --amber:#FBBF24; --orange:#F97316; --red:#EF4444; --pain:linear-gradient(90deg,#FBBF24,#F97316 55%,#EF4444);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#01040B;overflow:hidden;font-family:"Pretendard",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all}
+#deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:radial-gradient(1000px 640px at 68% 45%,#071733 0%,#030A1A 60%,#02060F 100%);opacity:0;visibility:hidden;transition:opacity .45s ease;overflow:hidden}
+.slide.active{opacity:1;visibility:visible}
+.abs{position:absolute}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header & footer */
+.kicker{position:absolute;left:72px;top:58px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--ink2)}
+.kicker b{color:var(--cyan);font-weight:700}
+.kicker i{display:block;width:24px;height:1px;background:var(--line2)}
+.title{position:absolute;left:72px;top:86px;font-size:38px;font-weight:700;line-height:1.3;letter-spacing:-.025em}
+.title span{color:var(--cyan)}
+.foot{position:absolute;left:72px;right:72px;bottom:0;height:46px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mute);letter-spacing:.04em}
+.foot b{color:var(--ink2);font-weight:600}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.label{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:12px;font-weight:600;background:var(--glass2);color:var(--ink2);border:1px solid var(--line)}
+.chip.on{background:var(--cyan-d);color:var(--cyan);border-color:rgba(34,211,238,.45)}
+.bar{position:relative;height:6px;border-radius:3px;background:var(--pain)}
+.bar i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(239,68,68,.35);transform:translate(-50%,-50%)}
+/* markers */
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+.pulse2{animation-delay:1s}
+@keyframes pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(3);opacity:0}}
+.dash{stroke-dasharray:7 8;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-30}}
+#nav{position:fixed;right:16px;bottom:12px;font:500 11px "Pretendard",sans-serif;color:#4d6275;user-select:none}
+body.shot #nav{display:none} body.shot .slide{transition:none}
+.fade-img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 86%,transparent 100%),linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 86%,transparent 100%),linear-gradient(to right,transparent 0,#000 16%,#000 84%,transparent 100%);mask-composite:intersect}
+
+/* s1 */
+.s1 h1{position:absolute;left:72px;top:250px;font-size:56px;font-weight:750;line-height:1.22;letter-spacing:-.035em}
+.s1 h1 span{background:linear-gradient(90deg,#5EEAD4,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s1 .sub{position:absolute;left:74px;top:416px;font-size:20px;color:var(--ink2);line-height:1.6;font-weight:400}
+.s1 .meta{position:absolute;left:74px;top:536px;display:flex;gap:28px}
+.s1 .meta div{font-size:12px;color:var(--mute);letter-spacing:.06em;line-height:1.7}
+.s1 .meta b{display:block;color:var(--ink2);font-size:14px;font-weight:600;letter-spacing:0}
+
+/* s2 */
+.s2 .panel{position:absolute;top:196px;width:552px;height:380px;border-radius:20px;overflow:hidden}
+.s2 .p-cap{position:absolute;top:598px;width:552px;font-size:18px;font-weight:600;line-height:1.45}
+.s2 .p-cap small{display:block;font-size:14px;font-weight:400;color:var(--ink2);margin-top:4px}
+.frag{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;font-size:14px;color:var(--ink)}
+.frag .ic{width:32px;height:32px;border-radius:9px;background:var(--glass2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink2)}
+.frag .src{font-size:11px;color:var(--mute);letter-spacing:.06em;margin-bottom:2px}
+
+/* s3 phones */
+.phone{position:absolute;top:170px;width:214px;height:400px;border-radius:34px;padding:7px;background:linear-gradient(160deg,#2A3B50,#101B2A);box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.12)}
+.screen{position:relative;width:100%;height:100%;border-radius:28px;background:#07111F;overflow:hidden;font-size:11px}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 0;font-size:10px;font-weight:600;color:var(--ink)}
+.island{position:absolute;left:50%;top:8px;width:58px;height:16px;border-radius:9px;background:#000;transform:translateX(-50%)}
+.hdr{padding:12px 16px 8px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.hdr small{font-size:10px;color:var(--mute);font-weight:500}
+.pbtn{position:absolute;left:14px;right:14px;bottom:16px;height:36px;border-radius:11px;background:linear-gradient(90deg,#14B8A6,#0EA5C6);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.step-l{position:absolute;top:586px;width:214px}
+.step-l .n{font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:.12em}
+.step-l .t{font-size:20px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
+.step-l .d{font-size:13px;color:var(--ink2);margin-top:3px}
+.chev{position:absolute;top:360px;color:#3E5873}
+
+/* s4 */
+.thumbs{display:flex;gap:10px}
+.thumb{width:84px}
+.thumb .im{height:96px;border-radius:10px;border:1px solid var(--line2);background-size:250%;background-position:50% 30%;opacity:.55}
+.thumb.on .im{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18);opacity:1}
+.thumb .l{margin-top:8px;font-size:12px;font-weight:600;color:var(--mute);text-align:center}
+.thumb.on .l{color:var(--cyan)}
+.attr{width:318px;padding:18px 20px}
+.attr .row{display:flex;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.attr .row .k{width:58px;color:var(--mute);font-size:13px;font-weight:500}
+.attr .row .v{flex:1;font-weight:600}
+.guide{width:318px;padding:16px 20px;border-radius:16px;background:linear-gradient(180deg,rgba(251,191,36,.12),rgba(249,115,22,.06));border:1px solid rgba(251,191,36,.35)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--amber);letter-spacing:.04em}
+
+/* s5 */
+.col{position:absolute;top:196px;width:262px}
+.col .hd{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink2)}
+.col .hd b{width:24px;height:24px;border-radius:50%;border:1px solid rgba(34,211,238,.5);color:var(--cyan);font-size:12px;display:flex;align-items:center;justify-content:center}
+.kv{display:flex;align-items:center;gap:10px;margin-top:10px}
+.kv .k{width:48px;font-size:12px;color:var(--mute);font-weight:600}
+.kv .v{flex:1;height:36px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:15px;font-weight:600;display:flex;align-items:center;padding:0 12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:11px;font-size:14px;font-weight:700}
+
+/* s6 */
+.pillar{position:absolute;top:196px;width:362px;height:252px;padding:30px 28px}
+.pillar .ic{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--cyan-d);border:1px solid rgba(34,211,238,.3);color:var(--cyan)}
+.pillar .no{position:absolute;right:28px;top:32px;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.12em}
+.pillar h3{margin-top:26px;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.pillar p{margin-top:10px;font-size:15px;color:var(--ink2);line-height:1.55}
+.banner{position:absolute;left:72px;right:72px;top:476px;height:132px;border-radius:18px;padding:0 40px;display:flex;align-items:center;gap:28px;background:linear-gradient(100deg,rgba(45,212,191,.16),rgba(34,211,238,.06) 60%,rgba(255,255,255,.02));border:1px solid rgba(45,212,191,.35)}
+.banner .ic{width:64px;height:64px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(45,212,191,.15);color:#5EEAD4}
+.banner p{font-size:24px;font-weight:600;line-height:1.45;letter-spacing:-.015em}
+.banner small{display:block;font-size:12px;color:#5EEAD4;letter-spacing:.14em;font-weight:700;margin-bottom:6px}
+
+/* s7 */
+.ph{position:absolute;top:236px;width:356px}
+.ph .tag{font-size:12px;font-weight:700;letter-spacing:.14em}
+.ph .dot{position:absolute;top:44px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid currentColor}
+.ph h3{margin-top:58px;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.ph p{margin-top:8px;font-size:15px;color:var(--ink2);line-height:1.55}
+.next{position:absolute;left:72px;right:72px;top:488px;height:104px;display:flex;gap:16px}
+.next .lab{width:196px;display:flex;flex-direction:column;justify-content:center}
+.next .it{flex:1;display:flex;align-items:center;gap:16px;padding:0 24px}
+.next .it .ic{width:40px;height:40px;border-radius:10px;background:var(--cyan-d);color:var(--cyan);display:flex;align-items:center;justify-content:center}
+.next .it .t{font-size:18px;font-weight:700}
+.next .it .s{font-size:12px;color:var(--mute);margin-top:2px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowR"><stop offset="0" stop-color="#EF4444" stop-opacity=".75"/><stop offset=".45" stop-color="#F97316" stop-opacity=".28"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowA"><stop offset="0" stop-color="#FBBF24" stop-opacity=".55"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></radialGradient>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.2L2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.2v.3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3H4.5v6a5 5 0 0 0 10 0V3H13"/><path d="M9.5 14v1.5a5 5 0 0 0 10 0V13"/><circle cx="19.5" cy="11" r="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.4-4.4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  </defs>
+</svg>
+
+<div id="deck">
+
+<!-- 1 COVER -->
+<section class="slide s1">
+  <div class="abs" style="left:700px;top:0;width:580px;height:720px;background:radial-gradient(closest-side,rgba(34,211,238,.16),rgba(34,211,238,0))"></div>
+  <img class="abs fade-img" src="assets/body-full-organs.jpg" alt="" style="left:800px;top:0;height:680px;width:383px">
+  <svg class="abs" style="left:800px;top:0" width="383" height="680" viewBox="0 0 720 1280">
+    <circle cx="292" cy="535" r="60" fill="url(#glowR)"/>
+    <circle class="pulse" cx="292" cy="535" r="14" fill="none" stroke="#EF4444" stroke-width="4"/>
+    <circle class="pulse pulse2" cx="292" cy="535" r="14" fill="none" stroke="#EF4444" stroke-width="4"/>
+    <circle cx="292" cy="535" r="10" fill="#EF4444" stroke="#fff" stroke-width="3"/>
+  </svg>
+  <div class="kicker" style="top:196px"><b>SERVICE CONCEPT</b><i></i>2026</div>
+  <h1>내 몸 위에 기록하는 통증,<br><span>진료실까지</span></h1>
+  <div class="sub">3D 인체 위에 통증을 찍고, 기록하고,<br>진료에 가져가는 앱</div>
+  <div class="abs" style="left:74px;top:506px;width:64px;height:3px;border-radius:2px;background:var(--pain)"></div>
+  <div class="meta">
+    <div>문서<b>사업 컨셉 공유</b></div>
+    <div>대상<b>파트너 · 투자자 · 의료 자문</b></div>
+  </div>
+  <div class="foot"><span><b>Pain-to-Clinic</b> · Concept Deck</span><span>01 / 07</span></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide s2">
+  <div class="kicker"><b>01</b><i></i>문제</div>
+  <div class="title">통증은 말로 설명하기 어렵고, <span>기록은 흩어진다</span></div>
+  <div class="panel card" style="left:72px">
+    <div class="abs" style="left:0;top:0;width:300px;height:380px;background:url(assets/torso-skin.jpg) no-repeat;background-size:734px 979px;background-position:-207px -382px;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)"></div>
+    <div class="abs" style="left:70px;top:110px;width:170px;height:150px;border-radius:50%;background:radial-gradient(closest-side,rgba(249,115,22,.55),rgba(251,191,36,.18) 60%,transparent);filter:blur(10px)"></div>
+    <div class="abs card" style="left:244px;top:110px;width:276px;padding:20px 22px;border-radius:16px 16px 16px 4px">
+      <div class="label" style="margin-bottom:10px">환자의 설명</div>
+      <div style="font-size:19px;font-weight:600;line-height:1.5">“그냥… 이쯤이<br>아픈 것 같아요”</div>
+      <div style="margin-top:10px;font-size:14px;color:var(--mute)">언제부터였는지는 잘…</div>
+    </div>
+  </div>
+  <div class="p-cap" style="left:72px">위치와 느낌을 말로 옮기기 어렵다<small>“어디가, 어떻게”가 진료실에서 정확히 전달되지 않는다</small></div>
+
+  <div class="panel card" style="left:656px">
+    <svg class="abs" style="left:0;top:0" width="552" height="380"><path d="M40 190 H512" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 6"/><g fill="#3E5873"><circle cx="100" cy="190" r="3"/><circle cx="230" cy="190" r="3"/><circle cx="330" cy="190" r="3"/><circle cx="450" cy="190" r="3"/></g></svg>
+    <div class="frag card" style="left:30px;top:66px"><span class="ic"><svg class="i" style="width:16px;height:16px"><use href="#i-note"/></svg></span><div><div class="src">메모 앱</div>배 아픔… 저녁</div></div>
+    <div class="frag card" style="left:290px;top:40px"><span class="ic"><svg class="i" style="width:16px;height:16px"><use href="#i-chat"/></svg></span><div><div class="src">메신저</div>“아직도 아파?”</div></div>
+    <div class="frag card" style="left:150px;top:236px"><span class="ic"><svg class="i" style="width:16px;height:16px"><use href="#i-img"/></svg></span><div><div class="src">사진</div>약 봉투</div></div>
+    <div class="frag card" style="left:340px;top:258px;opacity:.7"><span class="ic"><svg class="i" style="width:16px;height:16px"><use href="#i-clock"/></svg></span><div><div class="src">기억</div>그제였나, 어제였나</div></div>
+  </div>
+  <div class="p-cap" style="left:656px">언제, 어떻게 변했는지 기록이 흩어진다<small>메모·메신저·기억에 조각으로 남는다</small></div>
+  <div class="foot"><span><b>Pain-to-Clinic</b> · Concept Deck</span><span>02 / 07</span></div>
+</section>
+
+<!-- 3 SOLUTION -->
+<section class="slide s3">
+  <div class="kicker"><b>02</b><i></i>솔루션</div>
+  <div class="title">찍고, 기록하고, 안내받고, <span>진료에 가져간다</span></div>
+  <!-- P1 -->
+  <div class="phone" style="left:72px"><div class="screen">
+    <div class="island"></div><div class="sb"><span>9:41</span><span>●●●</span></div>
+    <div class="hdr">통증 위치<small>정면</small></div>
+    <div class="abs" style="left:0;right:0;top:66px;height:250px;background:url(assets/torso-organs.jpg) no-repeat;background-size:346px 461px;background-position:-71px -170px"></div>
+    <svg class="abs" style="left:0;top:66px" width="200" height="250" viewBox="0 0 200 250"><circle cx="64" cy="119" r="20" fill="url(#glowR)"/><circle class="pulse" cx="64" cy="119" r="5" fill="none" stroke="#EF4444" stroke-width="2"/><circle cx="64" cy="119" r="4.5" fill="#EF4444" stroke="#fff" stroke-width="1.5"/></svg>
+    <div class="abs" style="left:12px;right:12px;top:278px;padding:10px 12px;border-radius:12px;background:rgba(10,24,42,.92);border:1px solid var(--line)">
+      <div style="font-size:10px;color:var(--mute)">선택한 부위</div><div style="font-size:13px;font-weight:700;margin-top:2px">오른쪽 아랫배</div>
+    </div>
+    <div class="pbtn">다음</div>
+  </div></div>
+  <div class="step-l" style="left:72px"><div class="n">STEP 01</div><div class="t">찍고</div><div class="d">3D 인체 위에 위치를 탭</div></div>
+  <svg class="i chev" style="left:322px"><use href="#i-chev"/></svg>
+  <!-- P2 -->
+  <div class="phone" style="left:379px"><div class="screen">
+    <div class="island"></div><div class="sb"><span>9:41</span><span>●●●</span></div>
+    <div class="hdr">통증 기록<small>2 / 3</small></div>
+    <div style="padding:6px 16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="label" style="font-size:9px">강도 (0–10)</span><span style="font-size:22px;font-weight:800;color:#F97316">7</span></div>
+      <div class="bar" style="margin-top:10px"><i style="left:70%;width:13px;height:13px"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--mute);margin-top:7px"><span>0</span><span>5</span><span>10</span></div>
+      <div class="label" style="font-size:9px;margin-top:18px">양상</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px"><span class="chip on" style="font-size:11px;height:24px">콕콕</span><span class="chip" style="font-size:11px;height:24px">욱신</span><span class="chip" style="font-size:11px;height:24px">묵직</span><span class="chip" style="font-size:11px;height:24px">쥐어짜는</span></div>
+      <div class="label" style="font-size:9px;margin-top:18px">시작 시점</div>
+      <div style="margin-top:8px;height:34px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12px;font-weight:600"><span>어제 저녁</span><svg class="i" style="width:14px;height:14px;color:var(--mute)"><use href="#i-clock"/></svg></div>
+    </div>
+    <div class="pbtn">저장</div>
+  </div></div>
+  <div class="step-l" style="left:379px"><div class="n">STEP 02</div><div class="t">기록하고</div><div class="d">강도 · 양상 · 시작 시점</div></div>
+  <svg class="i chev" style="left:629px"><use href="#i-chev"/></svg>
+  <!-- P3 -->
+  <div class="phone" style="left:686px"><div class="screen">
+    <div class="island"></div><div class="sb"><span>9:41</span><span>●●●</span></div>
+    <div class="hdr">안내</div>
+    <div style="margin:6px 12px 0;padding:14px;border-radius:14px;background:linear-gradient(180deg,rgba(251,191,36,.14),rgba(249,115,22,.06));border:1px solid rgba(251,191,36,.35)">
+      <div style="display:flex;align-items:center;gap:6px;color:var(--amber);font-size:11px;font-weight:700"><svg class="i" style="width:14px;height:14px"><use href="#i-alert"/></svg>진료 권고</div>
+      <div style="margin-top:10px;font-size:15px;font-weight:700;line-height:1.4">오늘 안에<br>진료를 받아보세요</div>
+      <div style="margin-top:8px;font-size:11px;color:var(--ink2);line-height:1.5">배꼽 주변에서 오른쪽 아랫배로 옮겨간 통증은 진료로 확인이 필요해요.</div>
+    </div>
+    <div style="margin:12px 12px 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)">
+      <div style="font-size:10px;color:var(--mute)">근거</div>
+      <div style="margin-top:6px;height:5px;border-radius:3px;background:rgba(255,255,255,.1)"></div>
+      <div style="margin-top:6px;height:5px;border-radius:3px;background:rgba(255,255,255,.1);width:70%"></div>
+    </div>
+    <div class="abs" style="left:14px;right:14px;bottom:62px;font-size:9px;color:var(--mute);text-align:center">진단이 아닌 진료 준비용 정보입니다</div>
+    <div class="pbtn">리포트 만들기</div>
+  </div></div>
+  <div class="step-l" style="left:686px"><div class="n">STEP 03</div><div class="t">안내받고</div><div class="d">언제, 어디로 갈지 안내</div></div>
+  <svg class="i chev" style="left:937px"><use href="#i-chev"/></svg>
+  <!-- P4 -->
+  <div class="phone" style="left:994px"><div class="screen">
+    <div class="island"></div><div class="sb"><span>9:41</span><span>●●●</span></div>
+    <div class="hdr">진료 준비 리포트</div>
+    <div style="display:flex;gap:10px;padding:4px 14px 0">
+      <div style="width:64px;height:84px;border-radius:9px;border:1px solid var(--line);background:url(assets/torso-skin.jpg) no-repeat;background-size:173px 230px;background-position:-50px -102px;position:relative"><span style="position:absolute;left:17px;top:42px;width:9px;height:9px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 3px rgba(239,68,68,.35)"></span></div>
+      <div style="flex:1;font-size:11px;line-height:1.75">
+        <div><span style="color:var(--mute)">부위</span> 오른쪽 아랫배</div>
+        <div><span style="color:var(--mute)">강도</span> <b style="color:#F97316">7</b>/10</div>
+        <div><span style="color:var(--mute)">양상</span> 콕콕</div>
+        <div><span style="color:var(--mute)">시작</span> 어제 저녁</div>
+      </div>
+    </div>
+    <div class="label" style="font-size:9px;margin:16px 14px 6px">강도 변화</div>
+    <svg style="display:block;margin:0 14px" width="172" height="64" viewBox="0 0 172 64"><defs><linearGradient id="spk" x1="0" x2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#EF4444"/></linearGradient></defs><path d="M0 63H172M0 42H172M0 21H172" stroke="rgba(255,255,255,.07)"/><path d="M2 48 C30 46 44 40 62 36 S100 22 120 18 S150 10 170 8" stroke="url(#spk)" stroke-width="2.2" fill="none"/><circle cx="170" cy="8" r="3" fill="#EF4444"/></svg>
+    <div class="label" style="font-size:9px;margin:12px 14px 6px">이동 경로</div>
+    <div style="margin:0 14px;font-size:11px;color:var(--ink2)">배꼽 주변 → 오른쪽 아랫배</div>
+    <div class="pbtn"><svg class="i" style="width:14px;height:14px"><use href="#i-share"/></svg>의료진에게 보여주기</div>
+  </div></div>
+  <div class="step-l" style="left:994px"><div class="n">STEP 04</div><div class="t">진료에 가져간다</div><div class="d">한 장의 리포트로 공유</div></div>
+  <div class="foot"><span><b>Pain-to-Clinic</b> · Concept Deck</span><span>03 / 07</span></div>
+</section>
+
+<!-- 4 CORE: 3D BODY POINTING -->
+<section class="slide s4">
+  <div class="kicker"><b>03</b><i></i>핵심 화면 · 3D 바디 포인팅</div>
+  <div class="title">통증을 말 대신,<br><span>몸 위에 찍는다</span></div>
+  <div class="abs" style="left:72px;top:232px">
+    <div class="label" style="margin-bottom:12px">레이어</div>
+    <div class="thumbs" id="layerThumbs">
+      <div class="thumb" data-src="assets/torso-skin.jpg"><div class="im" style="background-image:url(assets/torso-skin.jpg)"></div><div class="l">피부</div></div>
+      <div class="thumb" data-src="assets/torso-skeleton.jpg"><div class="im" style="background-image:url(assets/torso-skeleton.jpg)"></div><div class="l">근골격</div></div>
+      <div class="thumb on" data-src="assets/torso-organs.jpg"><div class="im" style="background-image:url(assets/torso-organs.jpg)"></div><div class="l">장기</div></div>
+    </div>
+    <div class="label" style="margin:30px 0 12px">통증 강도</div>
+    <div class="bar" style="width:272px"></div>
+    <div style="display:flex;justify-content:space-between;width:272px;font-size:12px;color:var(--mute);margin-top:8px"><span>0 없음</span><span>5</span><span>10 극심</span></div>
+    <div class="label" style="margin:28px 0 12px">시간에 따른 이동</div>
+    <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink2)">
+      <svg width="96" height="16" viewBox="0 0 96 16"><circle cx="7" cy="8" r="5" fill="#FBBF24"/><path d="M16 8H80" stroke="#EF4444" stroke-width="2" stroke-dasharray="5 5"/><circle cx="88" cy="8" r="6" fill="#EF4444" stroke="#fff" stroke-width="1.5"/></svg>
+      <span>배꼽 주변 → 오른쪽 아랫배</span>
+    </div>
+  </div>
+  <div class="abs" style="left:380px;top:20px;width:480px;height:640px">
+    <img id="layerImg" class="fade-img" src="assets/torso-organs.jpg" alt="" style="width:100%;height:100%">
+    <svg class="abs" style="left:0;top:0" width="480" height="640" viewBox="0 0 864 1152">
+      <circle cx="420" cy="668" r="34" fill="url(#glowA)"/>
+      <circle cx="420" cy="668" r="10" fill="#FBBF24" stroke="#fff" stroke-width="2.5"/>
+      <path class="dash" d="M408 682 Q362 688 350 706" fill="none" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="338" cy="722" r="80" fill="url(#glowR)"/>
+      <circle class="pulse" cx="338" cy="722" r="16" fill="none" stroke="#EF4444" stroke-width="4"/>
+      <circle class="pulse pulse2" cx="338" cy="722" r="16" fill="none" stroke="#EF4444" stroke-width="4"/>
+      <circle cx="338" cy="722" r="12" fill="#EF4444" stroke="#fff" stroke-width="3.5"/>
+    </svg>
+  </div>
+  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1280" height="720"><path d="M576 421 H890" stroke="rgba(255,255,255,.55)" stroke-width="1"/><circle cx="576" cy="421" r="2.5" fill="#fff"/></svg>
+    <div class="abs card attr" style="left:890px;top:226px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span class="label" style="color:var(--ink2)">통증 포인트</span><span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mute)"><span style="width:8px;height:8px;border-radius:50%;background:#EF4444"></span>오늘 아침</span></div>
+    <div class="row"><span class="k">부위</span><span class="v">오른쪽 아랫배</span></div>
+    <div class="row"><span class="k">강도</span><span class="v" style="display:flex;align-items:center;gap:14px"><span class="bar" style="flex:1"><i style="left:70%;width:13px;height:13px"></i></span><span style="width:40px;text-align:right">7<span style="color:var(--mute);font-weight:500">/10</span></span></span></div>
+    <div class="row"><span class="k">양상</span><span class="v">콕콕 찌르는</span></div>
+    <div class="row"><span class="k">시작</span><span class="v">어제 저녁 · 배꼽 주변에서 이동</span></div>
+  </div>
+  <div class="abs guide" style="left:890px;top:470px">
+    <span class="badge"><svg class="i" style="width:15px;height:15px"><use href="#i-alert"/></svg>진료 권고</span>
+    <div style="margin-top:8px;font-size:19px;font-weight:700;letter-spacing:-.02em">오늘 안에 진료를 받아보세요</div>
+    <div style="margin-top:6px;font-size:13px;color:var(--ink2);line-height:1.55">배꼽 주변에서 오른쪽 아랫배로 옮겨간 통증은 진료로 확인이 필요해요.</div>
+  </div>
+  <div class="abs" style="left:72px;top:628px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px"><svg class="i" style="width:14px;height:14px"><use href="#i-shield"/></svg>진단이 아닌, 진료 준비용 정보입니다 · 예시 화면</div>
+  <div class="foot"><span><b>Pain-to-Clinic</b> · Concept Deck</span><span>04 / 07</span></div>
+</section>
+
+<!-- 5 AI -->
+<section class="slide s5">
+  <div class="kicker"><b>04</b><i></i>AI 서술 분석</div>
+  <div class="title">말하면, <span>몸 위에 정리된다</span></div>
+  <div class="col" style="left:72px">
+    <div class="hd"><b>1</b>말하기</div>
+    <div class="card" style="margin-top:24px;padding:22px 22px;border-radius:16px 16px 16px 4px;background:linear-gradient(180deg,rgba(34,211,238,.12),rgba(34,211,238,.04));border-color:rgba(34,211,238,.3)">
+      <div style="font-size:20px;font-weight:600;line-height:1.5">“어제부터 오른쪽 아랫배가 콕콕 쑤셔요”</div>
+    </div>
+    <div style="margin-top:16px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)"><svg class="i" style="width:16px;height:16px"><use href="#i-mic"/></svg>음성 · 텍스트 그대로</div>
+  </div>
+  <div class="col" style="left:356px">
+    <div class="hd"><b>2</b>구조화</div>
+    <div class="card" style="margin-top:24px;padding:16px 18px 20px">
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:.08em"><svg class="i" style="width:14px;height:14px"><use href="#i-spark"/></svg>AI 추출</div>
+      <div class="kv"><span class="k">부위</span><span class="v">오른쪽 아랫배</span></div>
+      <div class="kv"><span class="k">양상</span><span class="v">콕콕 쑤심</span></div>
+      <div class="kv"><span class="k">시작</span><span class="v">어제</span></div>
+    </div>
+  </div>
+  <div class="col" style="left:640px">
+    <div class="hd"><b>3</b>위치 제안</div>
+    <div class="card" style="margin-top:24px;height:300px;overflow:hidden;padding:0">
+      <div class="abs" style="inset:0;background:url(assets/torso-skin.jpg) no-repeat;background-size:518px 691px;background-position:-93px -233px"></div>
+      <svg class="abs" style="left:0;top:0" width="262" height="300"><circle cx="110" cy="200" r="22" fill="rgba(34,211,238,.12)" stroke="#22D3EE" stroke-width="2" stroke-dasharray="4 4"/><circle cx="110" cy="200" r="5" fill="#22D3EE"/></svg>
+      <div class="abs card" style="left:132px;top:136px;padding:8px 12px;border-radius:10px 10px 10px 2px;font-size:13px;font-weight:600;color:var(--cyan);background:rgba(7,17,31,.85)">이 위치가 맞나요?</div>
+    </div>
+  </div>
+  <div class="col" style="left:924px">
+    <div class="hd"><b>4</b>사용자 확인</div>
+    <div class="card" style="margin-top:24px;padding:22px 20px">
+      <div style="font-size:17px;font-weight:700;line-height:1.45">이 위치와 내용으로<br>기록할까요?</div>
+      <div class="btn" style="margin-top:20px;background:linear-gradient(90deg,#14B8A6,#0EA5C6);color:#fff"><svg class="i" style="width:16px;height:16px;stroke-width:2.2"><use href="#i-check"/></svg>맞아요</div>
+      <div class="btn" style="margin-top:10px;background:rgba(255,255,255,.04);color:var(--ink2);border:1px solid var(--line)">위치 수정</div>
+    </div>
+  </div>
+  <div class="abs" style="left:72px;right:72px;top:584px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;font-weight:600;color:var(--ink2)">
+    <span style="height:1px;width:80px;background:var(--line2)"></span><span>AI는 <span style="color:var(--cyan)">제안</span>만 — 기록은 <span style="color:var(--teal)">사용자가 확인</span>해야 저장됩니다</span><span style="height:1px;width:80px;background:var(--line2)"></span>
+  </div>
+  <div class="foot"><span><b>Pain-to-Clinic</b> · Concept Deck</span><span>05 / 07</span></div>
+</section>
+
+<!-- 6 TRUST -->
+<section class="slide s6">
+  <div class="kicker"><b>05</b><i></i>신뢰 구조</div>
+  <div class="title">신뢰는 <span>구조</span>로 만든다</div>
+  <div class="card pillar" style="left:72px"><div class="ic"><svg class="i" style="width:24px;height:24px"><use href="#i-book"/></svg></div><span class="no">01</span><h3>의사가 검수한<br>의학 지식베이스</h3><p>논문과 진료지침을 근거로 구축</p></div>
+  <div class="card pillar" style="left:459px"><div class="ic" style="background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#F87171"><svg class="i" style="width:24px;height:24px"><use href="#i-alert"/></svg></div><span class="no">02</span><h3>위험 신호는<br>규칙으로 즉시</h3><p>정해진 규칙이 바로 응급 안내</p></div>
+  <div class="card pillar" style="left:846px"><div class="ic"><svg class="i" style="width:24px;height:24px"><use href="#i-lock"/></svg></div><span class="no">03</span><h3>건강정보는<br>사용자가 통제</h3><p>별도 동의 · 암호화<br>삭제와 공유는 사용자가 결정</p></div>
+  <div class="banner">
+    <div class="ic"><svg class="i" style="width:30px;height:30px"><use href="#i-steth"/></svg></div>
+    <p><small>PRINCIPLE</small>모든 의학 콘텐츠와 판단 로직은 현업 의사와 조율하고<br>검수한 뒤에만 배포합니다.</p>
+  </div>
+  <div class="foot"><span><b>Pain-to-Clinic</b> · Concept Deck</span><span>06 / 07</span></div>
+</section>
+
+<!-- 7 ROADMAP -->
+<section class="slide s7">
+  <div class="kicker"><b>06</b><i></i>로드맵 &amp; 다음 단계</div>
+  <div class="title">기록에서 시작해, <span>진료실까지 잇는다</span></div>
+  <svg class="abs" style="left:72px;top:280px" width="1136" height="10"><defs><linearGradient id="trk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1136" y2="0"><stop offset="0" stop-color="#2DD4BF"/><stop offset=".7" stop-color="#22D3EE" stop-opacity=".6"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".1"/></linearGradient></defs><path d="M0 5H1136" stroke="url(#trk)" stroke-width="2"/></svg>
+  <div class="ph" style="left:72px;color:#2DD4BF"><div class="tag">PHASE 1 · 시작</div><div class="dot" style="background:#2DD4BF"></div><h3 style="color:var(--ink)">기록 · 시각화</h3><p>3D 바디 위 통증 기록과<br>진료 준비 리포트</p></div>
+  <div class="ph" style="left:462px;color:#22D3EE"><div class="tag">PHASE 2 · 확장</div><div class="dot"></div><h3 style="color:var(--ink)">의심 질환 안내</h3><p>식약처 판단을 받은 뒤<br>근거 기반 안내로 확장</p></div>
+  <div class="ph" style="left:852px;color:#7DD3FC"><div class="tag">PHASE 3 · 연결</div><div class="dot"></div><h3 style="color:var(--ink)">병원 연계</h3><p>리포트를 진료 현장과<br>자연스럽게 연결</p></div>
+  <div class="next">
+    <div class="lab"><div class="label" style="color:var(--cyan)">NEXT STEPS</div><div style="font-size:20px;font-weight:700;margin-top:6px">다음 단계</div></div>
+    <div class="it card"><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><div><div class="t">의료 자문단 구성</div><div class="s">현업 의사 검수 체계</div></div></div>
+    <div class="it card"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><div class="t">식약처 상담</div><div class="s">의료기기 해당 여부 확인</div></div></div>
+    <div class="it card"><span class="ic"><svg class="i"><use href="#i-cube"/></svg></span><div><div class="t">MVP 개발</div><div class="s">기록 · 시각화 · 리포트</div></div></div>
+  </div>
+  <div class="foot"><span><b>Pain-to-Clinic</b> · Concept Deck</span><span>07 / 07</span></div>
+</section>
+
+</div>
+<div id="nav">← → 키 또는 클릭으로 이동</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')), i=0, deck=document.getElementById('deck');
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);deck.style.transform='translate(-50%,-50%) scale('+s+')';}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(el,k){el.classList.toggle('active',k===i)});if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));}
+  addEventListener('resize',fit);
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
+  });
+  /* 레이어 토글: 썸네일 클릭 시 이미지 교체 (슬라이드 넘김과 분리) */
+  [].forEach.call(document.querySelectorAll('#layerThumbs .thumb'),function(t){
+    t.style.cursor='pointer';
+    t.addEventListener('click',function(e){e.stopPropagation();
+      document.querySelectorAll('#layerThumbs .thumb').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');document.getElementById('layerImg').src=t.getAttribute('data-src');});
+  });
+  addEventListener('click',function(e){ if(e.clientX < innerWidth*0.3) show(i-1); else show(i+1); });
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n)show(n-1)});
+  if(/shot/.test(location.search))document.body.classList.add('shot');
+  fit(); show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

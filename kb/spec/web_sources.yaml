@@ -1,0 +1,13 @@
+# 공개 웹 본문으로 근거 문구를 대조한 출처(스냅샷 원문은 kb-work/web/<id>.txt, 저장소 미포함). 라이선스는 요약+링크만.
+- {id: aha2021_chest_table3, url: "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001029", retrieved_on: "2026-11-26", note: "2021 AHA/ACC 가슴통증 지침 본문(1.4.2, Table 3) — 웹 검색 결과로 반환된 공개 페이지 발췌"}
+- {id: aha2021_chest_slides, url: "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2021/2021-Chest-Pain-Guideline-Slide-Set-PDF-102821.pdf", retrieved_on: "2026-11-26", note: "AHA 공식 슬라이드 세트의 권고문(Setting Considerations Rec 2·3) — 웹 검색 결과로 반환된 공개 PDF 발췌"}
+- id: kdca_migraine
+  url: "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6557"
+  retrieved_on: "2026-11-26"
+  note: "질병관리청 국가건강정보포털 '편두통'(등록 2024-07-30, 업데이트 2026-10-06) — 웹 검색 결과로 반환된 공개 페이지 발췌"
+  source: {type: reference_text, year: 2024, title: "편두통 (국가건강정보포털, 질병관리청)", citation: "질병관리청 국가건강정보포털. 편두통. 등록 2024-07-30, 업데이트 2026-10-06. 대한두통학회 한글판 국제두통질환분류 3판(2018)·두통학 3판(2020)을 참고문헌으로 표기.", license_text: "공공기관 건강정보 페이지 — 재사용 조건 미확인(요약+링크만)"}
+- id: kjm_chest_pain_2023
+  url: "https://ekjm.org/journal/view.php?number=25842&viewtype=pubreader"
+  retrieved_on: "2026-11-26"
+  note: "대한내과학회지 2023;98(3):125-131 '급성 흉통의 평가 및 감별 진단' — 웹 검색 결과로 반환된 공개 페이지 발췌"
+  source: {type: narrative_review, year: 2023, title: "급성 흉통의 평가 및 감별 진단 (Evaluation and Diagnosis of Acute Chest Pain)", citation: "이승헌, 김민철, 심두선, 홍영준, 김주한, 안영근, 정명호. 급성 흉통의 평가 및 감별 진단. Korean J Med. 2023;98(3):125-131.", license_text: "저널 라이선스 미확인 — 요약+링크만"}

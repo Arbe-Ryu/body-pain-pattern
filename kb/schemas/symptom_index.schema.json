@@ -1,0 +1,11 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kb/symptom_index",
+ "title": "symptom_to_conditions.json",
+ "type": "object",
+ "required": [
+  "kb_version",
+  "status",
+  "vocab"
+ ]
+}

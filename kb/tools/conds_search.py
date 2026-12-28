@@ -1,0 +1,87 @@
+import sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+import search
+C = {
+# abdomen
+"appendicitis": "appendicitis[ti]",
+"cholecystitis": "(cholecystitis[ti] OR cholangitis[ti])",
+"gallstone": "(gallstone*[ti] OR cholelithiasis[ti] OR biliary colic[ti])",
+"pancreatitis": "acute pancreatitis[ti]",
+"gerd": "(gastroesophageal reflux[ti] OR GERD[ti])",
+"pud": "(peptic ulcer[ti])",
+"sbo": "(small bowel obstruction[ti] OR intestinal obstruction[ti] OR bowel obstruction[ti])",
+"urolithiasis": "(renal colic[ti] OR urolithiasis[ti] OR ureteral stone*[ti] OR kidney stone*[ti])",
+"pyelonephritis": "(pyelonephritis[ti])",
+"cystitis": "(cystitis[ti] OR uncomplicated urinary tract infection*[ti])",
+"diverticulitis": "diverticulitis[ti]",
+"ectopic": "ectopic pregnancy[ti]",
+"torsion": "(ovarian torsion[ti] OR adnexal torsion[ti])",
+"pid": "pelvic inflammatory disease[ti]",
+"hernia": "(inguinal hernia[ti])",
+"ibs": "irritable bowel syndrome[ti]",
+"aaa": "(abdominal aortic aneurysm[ti])",
+"mesenteric": "(mesenteric ischemia[ti] OR mesenteric ischaemia[ti])",
+"dyspepsia": "functional dyspepsia[ti]",
+"endometriosis": "(endometriosis[ti] OR dysmenorrhea[ti])",
+"gastroenteritis": "(acute gastroenteritis[ti] OR infectious diarrhea[ti])",
+# chest
+"acs": "(acute coronary syndrome[ti] OR myocardial infarction[ti])",
+"angina": "(chronic coronary syndrome*[ti] OR stable angina[ti])",
+"dissection": "aortic dissection[ti]",
+"pe": "pulmonary embolism[ti]",
+"pneumothorax": "pneumothorax[ti]",
+"pericarditis": "pericarditis[ti]",
+"costochondritis": "(costochondritis[ti] OR chest wall pain[ti] OR musculoskeletal chest pain[ti])",
+"zoster": "(herpes zoster[ti] OR postherpetic neuralgia[ti])",
+"pneumonia": "community-acquired pneumonia[ti]",
+"myocarditis": "myocarditis[ti]",
+"chestpain": "chest pain[ti]",
+# head
+"migraine": "migraine[ti]",
+"tth": "tension-type headache[ti]",
+"cluster": "cluster headache[ti]",
+"sah": "subarachnoid hemorrhage[ti]",
+"meningitis": "bacterial meningitis[ti]",
+"gca": "giant cell arteritis[ti]",
+"sinusitis": "(acute rhinosinusitis[ti] OR sinusitis[ti])",
+"trigeminal": "trigeminal neuralgia[ti]",
+"otitis": "acute otitis media[ti]",
+"pharyngitis": "(pharyngitis[ti] OR sore throat[ti] OR tonsillitis[ti])",
+"tmd": "temporomandibular[ti]",
+"glaucoma": "(acute angle closure[ti] OR angle-closure[ti])",
+"neckpain": "(neck pain[ti] OR cervical radiculopathy[ti])",
+"thunderclap": "(thunderclap headache[ti] OR headache red flags[ti] OR secondary headache[ti])",
+# back
+"lbp": "low back pain[ti]",
+"hnp": "(lumbar disc herniation[ti] OR sciatica[ti] OR lumbar radiculopathy[ti])",
+"cauda": "cauda equina[ti]",
+"vcf": "(vertebral compression fracture*[ti] OR osteoporotic vertebral fracture*[ti])",
+"stenosis": "lumbar spinal stenosis[ti]",
+"spondyloarthritis": "(axial spondyloarthritis[ti] OR ankylosing spondylitis[ti])",
+"vertebral_infection": "(vertebral osteomyelitis[ti] OR spinal infection[ti] OR spondylodiscitis[ti])",
+# limbs
+"meniscus": "(meniscal tear*[ti] OR meniscus tear*[ti] OR degenerative meniscus[ti])",
+"acl": "(anterior cruciate ligament[ti])",
+"kneeoa": "(knee osteoarthritis[ti])",
+"hipoa": "(hip osteoarthritis[ti] OR osteoarthritis[ti])",
+"gout": "gout[ti]",
+"rotator": "(rotator cuff[ti])",
+"frozen": "(adhesive capsulitis[ti] OR frozen shoulder[ti])",
+"plantar": "plantar fasciitis[ti]",
+"cts": "carpal tunnel syndrome[ti]",
+"dvt": "(deep vein thrombosis[ti] OR deep venous thrombosis[ti])",
+"epicondylitis": "(lateral epicondylitis[ti] OR tennis elbow[ti])",
+"achilles": "(achilles tendinopathy[ti] OR achilles tendon[ti])",
+"septic_arthritis": "(septic arthritis[ti])",
+"ankle_sprain": "(ankle sprain[ti] OR lateral ankle[ti])",
+"ra": "(rheumatoid arthritis[ti])",
+"compartment": "(compartment syndrome[ti])",
+"fibromyalgia": "(fibromyalgia[ti])",
+"hip_fracture": "(hip fracture[ti])",
+}
+only = sys.argv[1:] or list(C)
+for k in only:
+    print("###", k)
+    search.run(C[k] + " AND (guideline*[ti] OR recommendation*[ti] OR diagnos*[ti] OR management[ti] OR consensus[ti])", n=7)
+    print("  -- korean")
+    search.run(C[k] + " AND (Korea*[tiab] OR Korean[Affiliation])", n=3)

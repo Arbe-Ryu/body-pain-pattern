@@ -1,0 +1,56 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kb/region_map",
+ "title": "Region definition front matter",
+ "type": "object",
+ "required": [
+  "kb_id",
+  "kb_version",
+  "doc_type",
+  "review_status",
+  "region",
+  "layers",
+  "anatomical_ids",
+  "referred_pain_links",
+  "conditions_mapped"
+ ],
+ "properties": {
+  "review_status": {
+   "enum": [
+    "draft",
+    "in_review",
+    "approved",
+    "released",
+    "rejected"
+   ]
+  },
+  "reviewers": {
+   "type": "array"
+  },
+  "kb_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "doc_type": {
+   "const": "region_map"
+  },
+  "region": {
+   "type": "object",
+   "required": [
+    "id",
+    "scheme",
+    "label_ko",
+    "label_en",
+    "laterality"
+   ]
+  },
+  "layers": {
+   "type": "object",
+   "required": [
+    "skin",
+    "msk",
+    "organ"
+   ]
+  }
+ }
+}

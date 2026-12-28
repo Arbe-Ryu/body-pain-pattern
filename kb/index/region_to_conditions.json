@@ -1,0 +1,2095 @@
+{
+ "kb_version": "0.3.0",
+ "generated": "2026-11-27",
+ "status": "DRAFT_NOT_FOR_RELEASE",
+ "note": "evidence=unverified 는 출처 문장이 아직 없는 매핑(의사 검수 전 사용 금지). 사용자 UI는 release 번들만 사용.",
+ "quadrant_to_regions": {
+  "RUQ": [
+   "abd9_right_hypochondriac",
+   "abd9_epigastric",
+   "abd9_right_lumbar",
+   "abd9_umbilical",
+   "abd_diffuse"
+  ],
+  "LUQ": [
+   "abd9_epigastric",
+   "abd9_left_hypochondriac",
+   "abd9_umbilical",
+   "abd9_left_lumbar",
+   "abd_diffuse"
+  ],
+  "RLQ": [
+   "abd9_right_lumbar",
+   "abd9_umbilical",
+   "abd9_right_iliac",
+   "abd9_hypogastric",
+   "abd_diffuse",
+   "groin"
+  ],
+  "LLQ": [
+   "abd9_umbilical",
+   "abd9_left_lumbar",
+   "abd9_hypogastric",
+   "abd9_left_iliac",
+   "abd_diffuse",
+   "groin"
+  ]
+ },
+ "regions": {
+  "abd9_right_hypochondriac": {
+   "label_ko": "우측 늑하부(오른쪽 윗배 옆)",
+   "scheme": "abdomen_nine_region",
+   "laterality": "right",
+   "conditions": [
+    {
+     "condition_id": "acute_cholecystitis",
+     "name_ko": "급성 담낭염",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C2"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "gallstone_biliary_colic",
+     "name_ko": "담석 증상(담석통)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C5",
+      "C6"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_cholangitis",
+     "name_ko": "급성 담관염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    }
+   ]
+  },
+  "abd9_epigastric": {
+   "label_ko": "상복부(명치)",
+   "scheme": "abdomen_nine_region",
+   "laterality": "midline",
+   "conditions": [
+    {
+     "condition_id": "acute_cholecystitis",
+     "name_ko": "급성 담낭염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C6"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "gallstone_biliary_colic",
+     "name_ko": "담석 증상(담석통)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C5",
+      "C6"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_cholangitis",
+     "name_ko": "급성 담관염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_pancreatitis",
+     "name_ko": "급성 췌장염",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C5"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "gerd",
+     "name_ko": "위식도역류질환(역류성 식도염 포함)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "peptic_ulcer",
+     "name_ko": "소화성 궤양(천공·출혈 합병 포함)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "functional_dyspepsia",
+     "name_ko": "기능성 소화불량",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    }
+   ]
+  },
+  "abd9_left_hypochondriac": {
+   "label_ko": "좌측 늑하부(왼쪽 윗배 옆)",
+   "scheme": "abdomen_nine_region",
+   "laterality": "left",
+   "conditions": []
+  },
+  "abd9_right_lumbar": {
+   "label_ko": "우측 옆구리(요부)",
+   "scheme": "abdomen_nine_region",
+   "laterality": "right",
+   "conditions": [
+    {
+     "condition_id": "urolithiasis_renal_colic",
+     "name_ko": "요로결석(신장·요관 결석, 신산통)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C5"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_pyelonephritis",
+     "name_ko": "급성 신우신염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C4",
+      "C5"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "abd9_umbilical": {
+   "label_ko": "배꼽 주변",
+   "scheme": "abdomen_nine_region",
+   "laterality": "midline",
+   "conditions": [
+    {
+     "condition_id": "appendicitis",
+     "name_ko": "급성 충수염",
+     "role": "initial",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    }
+   ]
+  },
+  "abd9_left_lumbar": {
+   "label_ko": "좌측 옆구리(요부)",
+   "scheme": "abdomen_nine_region",
+   "laterality": "left",
+   "conditions": [
+    {
+     "condition_id": "urolithiasis_renal_colic",
+     "name_ko": "요로결석(신장·요관 결석, 신산통)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C5"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_pyelonephritis",
+     "name_ko": "급성 신우신염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C4",
+      "C5"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "abd9_right_iliac": {
+   "label_ko": "우측 장골부(오른쪽 아랫배)",
+   "scheme": "abdomen_nine_region",
+   "laterality": "right",
+   "conditions": [
+    {
+     "condition_id": "appendicitis",
+     "name_ko": "급성 충수염",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "ectopic_pregnancy",
+     "name_ko": "자궁외임신",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C2"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-PELVIS-PREGNANCY"
+     ]
+    },
+    {
+     "condition_id": "adnexal_torsion",
+     "name_ko": "난소(부속기) 염전",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C5"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-PELVIS-PREGNANCY"
+     ]
+    }
+   ]
+  },
+  "abd9_hypogastric": {
+   "label_ko": "하복부(치골 위)",
+   "scheme": "abdomen_nine_region",
+   "laterality": "midline",
+   "conditions": [
+    {
+     "condition_id": "acute_cystitis",
+     "name_ko": "급성 방광염(단순 요로감염)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C5"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "ectopic_pregnancy",
+     "name_ko": "자궁외임신",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C2"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-PELVIS-PREGNANCY"
+     ]
+    },
+    {
+     "condition_id": "adnexal_torsion",
+     "name_ko": "난소(부속기) 염전",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C4"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-PELVIS-PREGNANCY"
+     ]
+    },
+    {
+     "condition_id": "pelvic_inflammatory_disease",
+     "name_ko": "골반염",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-PELVIS-PREGNANCY"
+     ]
+    },
+    {
+     "condition_id": "endometriosis",
+     "name_ko": "자궁내막증",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C3"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "primary_dysmenorrhea",
+     "name_ko": "원발성 월경통",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "abd9_left_iliac": {
+   "label_ko": "좌측 장골부(왼쪽 아랫배)",
+   "scheme": "abdomen_nine_region",
+   "laterality": "left",
+   "conditions": [
+    {
+     "condition_id": "acute_diverticulitis",
+     "name_ko": "급성 게실염",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "ectopic_pregnancy",
+     "name_ko": "자궁외임신",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C2"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-PELVIS-PREGNANCY"
+     ]
+    },
+    {
+     "condition_id": "adnexal_torsion",
+     "name_ko": "난소(부속기) 염전",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C5"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-PELVIS-PREGNANCY"
+     ]
+    }
+   ]
+  },
+  "abd_diffuse": {
+   "label_ko": "복부 전체/위치 불분명",
+   "scheme": "abdomen_special",
+   "laterality": "bilateral",
+   "conditions": [
+    {
+     "condition_id": "acute_pancreatitis",
+     "name_ko": "급성 췌장염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "peptic_ulcer",
+     "name_ko": "소화성 궤양(천공·출혈 합병 포함)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C2",
+      "C3"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "small_bowel_obstruction",
+     "name_ko": "장폐색(소장 폐색)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "irritable_bowel_syndrome",
+     "name_ko": "과민성 대장 증후군",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "abdominal_aortic_aneurysm",
+     "name_ko": "복부 대동맥류(파열 위험 포함)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_mesenteric_ischemia",
+     "name_ko": "급성 장간막 허혈",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_gastroenteritis",
+     "name_ko": "급성 위장관염",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C2"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "groin": {
+   "label_ko": "사타구니(서혜부)",
+   "scheme": "abdomen_special",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "inguinal_hernia",
+     "name_ko": "서혜부(사타구니) 탈장",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "lumbar_spinal_stenosis",
+     "name_ko": "요추관 협착증(신경성 파행)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    }
+   ]
+  },
+  "perineum_saddle": {
+   "label_ko": "회음부(안장 부위)",
+   "scheme": "pelvis",
+   "laterality": "midline",
+   "conditions": [
+    {
+     "condition_id": "cauda_equina_syndrome",
+     "name_ko": "마미증후군",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C2"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    },
+    {
+     "condition_id": "anal_fissure",
+     "name_ko": "치열(항문열창)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C2"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "scrotum_testis": {
+   "label_ko": "음낭·고환",
+   "scheme": "pelvis",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "testicular_torsion",
+     "name_ko": "고환 염전",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C4"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-SCROTUM-ACUTE"
+     ]
+    }
+   ]
+  },
+  "chest_retrosternal": {
+   "label_ko": "가슴 중앙(흉골 뒤)",
+   "scheme": "thorax",
+   "laterality": "midline",
+   "conditions": [
+    {
+     "condition_id": "gerd",
+     "name_ko": "위식도역류질환(역류성 식도염 포함)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_coronary_syndrome",
+     "name_ko": "급성 관상동맥증후군(심근경색·불안정 협심증)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C5"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "A",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_aortic_dissection",
+     "name_ko": "급성 대동맥박리",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_pericarditis",
+     "name_ko": "급성 심낭염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "costochondritis",
+     "name_ko": "늑연골염(흉벽 근골격계 가슴통증)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_myocarditis",
+     "name_ko": "급성 심근염",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "emergency",
+     "evidence_tier_app": "D",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    }
+   ]
+  },
+  "chest_left": {
+   "label_ko": "좌측 가슴(전면)",
+   "scheme": "thorax",
+   "laterality": "left",
+   "conditions": [
+    {
+     "condition_id": "acute_coronary_syndrome",
+     "name_ko": "급성 관상동맥증후군(심근경색·불안정 협심증)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C12"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "A",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "spontaneous_pneumothorax",
+     "name_ko": "자연기흉",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "same_day",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_pericarditis",
+     "name_ko": "급성 심낭염",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "same_day",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "costochondritis",
+     "name_ko": "늑연골염(흉벽 근골격계 가슴통증)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "community_acquired_pneumonia",
+     "name_ko": "폐렴(지역사회획득)",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "same_day",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "chest_right": {
+   "label_ko": "우측 가슴(전면)",
+   "scheme": "thorax",
+   "laterality": "right",
+   "conditions": [
+    {
+     "condition_id": "spontaneous_pneumothorax",
+     "name_ko": "자연기흉",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "same_day",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "costochondritis",
+     "name_ko": "늑연골염(흉벽 근골격계 가슴통증)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "community_acquired_pneumonia",
+     "name_ko": "폐렴(지역사회획득)",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "same_day",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "chest_lateral": {
+   "label_ko": "옆가슴(갈비뼈 옆)",
+   "scheme": "thorax",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "pulmonary_embolism",
+     "name_ko": "폐색전증",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "emergency",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE",
+      "RF-LEG-DVT"
+     ]
+    },
+    {
+     "condition_id": "spontaneous_pneumothorax",
+     "name_ko": "자연기흉",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "same_day",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "community_acquired_pneumonia",
+     "name_ko": "폐렴(지역사회획득)",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "same_day",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "intercostal_neuralgia",
+     "name_ko": "늑간신경통",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "routine",
+     "evidence_tier_app": "D",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    }
+   ]
+  },
+  "chest_upper_back": {
+   "label_ko": "등 윗부분(견갑 사이·흉추)",
+   "scheme": "thorax",
+   "laterality": "midline",
+   "conditions": [
+    {
+     "condition_id": "acute_aortic_dissection",
+     "name_ko": "급성 대동맥박리",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C3"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    }
+   ]
+  },
+  "trunk_dermatomal": {
+   "label_ko": "몸통 한쪽의 띠 모양 피부 영역(피부분절)",
+   "scheme": "dermatome",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "herpes_zoster",
+     "name_ko": "대상포진",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "intercostal_neuralgia",
+     "name_ko": "늑간신경통",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "D",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "postherpetic_neuralgia",
+     "name_ko": "대상포진 후 신경통",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C2",
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "B",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "head_frontal": {
+   "label_ko": "이마",
+   "scheme": "head",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "migraine",
+     "name_ko": "편두통",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-HEADACHE-THUNDERCLAP"
+     ]
+    },
+    {
+     "condition_id": "acute_rhinosinusitis",
+     "name_ko": "급성 부비동염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "head_temporal": {
+   "label_ko": "관자놀이(측두부)",
+   "scheme": "head",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "migraine",
+     "name_ko": "편두통",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-HEADACHE-THUNDERCLAP"
+     ]
+    },
+    {
+     "condition_id": "cluster_headache",
+     "name_ko": "군발두통",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-HEADACHE-THUNDERCLAP"
+     ]
+    },
+    {
+     "condition_id": "giant_cell_arteritis",
+     "name_ko": "거대세포동맥염(측두동맥염)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "head_vertex": {
+   "label_ko": "정수리",
+   "scheme": "head",
+   "laterality": "midline",
+   "conditions": []
+  },
+  "head_occipital": {
+   "label_ko": "뒤통수(후두부)",
+   "scheme": "head",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "subarachnoid_hemorrhage",
+     "name_ko": "지주막하출혈(벼락두통)",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-HEADACHE-THUNDERCLAP"
+     ]
+    }
+   ]
+  },
+  "head_global": {
+   "label_ko": "머리 전체/띠 두르듯",
+   "scheme": "head",
+   "laterality": "bilateral",
+   "conditions": [
+    {
+     "condition_id": "tension_type_headache",
+     "name_ko": "긴장형 두통",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "subarachnoid_hemorrhage",
+     "name_ko": "지주막하출혈(벼락두통)",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-HEADACHE-THUNDERCLAP"
+     ]
+    },
+    {
+     "condition_id": "bacterial_meningitis",
+     "name_ko": "세균성 뇌수막염",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "emergency",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-HEADACHE-THUNDERCLAP"
+     ]
+    }
+   ]
+  },
+  "face_periorbital": {
+   "label_ko": "눈 주위·눈 뒤",
+   "scheme": "face",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "cluster_headache",
+     "name_ko": "군발두통",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-HEADACHE-THUNDERCLAP"
+     ]
+    },
+    {
+     "condition_id": "acute_rhinosinusitis",
+     "name_ko": "급성 부비동염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C2",
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "acute_angle_closure_glaucoma",
+     "name_ko": "급성 폐쇄각 녹내장",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-EYE-ACUTE"
+     ]
+    }
+   ]
+  },
+  "face_maxillary": {
+   "label_ko": "볼·광대(상악) 부위",
+   "scheme": "face",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "acute_rhinosinusitis",
+     "name_ko": "급성 부비동염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "trigeminal_neuralgia",
+     "name_ko": "삼차신경통",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "face_jaw": {
+   "label_ko": "턱·턱관절·귀 앞",
+   "scheme": "face",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "trigeminal_neuralgia",
+     "name_ko": "삼차신경통",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "temporomandibular_disorder",
+     "name_ko": "턱관절 장애",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "ear": {
+   "label_ko": "귀",
+   "scheme": "face",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "acute_otitis_media",
+     "name_ko": "급성 중이염",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "temporomandibular_disorder",
+     "name_ko": "턱관절 장애",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "throat": {
+   "label_ko": "목구멍(인후)",
+   "scheme": "neck",
+   "laterality": "midline",
+   "conditions": [
+    {
+     "condition_id": "acute_pharyngitis",
+     "name_ko": "급성 인두염(목 통증)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "neck_anterior": {
+   "label_ko": "목 앞쪽",
+   "scheme": "neck",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "subacute_thyroiditis",
+     "name_ko": "아급성 갑상선염(앞목 통증)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "neck_posterior": {
+   "label_ko": "목 뒤·어깨 윗쪽(경추)",
+   "scheme": "neck",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "bacterial_meningitis",
+     "name_ko": "세균성 뇌수막염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-HEADACHE-THUNDERCLAP"
+     ]
+    },
+    {
+     "condition_id": "cervical_radiculopathy",
+     "name_ko": "경추 신경근병증(목디스크 증상)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "back_lumbar": {
+   "label_ko": "허리(요추부)",
+   "scheme": "back",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "urolithiasis_renal_colic",
+     "name_ko": "요로결석(신장·요관 결석, 신산통)",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "same_day",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "acute_pyelonephritis",
+     "name_ko": "급성 신우신염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C5"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "abdominal_aortic_aneurysm",
+     "name_ko": "복부 대동맥류(파열 위험 포함)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-ABD-ACUTE"
+     ]
+    },
+    {
+     "condition_id": "lumbar_radiculopathy",
+     "name_ko": "요추 추간판탈출증 등 신경근병증(좌골신경통)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    },
+    {
+     "condition_id": "cauda_equina_syndrome",
+     "name_ko": "마미증후군",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C5"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    },
+    {
+     "condition_id": "nonspecific_low_back_pain",
+     "name_ko": "비특이적 요통(근골격계 요통)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "D",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    },
+    {
+     "condition_id": "osteoporotic_vertebral_compression_fracture",
+     "name_ko": "척추 압박골절(골다공증성)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C3"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "lumbar_spinal_stenosis",
+     "name_ko": "요추관 협착증(신경성 파행)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    },
+    {
+     "condition_id": "axial_spondyloarthritis",
+     "name_ko": "축성 척추관절염(강직척추염 포함)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C2"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "back_sacral_buttock": {
+   "label_ko": "엉치·엉덩이(천장관절 부위)",
+   "scheme": "back",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "nonspecific_low_back_pain",
+     "name_ko": "비특이적 요통(근골격계 요통)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C4"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "D",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    },
+    {
+     "condition_id": "lumbar_spinal_stenosis",
+     "name_ko": "요추관 협착증(신경성 파행)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    },
+    {
+     "condition_id": "axial_spondyloarthritis",
+     "name_ko": "축성 척추관절염(강직척추염 포함)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "leg_posterior_radiating": {
+   "label_ko": "다리 뒤·바깥쪽으로 뻗치는 통증(좌골신경 경로)",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "lumbar_radiculopathy",
+     "name_ko": "요추 추간판탈출증 등 신경근병증(좌골신경통)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C2"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    },
+    {
+     "condition_id": "cauda_equina_syndrome",
+     "name_ko": "마미증후군",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C3"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "B",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    },
+    {
+     "condition_id": "lumbar_spinal_stenosis",
+     "name_ko": "요추관 협착증(신경성 파행)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    }
+   ]
+  },
+  "shoulder": {
+   "label_ko": "어깨",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "cervical_radiculopathy",
+     "name_ko": "경추 신경근병증(목디스크 증상)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C2"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "rotator_cuff_disease",
+     "name_ko": "회전근개 질환(힘줄병증·파열)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "adhesive_capsulitis",
+     "name_ko": "동결견(유착성 관절낭염)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C2"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "upper_arm": {
+   "label_ko": "위팔",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "cervical_radiculopathy",
+     "name_ko": "경추 신경근병증(목디스크 증상)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "elbow": {
+   "label_ko": "팔꿈치",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "lateral_epicondylitis",
+     "name_ko": "외측상과염(테니스엘보)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "medial_epicondylitis",
+     "name_ko": "내측상과염(골퍼엘보)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "cubital_tunnel_syndrome",
+     "name_ko": "주관 증후군(팔꿈치 척골신경 포착)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "forearm": {
+   "label_ko": "아래팔",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": []
+  },
+  "wrist_hand": {
+   "label_ko": "손목·손·손가락",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "carpal_tunnel_syndrome",
+     "name_ko": "손목터널증후군",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "rheumatoid_arthritis",
+     "name_ko": "류마티스 관절염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-JOINT-HOT"
+     ]
+    },
+    {
+     "condition_id": "de_quervain_tenosynovitis",
+     "name_ko": "드퀘르뱅 건초염(손목 엄지쪽 통증)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "trigger_finger",
+     "name_ko": "방아쇠수지(협착성 굴건 건초염)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C2"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "cubital_tunnel_syndrome",
+     "name_ko": "주관 증후군(팔꿈치 척골신경 포착)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "hip": {
+   "label_ko": "고관절·엉덩이 옆",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "hip_osteoarthritis",
+     "name_ko": "고관절 골관절염",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "greater_trochanteric_pain_syndrome",
+     "name_ko": "대전자 통증 증후군(둔근 힘줄병증)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C2"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "thigh": {
+   "label_ko": "허벅지",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "deep_vein_thrombosis",
+     "name_ko": "심부정맥혈전증(다리)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C7"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "D",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE",
+      "RF-LEG-DVT"
+     ]
+    },
+    {
+     "condition_id": "lumbar_spinal_stenosis",
+     "name_ko": "요추관 협착증(신경성 파행)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-CAUDA-EQUINA"
+     ]
+    }
+   ]
+  },
+  "knee": {
+   "label_ko": "무릎",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "knee_osteoarthritis",
+     "name_ko": "무릎 골관절염",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "meniscal_tear",
+     "name_ko": "반월상연골 파열(무릎)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C2"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "gout_acute_flare",
+     "name_ko": "통풍(급성 발작)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C11",
+      "C13"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "D",
+     "red_flag_rules": [
+      "RF-JOINT-HOT"
+     ]
+    },
+    {
+     "condition_id": "anterior_cruciate_ligament_injury",
+     "name_ko": "전방십자인대(ACL) 손상",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "septic_arthritis",
+     "name_ko": "화농성(감염성) 관절염",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C3"
+     ],
+     "urgency": "emergency",
+     "evidence_tier_app": "C",
+     "red_flag_rules": [
+      "RF-JOINT-HOT"
+     ]
+    },
+    {
+     "condition_id": "patellofemoral_pain",
+     "name_ko": "슬개대퇴 통증 증후군",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "lower_leg_calf": {
+   "label_ko": "종아리·정강이",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "deep_vein_thrombosis",
+     "name_ko": "심부정맥혈전증(다리)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C5"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "D",
+     "red_flag_rules": [
+      "RF-CHEST-ACUTE",
+      "RF-LEG-DVT"
+     ]
+    },
+    {
+     "condition_id": "achilles_tendinopathy",
+     "name_ko": "아킬레스건병증",
+     "role": "possible",
+     "evidence": "unverified",
+     "claims": [],
+     "urgency": "routine",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "achilles_tendon_rupture",
+     "name_ko": "아킬레스건 파열",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C4"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "medial_tibial_stress_syndrome",
+     "name_ko": "정강이 통증(내측 경골 스트레스 증후군, 신 스플린트)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C2"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "peripheral_artery_disease",
+     "name_ko": "말초동맥질환(간헐적 파행)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "ankle": {
+   "label_ko": "발목",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "gout_acute_flare",
+     "name_ko": "통풍(급성 발작)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C13"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "D",
+     "red_flag_rules": [
+      "RF-JOINT-HOT"
+     ]
+    },
+    {
+     "condition_id": "achilles_tendinopathy",
+     "name_ko": "아킬레스건병증",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "achilles_tendon_rupture",
+     "name_ko": "아킬레스건 파열",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C3",
+      "C6"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "D",
+     "red_flag_rules": []
+    },
+    {
+     "condition_id": "lateral_ankle_sprain",
+     "name_ko": "발목 염좌(외측 인대)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "within_days",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "foot_heel_plantar": {
+   "label_ko": "발뒤꿈치·발바닥",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "plantar_fasciitis",
+     "name_ko": "족저근막염",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  },
+  "foot_forefoot_toes": {
+   "label_ko": "발등·앞발·발가락",
+   "scheme": "limb",
+   "laterality": "either",
+   "conditions": [
+    {
+     "condition_id": "gout_acute_flare",
+     "name_ko": "통풍(급성 발작)",
+     "role": "possible",
+     "evidence": "sourced",
+     "claims": [
+      "C10",
+      "C11"
+     ],
+     "urgency": "same_day",
+     "evidence_tier_app": "D",
+     "red_flag_rules": [
+      "RF-JOINT-HOT"
+     ]
+    },
+    {
+     "condition_id": "morton_neuroma",
+     "name_ko": "지간신경종(모턴 신경종)",
+     "role": "primary",
+     "evidence": "sourced",
+     "claims": [
+      "C1",
+      "C2",
+      "C3"
+     ],
+     "urgency": "routine",
+     "evidence_tier_app": "C",
+     "red_flag_rules": []
+    }
+   ]
+  }
+ }
+}

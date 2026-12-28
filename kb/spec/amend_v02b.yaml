@@ -1,0 +1,34 @@
+# 2차 보강 추가분: 레드플래그 문구 ↔ 출처 문장 연결(가능한 것만)
+- id: herpes_zoster
+  C:
+    C3: {s: "39057822", l: "Treatment/Complications", v: "리뷰(2024)", t: "눈(안대상포진/시신경)·면역저하·파종·신경학적 합병증이 있는 경우를 '복잡성 대상포진'으로 정의", k: "A complicated zoster is defined as a zoster occurring in immunocompromised hosts, a disseminated zoster (regardless of immune status), or a zoster occurring at special sites"}
+  link_red: {0: [C3]}
+- id: giant_cell_arteritis
+  C:
+    C3: {s: "32804186", l: "Introduction", v: "체계적 고찰(JAMA 2020)", t: "신속한 진단이 시력 소실을 막을 수 있음", k: "Prompt diagnosis can avert visual loss"}
+  link_red: {0: [C3]}
+- id: cluster_headache
+  C:
+    C3: {s: "38524268", l: "Differential diagnosis", v: "리뷰(2024)", t: "신경학적 진찰 이상, 다른 두통 발작 혼재, 비전형 지속시간 등은 군발두통과 맞지 않는 비전형 특징으로 주의를 요함", k: "Atypical features of CH that should alert the clinician are"}
+  link_red: {0: [C3]}
+- id: functional_dyspepsia
+  C:
+    C4: {s: "35061057", l: "Diagnosis", v: "일본 소화기학회 지침(2021)", t: "경보 징후(alarm sign)가 있어 기질 질환이 의심되면 내시경 등 추가 검사를 시행", k: "endoscopy or other investigations should be performed when organic disease is suspected because of a positive alarm sign"}
+  link_red: {0: [C4]}
+- id: rheumatoid_arthritis
+  C:
+    C9: {s: "31899698", l: "Key points", v: "리뷰(JBJS Rev 2020)", t: "무릎의 급성 세균성 화농성 관절염은 정형외과적 응급", k: "Acute bacterial septic arthritis of the knee is an orthopaedic emergency"}
+  link_red: {0: [C9]}
+  add_src: [31899698]
+  add_open: ["감염 의심 문구는 '화농성 관절염=응급'(C9)만 지지 — 'RA 환자에서 한 관절만 급성 악화' 조합은 출처 문장 없음"]
+- id: gout_acute_flare
+  C:
+    C9: {s: "31899698", l: "Key points", v: "리뷰(JBJS Rev 2020)", t: "무릎의 급성 세균성 화농성 관절염은 정형외과적 응급", k: "Acute bacterial septic arthritis of the knee is an orthopaedic emergency"}
+  link_red: {0: [C9]}
+  add_src: [31899698]
+  add_open: ["감염 감별 문구는 '화농성 관절염=응급'(C9)만 지지 — 통풍과 감염이 함께 올 수 있다는 문장은 미확보"]
+- id: knee_osteoarthritis
+  C:
+    C9: {s: "31899698", l: "Key points", v: "리뷰(JBJS Rev 2020)", t: "무릎의 급성 세균성 화농성 관절염은 정형외과적 응급", k: "Acute bacterial septic arthritis of the knee is an orthopaedic emergency"}
+  link_red: {0: [C9]}
+  add_src: [31899698]

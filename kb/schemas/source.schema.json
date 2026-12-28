@@ -1,0 +1,58 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kb/source",
+ "title": "Source metadata front matter",
+ "type": "object",
+ "required": [
+  "id",
+  "type",
+  "pmid",
+  "url",
+  "year",
+  "title",
+  "citation",
+  "license",
+  "retrieved_on"
+ ],
+ "properties": {
+  "id": {
+   "pattern": "^SRC-(PMID-\\d+|WEB-[a-z0-9_]+)$"
+  },
+  "type": {
+   "enum": [
+    "guideline",
+    "systematic_review",
+    "meta_analysis",
+    "narrative_review",
+    "reference_text",
+    "primary_study",
+    "other"
+   ]
+  },
+  "license": {
+   "type": "object",
+   "required": [
+    "text",
+    "reuse",
+    "excerpt_allowed"
+   ],
+   "properties": {
+    "reuse": {
+     "enum": [
+      "excerpt_with_attribution",
+      "summary_and_link_only"
+     ]
+    },
+    "excerpt_allowed": {
+     "type": "boolean"
+    }
+   }
+  },
+  "pmid": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ }
+}

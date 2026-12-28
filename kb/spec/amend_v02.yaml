@@ -1,0 +1,171 @@
+# 2차 보강(v0.2): 원본 spec 은 그대로 두고 claim·연결을 덧붙임/교체. 형식은 tools/common.py apply_amend 참고.
+# ---------- (3) AHA/ACC 2021 이어받은 claim → 공개 웹 본문 대조(verified_in_web_text) ----------
+- id: acute_coronary_syndrome
+  C:
+    C3: {s: "34709879", web: aha2021_chest_slides, l: "Setting Considerations, Rec 2 (COR 1, LOE C-LD)", v: "AHA/ACC 2021 권고(공식 슬라이드)", t: "진료실에서 ACS 등 생명 위협 원인이 임상적으로 의심되는 급성 가슴통증 환자는 응급실로 긴급 이송, 가급적 EMS", k: "should be transported urgently to the ED, ideally by EMS"}
+    C4: {s: "34709879", web: aha2021_chest_slides, l: "Setting Considerations, Rec 3 (COR 1, LOE C-LD)", v: "AHA/ACC 2021 권고(공식 슬라이드)", t: "장소와 무관하게 급성 가슴통증 환자는 도착 10분 이내 심전도를 얻어 STEMI 여부 판독", k: "an ECG should be acquired and reviewed for STEMI within 10 minutes of arrival"}
+    C5: {s: "34709879", web: aha2021_chest_table3, l: "Table 3, Nature", v: "AHA/ACC 2021 표", t: "협심증성 증상은 흉골 뒤 불편감(통증·묵직함·조임·압박감·쥐어짬)으로 느껴짐", k: "Anginal symptoms are perceived as retrosternal chest discomfort"}
+    C6: {s: "34709879", web: aha2021_chest_table3, l: "Table 3, associated symptoms", v: "AHA/ACC 2021 표", t: "심근허혈과 흔히 동반: 호흡곤란, 두근거림, 식은땀, 어지러움, 전실신/실신, 상복부 통증·식사와 무관한 속쓰림, 오심·구토", k: "Common symptoms associated with myocardial ischemia include, but are not limited to, dyspnea, palpitations, diaphoresis, lightheadedness, presyncope or syncope, upper abdominal pain, or heartburn unrelated to meals and nausea or vomiting"}
+    C7: {s: "34709879", web: aha2021_chest_table3, l: "Table 3, Precipitating factors", v: "AHA/ACC 2021 표", t: "협심증성 증상이 안정 시 또는 최소 활동에서 생기면 보통 ACS를 시사", k: "Occurrence at rest or with minimal exertion associated with anginal symptoms usually indicates ACS"}
+    C8: {s: "34709879", web: aha2021_chest_table3, l: "1.4.2 Defining Chest Pain", v: "AHA/ACC 2021 본문", t: "환자는 가슴 외에 어깨·팔·목·등·상복부·턱 부위로 증상을 말하기도 함", k: "They may also report a location other than the chest, including the shoulder, arm, neck, back, upper abdomen, or jaw"}
+    C9: {s: "web:kjm_chest_pain_2023", web: kjm_chest_pain_2023, l: "증상 양상에 따른 고려 사항", v: "대한내과학회지 리뷰(2023, 순환기내과 저자)", t: "심근 허혈 통증은 깊은 곳에서 느껴지고 퍼져 있어 아픈 부위를 특정하기 어려움", k: "심근 허혈에 의한 통증은 특징적으로 심부(deep)에서 느껴지고, 보통 미만성(diffuse)이므로 아픈 부위를 특정할(localize) 수 없다"}
+    C10: {s: "web:kjm_chest_pain_2023", web: kjm_chest_pain_2023, l: "증상 양상에 따른 고려 사항", v: "대한내과학회지 리뷰(2023)", t: "압박·묵직함·쥐어짬·움켜쥠 양상이면 심근 허혈성 통증 가능성이 높다", k: "심근 허혈성 통증일 가능성이 높다고 할 수 있다"}
+    C11: {s: "web:kjm_chest_pain_2023", web: kjm_chest_pain_2023, l: "증상 양상에 따른 고려 사항", v: "대한내과학회지 리뷰(2023)", t: "날카롭거나 옮겨 다니거나 호흡·자세에 따라 달라지는 통증이면 심근 허혈성 통증 가능성이 낮다", k: "심근 허혈성 통증일 가능성이 낮다고 할 수 있다"}
+  link_refer: {upper_arm: [C8], neck_anterior: [C8], face_jaw: [C8]}
+  add_refer:
+    - [shoulder, [C8]]
+    - [abd9_epigastric, [C8]]
+  add_pain:
+    - ["심근 허혈성 통증은 보통 깊은 곳에서 느껴지고 퍼져 있어 정확한 한 지점을 짚기 어려움(한국 순환기내과 리뷰)", [C9]]
+    - ["압박·묵직함·쥐어짬이면 가능성이 높고, 날카롭거나 옮겨 다니거나 호흡·자세에 따라 달라지면 가능성이 낮다고 설명(한국 리뷰)", [C10, C11]]
+  link_sym: {nausea_vomiting: [C6], syncope: [C6]}
+  set: {urg_c: [C3, C4]}
+  add_src: ["web:kjm_chest_pain_2023"]
+  drop_open: ["★ C3–C6은 구조 문서/샘플 카드"]
+  add_open: ["AHA 지침 인용은 공개 웹 본문(학회 사이트 발췌)으로 대조 완료 — 정식 절 번호(예: 2.3.1)와 권고 번호는 원문 PDF로 최종 확인 필요", "ACS의 '왼쪽 가슴' 영역 근거 미확보(본문은 '흉골 뒤'와 방사 부위만 기술)", "한국 ACS 지침은 약물치료 중심(KCJ 2024, 대한심근경색학회·NECA) — 증상/진단 문장 없음, 이 카드에는 미사용"]
+- id: acute_aortic_dissection
+  C:
+    C3: {s: "34709879", web: aha2021_chest_table3, l: "Table 3, Onset and duration", v: "AHA/ACC 2021 표", t: "등 위·아래로 퍼지는 갑작스러운 찢어지는 가슴통증은 협심증일 가능성이 낮고 급성 대동맥 증후군을 의심", k: "Sudden onset of ripping chest pain (with radiation to the upper or lower back) is unlikely to be anginal and is suspicious of an acute aortic syndrome"}
+    C4: {s: "web:kjm_chest_pain_2023", web: kjm_chest_pain_2023, l: "우선순위에 따른 급성 흉통의 감별 진단", v: "대한내과학회지 리뷰(2023)", t: "마판증후군 등 결합조직질환 병력, 갑작스러운 심한 통증, 사지 맥박 차이, 종격동 확장, 실신, 대동맥판 역류가 있으면 대동맥박리를 우선 고려", k: "대동맥 박리를 우선 고려해 볼 수 있다"}
+  link_reg: {chest_upper_back: [C3]}
+  add_src: ["web:kjm_chest_pain_2023"]
+  drop_open: ["★ C3은 이전 작업에서 이어받은 내용"]
+- id: pulmonary_embolism
+  C:
+    C4: {s: "web:kjm_chest_pain_2023", web: kjm_chest_pain_2023, l: "우선순위에 따른 급성 흉통의 감별 진단", v: "대한내과학회지 리뷰(2023)", t: "특징적 심전도 소견, 빈맥, 호흡곤란, 흡기 시 통증이 동반되면 폐색전증을 우선 의심", k: "빈맥, 호흡 곤란, 흡기 시 통증이 동반될 경우 우선적으로 의심해 볼 수 있다"}
+  link_sym: {dyspnea: [C4], pleuritic_pain: [C4]}
+  add_src: ["web:kjm_chest_pain_2023"]
+  drop_open: ["증상 분포(호흡곤란·흉막성 통증·객혈·실신) 문장 미확보"]
+  add_open: ["증상 분포 수치(비율)는 여전히 미확보 — 질적 서술만 한국 리뷰에서 확인; ESC 2019/AHA 2026 본문 확인 필요"]
+- id: acute_pericarditis
+  C:
+    C3: {s: "34709879", web: aha2021_chest_table3, l: "Table 3, Nature", v: "AHA/ACC 2021 표", t: "흡기·누울 때 심해지는 날카로운 가슴통증은 허혈성 심질환 가능성이 낮음(급성 심낭염 등)", k: "Sharp chest pain that increases with inspiration and lying supine is unlikely related to ischemic heart disease"}
+  drop_open: ["★ C3은 이전 작업에서 이어받음"]
+- id: RF-CHEST-ACUTE
+  C:
+    C1: {s: "34709879", web: aha2021_chest_slides, l: "Setting Considerations, Rec 2 (COR 1, LOE C-LD)", v: "AHA/ACC 2021 권고(공식 슬라이드)", t: "진료실에서 ACS 등 생명 위협 원인이 의심되는 급성 가슴통증은 응급실로 긴급 이송, 가급적 EMS", k: "should be transported urgently to the ED, ideally by EMS"}
+    C2: {s: "34709879", web: aha2021_chest_table3, l: "Table 3, associated symptoms", v: "AHA/ACC 2021 표", t: "허혈과 흔히 동반: 호흡곤란, 두근거림, 식은땀, 어지러움, 전실신/실신, 상복부 통증, 오심·구토", k: "Common symptoms associated with myocardial ischemia include, but are not limited to, dyspnea, palpitations, diaphoresis, lightheadedness, presyncope or syncope, upper abdominal pain, or heartburn unrelated to meals and nausea or vomiting"}
+    C8: {s: "web:kjm_chest_pain_2023", web: kjm_chest_pain_2023, l: "우선순위에 따른 급성 흉통의 감별 진단", v: "대한내과학회지 리뷰(2023)", t: "즉시 진단·치료가 없으면 생명을 위협하는 초응급 질환: 급성 심근경색증, 대동맥박리, 폐색전증을 우선 감별", k: "대표적인 질환으로는 급성 심근경색증(myocardial infarction), 대동맥 박리(aortic dissection), 폐동맥 색전(pulmonary embolism) 등이 있다"}
+    C9: {s: "34709879", web: aha2021_chest_slides, l: "Setting Considerations, Rec 3 (COR 1, LOE C-LD)", v: "AHA/ACC 2021 권고(공식 슬라이드)", t: "급성 가슴통증은 장소와 무관하게 도착 10분 이내 심전도 획득·STEMI 판독", k: "an ECG should be acquired and reviewed for STEMI within 10 minutes of arrival"}
+  trigger_claims: {T1: [C8], T2: [C8, C9]}
+  add_src: ["web:kjm_chest_pain_2023"]
+  drop_open: ["C1·C2는 inherited_unverified"]
+  add_open: ["C1·C2·C9는 공개 웹 본문으로 대조 완료(verified_in_web_text) — 원문 PDF 최종 대조는 검수 시 수행", "AHA 권고 Rec 2는 '진료실' 상황 — 앱(원격 사용자) 상황에 그대로 적용할 수 있는지 의사 판단 필요"]
+# ---------- 두경부: 한국 자료 + 미확인 매핑 연결 ----------
+- id: migraine
+  C:
+    C5: {s: "web:kdca_migraine", web: kdca_migraine, l: "진단 및 검사", v: "질병관리청 건강정보(대한두통학회 ICHD-3 한글판 참고)", t: "무조짐편두통: 4~72시간, 편측·박동성·중등도 이상·일상 활동으로 악화 중 2가지 이상 + 구역/구토 또는 빛·소리 과민 중 1가지 이상", k: "편측 위치, 박동성 양상, 중등도 이상의 강도, 일상 신체 활동에 의해 악화되는 경향 중 최소 두 가지"}
+    C6: {s: "web:kdca_migraine", web: kdca_migraine, l: "개요", v: "질병관리청 건강정보", t: "편두통 환자의 90%는 메스꺼움을, 50%는 구토를 경험", k: "편두통 환자의 90%는 메스꺼움을, 50%는 구토를 경험합니다"}
+    C7: {s: "web:kdca_migraine", web: kdca_migraine, l: "개요", v: "질병관리청 건강정보", t: "조짐은 번쩍임·검은 점 같은 시각 조짐이 가장 흔함", k: "번쩍이게 보이거나 까만 점이 보이는 시각 조짐이 가장 흔하고"}
+    C8: {s: "web:kdca_migraine", web: kdca_migraine, l: "진단 및 검사", v: "질병관리청 건강정보", t: "뇌출혈·뇌수막염 등과 구분하기 위해 필요 시 뇌 MRI/CT, 혈관 영상, 뇌척수액 검사를 시행", k: "뇌출혈 등의 뇌 질환과 편두통을 구분하기 위해 필요에 따라 뇌 MRI(또는 CT)"}
+  link_sym: {nausea_vomiting: [C6], aura: [C7]}
+  link_pain: {0: [C5]}
+  add_src: ["web:kdca_migraine"]
+  add_open: ["한국 자료는 질병관리청 건강정보 페이지(대한두통학회 번역 ICHD-3 참고) — 대한두통학회 진료지침 원문(2판 PDF 2009, 삽화 예방 2019)은 이번 세션에서 본문 접근 불가"]
+- id: subarachnoid_hemorrhage
+  C:
+    C3: {s: "30881537", l: "Clinical presentation", v: "리뷰(2019)", t: "두통 원인으로 SAH 가능성을 높이는 증상: 운동 중 발병, 실신, 구토, 목 통증, 경련", k: "Symptoms that increase the likelihood of a subarachnoid bleed as the cause of headache include exertional onset, syncope, vomiting, neck pain, and seizures"}
+    C4: {s: "30881537", l: "Clinical presentation", v: "리뷰(2019)", t: "국소 신경 결손·수막자극징후·망막출혈이 있을 수 있으나 SAH 환자의 최대 50%는 신경학적 진찰이 정상", k: "up to 50% of SAH patients have a normal neurologic exam"}
+    C5: {s: "29526058", l: "Diagnosis", v: "대한신경외과학회 진료지침(2018), class I LOE B", t: "갑자기 발생한 심한 두통 환자에서는 지주막하출혈에 대한 높은 의심을 가져야 함", k: "A high level of suspicion for aSAH should exist in patients with acute onset of severe headache"}
+    C6: {s: "29526058", l: "Diagnosis", v: "대한신경외과학회 진료지침(2018), class I LOE B", t: "급성기 진단은 조영 없는 두부 CT를 먼저 하고, 진단 불충분 시 요추천자를 시행", k: "Acute diagnostic workup should include noncontrast head CT, which, if nondiagnostic, should be followed by lumbar puncture"}
+  link_sym: {nausea_vomiting: [C3], neck_stiffness: [C4]}
+  set: {urg_c: [C1, C5]}
+  add_src: [29526058]
+  drop_open: ["동반 증상(목경직·구토·의식 변화)의 출처 문장 미확보 — 증상 매핑 unverified"]
+  add_open: ["neck_stiffness는 '수막자극징후 가능' 문장(C4)으로 연결 — '목 통증'과 '목경직' 동일시 여부 검수", "의식 변화(altered_consciousness)와 후두부 위치는 여전히 미확보", "한국 지침(대한신경외과학회 2018)은 본문 확인; 대한뇌졸중학회·두통학회 지침은 미확인"]
+- id: RF-HEADACHE-THUNDERCLAP
+  C:
+    C6: {s: "29526058", l: "Diagnosis", v: "대한신경외과학회 진료지침(2018), class I LOE B", t: "갑자기 발생한 심한 두통에서는 지주막하출혈 의심, CT 후 필요 시 요추천자", k: "A high level of suspicion for aSAH should exist in patients with acute onset of severe headache"}
+  trigger_claims: {T1: [C6]}
+  add_src: [29526058]
+- id: bacterial_meningitis
+  link_reg: {neck_posterior: [C1]}
+  add_open: ["neck_posterior는 '목경직' 증상 문장(C1)으로 연결 — 영역 매핑으로 충분한지 검수"]
+- id: acute_angle_closure_glaucoma
+  C:
+    C2: {s: "26535174", l: "Clinical findings", v: "리뷰(2015)", t: "진찰 소견: 안압 21 mmHg 초과, 각막 부종, 충혈, 중등도 확장·고정 동공, 얕은 전방", k: "a significantly elevated intraocular pressure (IOP) above 21 mm Hg, corneal oedema, redness"}
+  link_sym: {eye_redness: [C2]}
+  drop_open: ["충혈 문장은 이 세션 미확보(unverified)"]
+# ---------- 복부 ----------
+- id: acute_pyelonephritis
+  C:
+    C2: {s: "29637759", l: "Introduction", v: "대한감염학회·대한요로생식기감염학회 등 지침(2018, 지역사회 요로감염)", t: "요로감염은 감염 부위에 따라 상부(신우신염)와 하부(방광염·전립선염)로 분류", k: "They are classified as upper UTIs (pyelonephritis) and lower UTIs (cystitis, prostatitis) depending on the site of infection"}
+    C3: {s: "29637759", l: "Introduction", v: "한국 지침(2018)", t: "발열을 동반한 상부 요로감염에는 정맥 세팔로스포린을 흔히 투여(상부 요로감염에 발열이 동반됨)", k: "Intravenous cephalosporins are commonly administered for upper UTIs accompanied by fever"}
+  add_pain:
+    - ["상부 요로감염(신우신염)은 하부 요로감염과 부위로 구분되며, 발열을 동반하는 경우가 흔히 언급됨", [C2, C3]]
+  link_sym: {fever: [C3]}
+  add_src: [29637759]
+  add_open: ["옆구리 통증·늑골척추각 압통 문장 미확보 — 영역 매핑 unverified", "발열 연결은 치료 문맥의 간접 서술(C3) — 증상 빈도 근거 아님"]
+- id: acute_cystitis
+  C:
+    C4: {s: "29637759", l: "Introduction", v: "한국 지침(2018)", t: "하부 요로감염(방광염·전립선염)과 상부(신우신염)를 감염 부위로 구분하며 합병/비합병으로 분류", k: "lower UTIs (cystitis, prostatitis)"}
+  add_src: [29637759]
+- id: endometriosis
+  C:
+    C2: {s: "40323608", l: "초록(Observations)", v: "JAMA 리뷰(2025)", t: "자궁내막증 환자의 90%가 월경통·비월경성 골반통·성교통을 포함한 골반통을 보고하고 26%가 불임을 보고", k: "90% of people with endometriosis report pelvic pain, including dysmenorrhea, nonmenstrual pelvic pain, and dyspareunia"}
+  link_sym: {dysmenorrhea: [C2]}
+# ---------- (2) 증상 근거가 없던 카드 ----------
+- id: deep_vein_thrombosis
+  C:
+    C2: {s: "39938684", l: "초록", v: "리뷰(2025)", t: "VTE의 증상·징후는 비특이적이며 임상확률 점수와 D-dimer를 결합한 진단 전략을 사용", k: "The symptoms and signs of VTE are nonspecific"}
+    C3: {s: "40956909", l: "Diagnostic methods", v: "서술적 리뷰(2025)", t: "원위부 DVT는 부종보다 국소 통증으로 주로 나타난다고 서술", k: "primarily presenting with localized pain rather than edema"}
+    C4: {s: "34501350", l: "Introduction", v: "리뷰(2021)", t: "Wells 점수 ≥2는 DVT 검사 전 확률이 높음을 의미", k: "a score ≥2 indicated a high pre-test probability of DVT"}
+    C5: {s: "40956909", l: "Introduction", v: "서술적 리뷰(2025)", t: "원위부 DVT는 하지의 원위부 정맥(종아리 등)에 생김", k: "typically occurs in the distal veins of the lower extremities"}
+  set:
+    pain:
+      - ["증상·징후가 비특이적이라 한쪽 다리의 국소 통증·부종만으로 판단할 수 없고 임상확률 평가와 검사가 필요(부종보다 국소 통증이 주일 수 있음)", [C2, C3]]
+  link_reg: {lower_leg_calf: [C5]}
+  add_src: [39938684, 34501350, 38688268]
+  drop_open: ["★ 증상(부종·통증·압통) 문장 미확보 — 증상 매핑 unverified"]
+  add_open: ["limb_swelling·calf_tenderness 증상은 여전히 직접 근거 문장 없음(unverified) — 비특이성(C2)만 확인", "Wells 점수 ≥2 의미만 확인(C4), 항목별 점수는 미확인"]
+- id: gout_acute_flare
+  C:
+    C2: {s: "16707533", l: "초록", v: "EULAR 근거기반 권고(2006) 진단", t: "전형적 족통풍(podagra)과 통풍결절은 통풍 진단 임상가치가 가장 높음(LR 30.64, 39.95)", k: "Classic podagra and presence of tophi have the highest clinical diagnostic value for gout"}
+  link_pain: {0: [C2]}
+  add_src: [16707533]
+  add_open: ["podagra의 정의(엄지발가락 첫 중족지관절)는 이 초록에 없음 → foot 영역 매핑은 여전히 unverified", "EULAR 2006 진단 권고 — 오래된 자료, 갱신본 확인 필요(2018 EULAR 통풍 근거 기반 권고 등)"]
+- id: knee_osteoarthritis
+  C:
+    C2: {s: "33560326", l: "초록", v: "JAMA 리뷰(2021)", t: "골관절염은 관절 기능장애·통증·뻣뻣함·기능 제한을 일으킴", k: "leading to joint dysfunction, pain, stiffness, functional limitation"}
+    C3: {s: "33560326", l: "초록", v: "JAMA 리뷰(2021)", t: "무릎 골관절염에서는 뼈 비후(bony enlargement) 같은 진찰 소견이 진단에 유용", k: "bony enlargement in knee OA"}
+  add_pain:
+    - ["통증·뻣뻣함·기능 제한을 일으키며, 진찰에서 무릎 뼈 비후가 진단에 도움이 된다고 보고", [C2, C3]]
+  add_src: [33560326]
+  add_open: ["아침 강직 지속시간·활동 시 통증 양상 문장 미확보"]
+- id: nonspecific_low_back_pain
+  C:
+    C2: {s: "24335669", l: "Results", v: "체계적 고찰(BMJ 2013)", t: "현재 지침의 적색경보 중 다수는 골절·악성종양 가능성을 거의 바꾸지 못하거나 정확도가 검증되지 않음", k: "Many red flags in current guidelines provide virtually no change in probability of fracture or malignancy or have untested diagnostic accuracy"}
+    C3: {s: "28192789", l: "DESCRIPTION", v: "ACP 임상진료지침(2017)", t: "지침 대상은 요통(low back pain)의 비침습 치료", k: "clinical recommendations on noninvasive treatment of low back pain"}
+  link_reg: {back_lumbar: [C3]}
+  add_pain:
+    - ["적색경보 각각의 진단 가치는 제한적이므로 단일 경고 항목만으로 판단하지 않음", [C2]]
+  add_src: [24335669]
+  add_open: ["back_lumbar 연결은 출처가 '요통'을 대상으로 한다는 범위 근거일 뿐 — 통증 위치 서술 문장은 아님"]
+- id: osteoporotic_vertebral_compression_fracture
+  C:
+    C3: {s: "37615643", l: "Background", v: "Cochrane 리뷰(2023)", t: "요통 환자에서 척추골절 선별용 적색경보(고령·외상·스테로이드 사용 등)의 진단 정확도는 여전히 불분명", k: "the diagnostic accuracy of recommended red flags (e.g. older age, trauma, corticosteroid use) remains unclear"}
+    C4: {s: "24335669", l: "Results", v: "체계적 고찰(BMJ 2013)", t: "골절 검출 사후확률이 가장 높았던 적색경보: 고령, 장기 스테로이드 사용, 심한 외상, 타박상/찰과상", k: "The red flags with the highest post-test probability for detection of fracture were older age"}
+    C5: {s: "37615643", l: "Background", v: "Cochrane 리뷰(2023)", t: "요통 환자에서 척추골절 등 심각한 병리가 의심되면 추가 검사와 특이 치료가 필요", k: "Patients identified with an increased likelihood of having a serious pathology will likely require additional investigations and specific treatment"}
+  link_reg: {back_lumbar: [C3]}
+  set:
+    red:
+      - ["고령·장기 스테로이드 사용·심한 외상·타박상/찰과상이 있는 요통은 골절 평가가 필요할 수 있음(개별 적색경보의 진단 가치는 제한적)", [C3, C4, C5], []]
+  add_src: [37615643, 24335669]
+  drop_open: ["★ 증상(급성 심한 등통증·체위 변화 악화 등) 근거 미확보"]
+  add_open: ["급성 심한 등통증·체위 변화 악화 같은 고유 증상 문장은 여전히 미확보", "back_lumbar 연결은 '요통 환자' 대상 연구 범위 근거 — 흉요추 이행부 위치 근거 없음"]
+- id: meniscal_tear
+  C:
+    C2: {s: "25405088", l: "초록", v: "리뷰(2014, 퇴행성 반월상)", t: "관절선 압통, 맥머리 검사 양성, 기계적 걸림/잠김은 반월상 기원 무릎 통증을 강하게 시사할 수 있음", k: "Joint line tenderness, a positive McMurray test, and mechanical catching or locking can be highly suggestive of a meniscal source of knee pain and dysfunction"}
+  link_reg: {knee: [C2]}
+  link_sym: {locking_giving_way: [C2]}
+  add_pain:
+    - ["관절선 압통과 기계적 걸림·잠김이 반월상 기원 무릎 통증을 시사할 수 있으나 영상 소견만으로 증상 원인을 단정할 수 없음", [C1, C2]]
+  add_src: [25405088]
+  drop_open: ["★ 증상(잠김·걸림) 매핑은 unverified"]
+  add_open: ["'꺾임(giving way)'은 이 문장에 없음 — 라벨을 '걸림·잠김'으로 정정 검토"]
+- id: RF-JOINT-HOT
+  C:
+    C2: {s: "37919201", l: "초록", v: "스페인 지침 요약(2024)", t: "화농성 관절염은 관절 파괴 위험 때문에 의학적 응급", k: "is a medical emergency because of the risk of joint destruction and subsequent sequelae"}
+  trigger_claims: {T1: [C2]}
+  add_src: [37919201, 31899698]
+  add_open: ["출처가 '화농성 관절염은 응급'임을 확인 — 발열+열감+붓기 조합 트리거는 여전히 근거 문장 없음(unverified)", "출처상 응급인데 규칙 수준은 same_day — 의사 확정 필요(상향 검토)"]

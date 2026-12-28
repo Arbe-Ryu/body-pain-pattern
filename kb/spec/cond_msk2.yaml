@@ -1,0 +1,297 @@
+- id: rotator_cuff_disease
+  ko: 회전근개 질환(힘줄병증·파열)
+  en: Rotator cuff tendinopathy / tear
+  grp: 팔다리·관절
+  icd10: [M75]
+  spec: [정형외과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [shoulder, primary, [C1]]
+  pain:
+    - ["어깨 통증 환자의 약 2/3가 회전근개 손상(파열·충돌증후군 포함)이라고 보고됨", [C1]]
+    - ["어깨를 들 때 60°~120° 구간에서 통증이 재현되는 것(통증호 검사)은 회전근개 병변을 시사할 수 있으나 그것만으로 판단할 수는 없음", [C2, C5]]
+  sym:
+    - [limb_weakness, 저항 시 팔 힘 약화, [C6]]
+  red:
+    - ["외상 직후 팔을 들 수 없거나 심한 변형·감각 이상이 있으면 당일 평가(근거 확인 필요)", [], []]
+  tests: ["진찰(통증호·낙하팔·회선 지연 징후 등은 의료진이 시행)", "초음파/MRI(의료진 판단)"]
+  src: [39702033, 29443643, 40165544]
+  C:
+    C1: {s: "39702033", l: "Introduction", v: "체계적 고찰(2024)", t: "1차 진료 어깨 통증 환자의 약 2/3가 회전근개 손상", k: "Approximately two thirds of these patients have rotator cuff injuries"}
+    C2: {s: "29443643", l: "Physical examination", v: "리뷰(2018, 운동선수 어깨)", t: "통증호 검사에서 60°~120° 통증은 회전근개 병변을 시사하는 경우가 많음", k: "pain from 60° to 120° often indicative of rotator cuff pathology"}
+    C3: {s: "39702033", l: "Abstract/Results", v: "체계적 고찰(2024)", t: "회전근개 파열 진단에서 90도 외회전 지연 징후의 진단 교차비 12.70(95% CI 3.68–43.86)이 가장 컸음", k: "External Rotation Lag Sign at 90 Degrees having the highest magnitude of significance (DOR, 12.70"}
+    C4: {s: "29443643", l: "Physical examination", v: "리뷰(2018)", t: "낙하팔 검사는 전층 파열에서 민감도 35%·특이도 88%로 보고(부분 파열은 14.3%·78%)", k: "The drop arm test has been reported to be 35% sensitive and 88% specific for full-thickness tears"}
+    C5: {s: "39702033", l: "Introduction", v: "체계적 고찰(2024)", t: "어깨 질환에서 특이적(pathognomonic) 진단 접근은 아직 없음", k: "previous studies have not led to a pathognomonic diagnostic approach for shoulder conditions"}
+    C6: {s: "29443643", l: "Rotator cuff maneuvers", v: "리뷰(2018)", t: "가시아래근 병변은 저항 외회전 시 통증·방어·근력 약화로 확인될 수 있음", k: "pain, guarding, or weakness identified during resisted ER"}
+    C7: {s: "40165544", l: "초록", v: "JOSPT 임상진료지침(2025)", t: "지침 대상: 회전근개 힘줄병증이 의심되는 성인의 어깨 통증(석회 동반·부분파열 포함)", k: "shoulder pain with suspected rotator cuff (RC) tendinopathy"}
+  open: ["★ 진단 수치(교차비·민감도)는 앱에 노출하지 않음(검사는 의료진 시행)", "야간통·팔 올리기 어려움 같은 환자 보고 증상 문장 미확보", "JOSPT 2025 본문 미확인(초록만)"]
+- id: adhesive_capsulitis
+  ko: 동결견(유착성 관절낭염)
+  en: Adhesive capsulitis (frozen shoulder)
+  grp: 팔다리·관절
+  icd10: [M75]
+  spec: [정형외과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [shoulder, primary, [C2]]
+  pain:
+    - ["어깨 관절 주위에 과도한 유착·흉터 조직이 생겨 통증·뻣뻣함·기능 저하가 나타남", [C1, C2]]
+  sym:
+    - [limited_motion, 어깨 뻣뻣함·움직임 제한, [C2]]
+  red:
+    - ["외상 후 급성 통증·열감·발열 동반 시 다른 원인 평가 필요(근거 확인 필요)", [], []]
+  tests: ["진찰(수동·능동 관절 가동범위)"]
+  src: [28405218, 37737049, 23636125]
+  C:
+    C1: {s: "28405218", l: "Introduction", v: "리뷰(2017)", t: "유착성 관절낭염은 어깨 관절 주위에 과도한 흉터 조직·유착이 생겨 통증·뻣뻣함·기능 저하를 일으키는 과정", k: "leading to pain, stiffness and dysfunction"}
+    C2: {s: "37737049", l: "Introduction", v: "체계적 고찰(2023)", t: "유착성 관절낭염은 '통증이 있는 어깨 뻣뻣함'을 보이는 임상 질환", k: "patients have a painful shoulder stiffness"}
+    C3: {s: "37737049", l: "Conclusions", v: "체계적 고찰(2023)", t: "진단용 신체검사들이 있으나 서로 비교하거나 과학적으로 검증된 진단 검사 세트를 제시하지 못함", k: "could not compare them nor advance a set of clinical diagnostic tests that are scientifically validated"}
+  open: ["단계(동결기·해빙기) 및 야간통·당뇨 연관 문장 미확보", "진단 기준이 확립되지 않음(C3) — 앱은 '가능성' 수준으로만 표시", "JOSPT 2013 지침(23636125) 초록 상세 미검토"]
+- id: lateral_epicondylitis
+  ko: 외측상과염(테니스엘보)
+  en: Lateral epicondylitis (tennis elbow)
+  grp: 팔다리·관절
+  icd10: [M77]
+  spec: [정형외과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [elbow, primary, [C1, C3]]
+  pain:
+    - ["팔꿈치 통증·기능저하의 가장 흔한 원인으로, 반복적인 쥐기·손목 폄 동작과 연관", [C1, C4]]
+    - ["외측 상과(긴요측수근신근 부착부)에 뚜렷한 압통이 흔함", [C3]]
+  sym:
+    - [limb_weakness, 쥘 때 힘 약화·물건 들기 어려움, [C2]]
+  red:
+    - ["팔꿈치 관절 붓기·열감·발열, 또는 목·손가락 저림 동반 시 다른 원인 평가(근거 확인 필요)", [], []]
+  tests: ["진찰(외측상과 압통·저항 손목 폄 검사 등은 의료진 시행)"]
+  src: [32454922, 34922804]
+  C:
+    C1: {s: "32454922", l: "Abstract", v: "서술적 고찰(2020)", t: "외측상과염(테니스엘보)은 팔꿈치 통증·기능 장애의 가장 흔한 원인", k: "is the most common cause of elbow pain and dysfunction"}
+    C2: {s: "32454922", l: "Clinical presentation", v: "서술적 고찰(2020)", t: "환자는 쥘 때 힘이 빠지고 물건 들기 어렵다고 호소하는 경우가 많음", k: "patients often complain of weakness on gripping and difficulty in lifting"}
+    C3: {s: "32454922", l: "Diagnosis", v: "서술적 고찰(2020)", t: "신체 진찰에서 외측상과의 ECRB 기시부에 뚜렷한 압통이 흔히 확인됨", k: "marked tenderness is usually inspected at the origin of the ECRB in the lateral epicondyle"}
+    C4: {s: "32454922", l: "Introduction", v: "서술적 고찰(2020)", t: "반복적인 미세외상(과도한 쥐기·손목 폄·요측 편위·회외)과 흔히 연관", k: "commonly associated with repetitive microtrauma from excessive gripping or wrist extension"}
+  open: ["JOA 2021 지침(34922804)은 초록에 증상 문장 없음 — 치료 중심", "유병률(1~3%)은 본문에 있으나 앱 내용에 불필요"]
+- id: medial_epicondylitis
+  ko: 내측상과염(골퍼엘보)
+  en: Medial epicondylitis (golfer's elbow)
+  grp: 팔다리·관절
+  icd10: [M77]
+  spec: [정형외과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: D
+  reg:
+    - [elbow, primary, [C1]]
+  pain:
+    - ["팔꿈치 안쪽의 지속적인 통증이 일상 활동으로 악화", [C1]]
+  sym: []
+  red:
+    - ["손가락 저림·약화(척골신경 증상) 동반 시 신경 평가 필요(근거 확인 필요)", [], []]
+  tests: ["진찰(내측상과 압통 등은 의료진 시행)"]
+  src: [26001427]
+  C:
+    C1: {s: "26001427", l: "초록", v: "AAOS 리뷰(2015)", t: "환자는 일상 활동으로 악화되는 지속적인 팔꿈치 안쪽 통증을 호소", k: "Patients typically report persistent medial-sided elbow pain that is exacerbated by daily activities"}
+    C2: {s: "26001427", l: "초록", v: "AAOS 리뷰(2015)", t: "반복적인 강한 손목 폄·전완 회외와 굴곡·회내 동작으로 굴곡-회내근 힘줄 퇴행이 발생", k: "Flexor-pronator tendon degeneration occurs with repetitive forced wrist extension and forearm supination"}
+  open: ["★ 출처가 초록만 확인된 1건 — 증상 근거 빈약, 앱 등급 D", "압통 부위·신경 증상 문장 미확보"]
+- id: achilles_tendinopathy
+  ko: 아킬레스건병증
+  en: Achilles tendinopathy
+  grp: 팔다리·관절
+  icd10: [M76]
+  spec: [정형외과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: D
+  reg:
+    - [ankle, possible, []]
+    - [lower_leg_calf, possible, []]
+  pain:
+    - ["통증·부종·기능 저하로 나타나며, 오래 쉰 뒤 뻣뻣함과 활동으로 악화되는 통증이 흔함", [C1, C2]]
+  sym:
+    - [stiffness_after_rest, 쉰 뒤 뻣뻣함, [C2]]
+    - [pain_with_use, 활동 시 악화되는 통증, [C2]]
+    - [joint_swelling, 부종, [C1]]
+  red:
+    - ["갑자기 '툭' 소리와 함께 걷기 어려움이 생기면 파열 가능성 → 아킬레스건 파열 카드·당일 진료", [], []]
+  tests: ["진찰(압통 위치·가동범위)"]
+  src: [38463138, 34187784]
+  C:
+    C1: {s: "38463138", l: "Introduction", v: "개념 리뷰(2024)", t: "아킬레스건병증은 통증·부종·기능 저하로 나타남", k: "It manifests as a clinical condition that includes pain, edema, and decreased functionality"}
+    C2: {s: "38463138", l: "Clinical features", v: "개념 리뷰(2024)", t: "환자는 오래 쉰 뒤 심해지는 뻣뻣함과 신체활동으로 악화되는 통증을 흔히 경험", k: "stiffness worsened by prolonged rest, and pain exacerbated by physical activity"}
+  open: ["★ 통증 위치(힘줄 중간/부착부) 문장 미확보 → 영역 매핑 unverified", "네덜란드 다학제 지침(34187784)은 초록에 증상 문장 없음", "'부종'은 힘줄 부종 — 관절 붓기와 구분 필요(라벨 검수)"]
+- id: achilles_tendon_rupture
+  ko: 아킬레스건 파열
+  en: Achilles tendon rupture
+  grp: 팔다리·관절
+  icd10: [S86]
+  spec: [정형외과, 응급의학과]
+  urg: same_day
+  urg_c: []
+  tier: D
+  reg:
+    - [ankle, possible, []]
+    - [lower_leg_calf, possible, []]
+  pain:
+    - ["완전 파열 진단에는 톰슨 검사, 힘줄 긴장 감소, 만져지는 힘줄 결손 같은 진찰이 쓰이며 민감도 73–96%로 보고", [C1]]
+  sym:
+    - [popping_sensation, "파열 순간 툭 하는 느낌", []]
+  red:
+    - ["파열이 의심되면 치료 지연이 재파열·기능 저하와 관련될 수 있어 조기 진료(근거 확인 필요)", [], []]
+  tests: ["톰슨 검사 등 진찰·초음파(의료진 판단)"]
+  src: [36143872, 40629410]
+  C:
+    C1: {s: "36143872", l: "3.2. Diagnosis", v: "고찰(2022)", t: "완전 파열 진단용 진찰(톰슨 검사·휴지기 긴장 감소·만져지는 결손)의 민감도는 73–96%", k: "showed a sensitivity between 73% and 96%"}
+    C2: {s: "36143872", l: "Introduction/Results", v: "고찰(2022)", t: "비수술 치료는 재파열 위험이, 수술은 합병증 위험이 더 높다는 강한 합의", k: "A strong consensus exists about the higher risk of re-rupture associated with non-operative treatment"}
+  open: ["★ 발생 양상(툭 소리·갑작스러운 발병)·위치 문장 미확보 — 증상/영역 unverified", "긴급도(당일)는 근거 없는 제안 — 정형외과 확정", "C2는 치료 합의 — 증상 근거 아님(참고)"]
+- id: anterior_cruciate_ligament_injury
+  ko: 전방십자인대(ACL) 손상
+  en: Anterior cruciate ligament (ACL) injury
+  grp: 팔다리·관절
+  icd10: [S83]
+  spec: [정형외과, 스포츠의학]
+  urg: within_days
+  urg_c: []
+  tier: C
+  reg:
+    - [knee, primary, [C1]]
+  pain:
+    - ["병력 요소: 접촉 없이 비트는(pivoting) 외상 기전, '딱/툭' 하는 느낌, 2시간 이내 관절 삼출, 무릎 불안정", [C1]]
+  sym:
+    - [popping_sensation, "딱/툭 하는 느낌", [C1]]
+    - [joint_swelling, 부상 직후 무릎 붓기(관절 삼출), [C1]]
+    - [locking_giving_way, 무릎 불안정(꺾임), [C1]]
+    - [trauma_history, 외상 병력, [C1]]
+  red:
+    - ["무릎이 심하게 변형되었거나 발·다리 감각·혈색 이상이 있으면 응급(근거 확인 필요)", [], []]
+  tests: ["진찰(라크만·전방전위·피벗시프트는 의료진 시행)", "MRI(의료진 판단)"]
+  src: [35150292]
+  C:
+    C1: {s: "35150292", l: "Introduction", v: "진단 메타분석(2022)", t: "ACL 파열 병력 요소: 접촉 없는 비틀림 기전, '딱/툭' 느낌, 2시간 내 삼출, 불안정", k: "a traumatic pivoting mechanism, typically without direct contact to the knee"}
+    C2: {s: "35150292", l: "Results", v: "진단 메타분석(2022)", t: "민감도/특이도 풀링: 라크만 81%/85%, 피벗시프트 55%/94%, 레버 징후 83%/91%", k: "Lachman test 81% [95% CI, 73–87] and 85% [95% CI, 73–92]"}
+    C3: {s: "35150292", l: "Conclusions", v: "진단 메타분석(2022)", t: "피벗시프트는 양성일 때 가능성을 높이는(rule in) 데, 레버 징후는 배제(rule out)에 최선이었으며 라크만 정확도는 기존 보고보다 낮음", k: "The pivot shift and Lever sign were the best tests overall for ruling in or ruling out"}
+  open: ["★ 검사 수치는 의료진용 — 앱 노출 금지", "'꺾임' 증상과 '불안정' 동일시 여부 검수", "무릎 급성 외상 시 골절 배제(Ottawa 무릎 규칙) 미반영"]
+- id: rheumatoid_arthritis
+  ko: 류마티스 관절염
+  en: Rheumatoid arthritis
+  grp: 팔다리·관절
+  icd10: [M05, M06]
+  spec: [류마티스내과]
+  urg: within_days
+  urg_c: []
+  tier: C
+  reg:
+    - [wrist_hand, possible, [C1]]
+  pain:
+    - ["관절 염증, 특히 다발성 관절염이 있을 때 의심; 대칭적인 작은 관절 다발관절염·아침 뻣뻣함·전신 증상이 특징적", [C1]]
+  sym:
+    - [morning_stiffness, 아침 뻣뻣함, [C1]]
+  red:
+    - ["한 관절만 갑자기 뜨겁고 붓고 열이 나면 감염성 관절염 배제가 우선 — RF-JOINT-HOT", [], [RF-JOINT-HOT]]
+  tests: ["염증 수치(CRP), 류마티스인자, 항CCP항체(의료진 판단)"]
+  src: [39556634, 33942576]
+  C:
+    C1: {s: "39556634", l: "초록", v: "AFP 리뷰(2024)", t: "관절 염증·특히 다발관절염에서 의심; 대칭적 작은 관절 다발관절염, 아침 뻣뻣함, 전신 증상이 특징", k: "Additional characteristic features include symmetrical small joint polyarthritis, morning stiffness, and constitutional symptoms"}
+    C2: {s: "39556634", l: "초록", v: "AFP 리뷰(2024)", t: "유용한 검사: CRP 등 염증 지표, 류마티스인자, 항CCP 항체", k: "Useful diagnostic tests include inflammatory markers such as C-reactive protein, rheumatoid factor, and anti-cyclic citrullinated peptide antibody"}
+  open: ["아침 뻣뻣함 지속시간(예: 30분↑) 근거 미확인 → 라벨에서 제외", "'손목·손' 영역은 작은 관절 위치 문장 미확보로 possible", "2010 ACR/EULAR 분류기준 본문 미확인(초록 없음/비공개)", "국내 대한류마티스학회 RA 지침은 검색 결과 없음(axSpA 지침만 확인)"]
+- id: septic_arthritis
+  ko: 화농성(감염성) 관절염
+  en: Septic arthritis (native joint)
+  grp: 팔다리·관절
+  icd10: [M00]
+  spec: [정형외과, 감염내과, 응급의학과]
+  urg: emergency
+  urg_c: [C1, C2]
+  tier: C
+  reg:
+    - [knee, possible, [C3]]
+  pain:
+    - ["대개 한 관절을 침범하며 방치하면 관절 파괴로 이어질 수 있는 응급 질환", [C1, C2, C4]]
+  sym: []
+  red:
+    - ["한 관절이 뜨겁고 붓고 열이 나면 당일~응급 평가(감염성 관절염 배제)", [C1, C2], [RF-JOINT-HOT]]
+  tests: ["관절 천자·관절액 검사, 혈액배양(의료진 판단)"]
+  src: [37249986, 31899698, 37919201, 28366221]
+  C:
+    C1: {s: "37919201", l: "초록", v: "스페인 지침 요약(2024)", t: "화농성 관절염은 관절 파괴·후유증 위험 때문에 의학적 응급이며 진단에는 높은 의심이 필요", k: "is a medical emergency because of the risk of joint destruction and subsequent sequelae"}
+    C2: {s: "37249986", l: "Introduction", v: "리뷰(2023)", t: "드물지만 심각한 정형외과 응급; 치료하지 않으면 패혈증으로 진행 가능", k: "rare and serious orthopedic emergency"}
+    C3: {s: "37249986", l: "Epidemiology", v: "리뷰(2023)", t: "무릎이 가장 흔한 감염 부위(거의 절반)", k: "the knee is the most common site of infection (affecting almost half of all cases)"}
+    C4: {s: "37249986", l: "Introduction", v: "리뷰(2023)", t: "대개 단일 관절 침범(5–10%에서 여러 관절)", k: "mainly affecting a single joint"}
+    C5: {s: "37249986", l: "Introduction", v: "리뷰(2023)", t: "진단·치료 지연은 영구 관절 손상·장애를 초래할 수 있음", k: "Improper or delayed diagnosis and treatment may result in permanent joint damage and disability"}
+  open: ["★ 증상(발열·열감·운동 시 통증 등)·발적 문장 미확보 — 증상 매핑 unverified", "관절 위치(무릎 외 고관절·어깨 등)·소아 연령대 미반영", "위험인자(고령·당뇨·인공관절) 문장은 JBJS Rev 초록에 있으나 앱 입력 설계 필요"]
+- id: lateral_ankle_sprain
+  ko: 발목 염좌(외측 인대)
+  en: Lateral ankle sprain
+  grp: 팔다리·관절
+  icd10: [S93]
+  spec: [정형외과, 가정의학과, 응급의학과]
+  urg: within_days
+  urg_c: [C2]
+  tier: C
+  reg:
+    - [ankle, primary, [C1]]
+  pain:
+    - ["인대 손상 정도는 외상 후 4–5일에 하는 지연 진찰로 가장 신뢰성 있게 평가된다고 이전 지침이 제시", [C1]]
+  sym:
+    - [trauma_history, 외상(발목 접질림) 병력, [C1]]
+    - [joint_swelling, 발목 붓기, []]
+  red:
+    - ["체중을 전혀 싣지 못하거나 뼈 압통이 뚜렷하면 골절 배제를 위한 X선 필요(오타와 발목 규칙)", [C2], []]
+  tests: ["오타와 발목 규칙(의료진 적용)", "지연 진찰(4–5일 후)"]
+  src: [29514819, 12595378]
+  C:
+    C1: {s: "29514819", l: "초록", v: "BJSM 임상진료지침 업데이트(2018)", t: "이전 지침: 인대 손상 정도는 외상 후 4–5일의 지연 진찰이 가장 신뢰성 있게 평가", k: "the severity of ligament damage can be assessed most reliably by delayed physical examination (4-5 days post trauma)"}
+    C2: {s: "12595378", l: "초록", v: "메타분석(BMJ 2003)", t: "오타와 발목 규칙의 음성 우도비 0.08(발목·중족부), 민감도 거의 100%로 불필요한 X선을 30–40% 줄일 수 있음", k: "its use should reduce the number of unnecessary radiographs by 30-40%"}
+  open: ["오타와 규칙 세부 조건(뼈 압통 위치·체중부하 불가 4걸음)은 원문 미확인 → 레드플래그 문구는 일반 표현", "붓기 증상 문장 미확보(unverified)", "만성 불안정·고위험 스포츠 문장 미반영"]
+- id: de_quervain_tenosynovitis
+  ko: 드퀘르뱅 건초염(손목 엄지쪽 통증)
+  en: De Quervain tenosynovitis
+  grp: 팔다리·관절
+  icd10: [M65]
+  spec: [정형외과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [wrist_hand, primary, [C1]]
+  pain:
+    - ["손목 요측(엄지쪽)의 힘줄(긴엄지벌림근·짧은엄지폄근)에 생기는 통증성 질환", [C1, C2]]
+  sym: []
+  red:
+    - ["손·손가락 저림이나 열감·발열 동반 시 다른 원인 평가(근거 확인 필요)", [], []]
+  tests: ["핀켈슈타인 검사 등(특이도 낮음 — 의료진 판단)"]
+  src: [37252462, 37889490]
+  C:
+    C1: {s: "37252462", l: "Introduction", v: "고찰(2023)", t: "드퀘르뱅 질환은 손목 요측(가쪽)의 힘줄에 생기는 통증성 질환", k: "is a painful condition that affects the tendons on the lateral side of the wrist"}
+    C2: {s: "37252462", l: "Abstract", v: "고찰(2023)", t: "엄지 움직임을 담당하는 긴엄지벌림근·짧은엄지폄근 힘줄을 침범", k: "specifically the abductor pollicis longus and extensor pollicis brevis"}
+    C3: {s: "37252462", l: "Diagnosis", v: "고찰(2023)", t: "핀켈슈타인·아이히호프 검사가 고전적으로 쓰이나 특이도가 낮음", k: "these tests have been shown to have low specificity"}
+  open: ["★ 증상 양상(엄지 쥐기·움직일 때 악화) 문장 미확보", "NMA 37889490은 치료 비교 — 증상 문장 없음"]
+- id: hip_osteoarthritis
+  ko: 고관절 골관절염
+  en: Hip osteoarthritis
+  grp: 팔다리·관절
+  icd10: [M16]
+  spec: [정형외과, 류마티스내과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [hip, primary, [C1]]
+  pain:
+    - ["고관절·사타구니 통증 환자의 약 34%에서 방사선상 골관절염이 확인됨; 쭈그려 앉을 때 뒤쪽 통증, 수동 벌림/모음 시 사타구니 통증이 단서로 보고", [C1, C2]]
+  sym:
+    - [limited_motion, 고관절 움직임 제한(수동 내전 감소), [C3]]
+  red:
+    - ["열·야간 심한 통증·체중 감소 동반 시 다른 원인 평가(근거 확인 필요)", [], []]
+  tests: ["진찰·X선(의료진 판단)"]
+  src: [31846019, 33560326]
+  C:
+    C1: {s: "31846019", l: "Results", v: "체계적 고찰(JAMA 2019)", t: "고관절/사타구니 통증으로 1차 진료를 받은 환자 중 34%가 방사선상 골관절염", k: "the affected hip showed radiographic evidence of OA in 34% of cases"}
+    C2: {s: "31846019", l: "Conclusions", v: "체계적 고찰(JAMA 2019)", t: "가장 유용한 소견: 쭈그릴 때 뒤쪽 통증(LR 6.1), 수동 벌림/모음 시 사타구니 통증(LR 5.7), 외전근 약화(LR 4.5), 수동 내전 감소", k: "squat causing posterior pain (sensitivity, 24%; specificity, 96%; LR, 6.1"}
+    C3: {s: "33560326", l: "초록", v: "JAMA 리뷰(2021)", t: "고관절 OA에서 내회전 시 통증이 진단에 유용한 진찰 소견", k: "pain elicited with internal hip rotation in hip OA"}
+  open: ["연령·체중부하 시 통증 등 환자 보고 증상 문장 미확보", "LR 수치는 의료진용 — 앱 비노출", "C3 문장은 내회전 통증 — '움직임 제한' 라벨과 정확히 일치하지 않음 → 라벨 재검토"]

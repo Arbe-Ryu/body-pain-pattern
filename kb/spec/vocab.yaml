@@ -1,0 +1,105 @@
+# 통제 어휘. 카드·인덱스는 여기에 있는 id만 사용 (validate.py가 검사)
+urgency:
+  emergency: {ko: 응급, desc: "즉시 응급 호출/응급실 (제안 — 의사 확정 필요)"}
+  same_day:  {ko: 당일, desc: "당일 진료 (제안)"}
+  within_days: {ko: 수일내, desc: "수일 내 진료 (제안)"}
+  routine:   {ko: 일반, desc: "예약 진료 (제안)"}
+pain_quality:
+  sharp: 콕콕/날카로운
+  dull: 둔한
+  colicky: 쥐어짜는/경련성
+  burning: 타는 듯한
+  pressure: 압박감/묵직한
+  tearing: 찢어지는 듯한
+  throbbing: 욱신/박동성
+  electric: 전기 오는 듯한
+  aching: 쑤시는
+  sudden_severe: 갑작스러운 극심한(벼락)
+symptoms:
+  fever: 발열
+  chills_rigors: 오한
+  nausea_vomiting: 오심·구토
+  anorexia: 식욕부진
+  dyspnea: 호흡곤란
+  diaphoresis: 식은땀
+  syncope: 실신/전실신
+  palpitations: 두근거림
+  cough: 기침
+  hemoptysis: 객혈
+  pleuritic_pain: 호흡 시 악화되는 통증
+  abdominal_distension: 복부 팽만
+  constipation: 변비/배변·방귀 정지
+  diarrhea: 설사
+  bowel_habit_change: 배변 습관 변화
+  gi_bleeding: 혈변/흑색변/토혈
+  jaundice: 황달
+  heartburn: 가슴쓰림
+  regurgitation: 역류
+  dysphagia: 삼킴곤란
+  early_satiety: 조기 포만감
+  postprandial_pain: 식후 악화
+  dysuria: 배뇨통
+  urinary_frequency: 빈뇨·절박뇨
+  hematuria: 혈뇨
+  flank_pain: 옆구리 통증
+  vaginal_bleeding: 질출혈
+  vaginal_discharge: 질분비물
+  amenorrhea: 무월경/생리 지연
+  dysmenorrhea: 월경통
+  dyspareunia: 성교통
+  infertility: 불임
+  groin_bulge: 서혜부 불룩함
+  pulsatile_mass: 박동성 복부 덩어리
+  shock_signs: 저혈압·빈맥·쇼크 징후
+  peritonitis_signs: 복막자극(배가 딱딱함·반발통)
+  radiation_back: 등으로 방사
+  radiation_arm_jaw: 팔·턱·목으로 방사
+  radiation_shoulder: 어깨로 방사
+  radiation_leg: 다리로 방사
+  headache: 두통
+  photophobia: 빛 과민
+  phonophobia: 소리 과민
+  aura: 전조(시각·감각)
+  neck_stiffness: 목 뻣뻣함
+  altered_consciousness: 의식 변화
+  focal_neuro_deficit: 편측 마비·말 어눌함 등 국소 신경 증상
+  seizure: 경련
+  visual_disturbance: 시야 흐림·시력 저하·무지개 달무리
+  eye_redness: 눈 충혈
+  jaw_claudication: 씹을 때 턱 통증
+  scalp_tenderness: 두피 압통
+  autonomic_eye_nose: 같은 쪽 눈물·코막힘·눈꺼풀 처짐
+  nasal_congestion: 코막힘/농성 비분비물
+  facial_pressure: 얼굴 압박감
+  ear_pain: 귀 통증
+  hearing_loss: 청력 저하
+  sore_throat: 인후통
+  rash_vesicular: 수포성 발진
+  paresthesia: 저림/감각 이상
+  limb_weakness: 근력 약화
+  saddle_anesthesia: 회음부(안장 부위) 감각 저하
+  bladder_bowel_dysfunction: 배뇨·배변 장애
+  night_pain: 야간통/휴식 시 통증
+  morning_stiffness: 아침 뻣뻣함
+  joint_swelling: 관절 붓기
+  joint_redness_warmth: 관절 발적·열감
+  limited_motion: 관절 운동 제한
+  locking_giving_way: 무릎 걸림·꺾임
+  trauma_history: 외상 병력
+  limb_swelling: 팔다리 부종
+  calf_tenderness: 종아리 압통
+  weight_loss: 체중 감소
+  numbness_hand: 손 저림
+  heel_pain_first_steps: 아침 첫 발 디딜 때 발뒤꿈치 통증
+  fatigue: 피로
+  sleep_disturbance: 수면 문제
+  popping_sensation: 다칠 때 '딱/툭' 하는 느낌
+  widespread_pain: 몸 여러 부위의 넓은 통증
+  neck_swelling: 목 부종
+  stiffness_after_rest: 쉰 뒤 뻣뻣함
+  pain_with_use: 사용·활동 시 악화되는 통증
+  claudication: 걸을 때 다리 통증(쉬면 호전)
+  digit_locking: 손가락 걸림·딸깍거림
+  pain_on_defecation: 배변 시 통증
+  scrotal_swelling: 음낭 부종
+  allodynia: 스치기만 해도 아픔(이질통)

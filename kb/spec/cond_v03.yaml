@@ -1,0 +1,376 @@
+# v3 신규 질환 카드(3차 보강). 형식은 cond_msk2.yaml 과 동일 + reg 4번째 값 = 3D 레이어(skin/msk/organ).
+- id: intercostal_neuralgia
+  ko: 늑간신경통
+  en: Intercostal neuralgia
+  grp: 흉부
+  icd10: [G58]
+  spec: [통증의학과, 신경과, 가정의학과]
+  urg: routine
+  urg_c: []
+  tier: D
+  reg:
+    - [trunk_dermatomal, primary, [C1], skin]
+    - [chest_lateral, possible, [], msk]
+  pain:
+    - ["흉추 신경근 또는 늑간신경 분포를 따라 뻗치는(신경근성) 통증으로 나타날 수 있음", [C1]]
+    - ["척수·신경줄기·신경근·말단 어디의 병변에서도 생길 수 있음(원인이 다양함)", [C2]]
+  qual:
+    - [electric, []]
+    - [burning, []]
+  sym: []
+  red:
+    - ["가슴통증이면 심장·폐 원인 배제가 먼저 — 가슴 응급 규칙이 항상 먼저 적용됨", [C3], [RF-CHEST-ACUTE]]
+    - ["띠 모양 통증 뒤 며칠 안에 같은 부위에 물집 발진이 생기면 대상포진 카드로 이행", [C4], []]
+  tests: ["진찰(감각 검사·압통)·필요 시 흉부 영상(의료진 판단)"]
+  src: [26448875, 23038608, 36039168]
+  C:
+    C1: {s: "26448875", l: "Intercostal neuralgia", v: "리뷰(2015, 임신 중 통증)", t: "늑간신경통은 흉추 신경근 또는 늑간신경 분포의 신경근성 통증으로 나타날 수 있음", k: "Intercostal neuralgia may manifest with radicular pain in the distribution of a thoracic root or intercostal nerve"}
+    C2: {s: "26448875", l: "Intercostal neuralgia", v: "리뷰(2015)", t: "늑간신경통은 척수·신경줄기·신경근·말단 수준의 병변에서 생길 수 있음", k: "Intercostal neuralgia may arise as a result of lesions at the level of the spinal cord, nerve trunks, roots, or terminals"}
+    C3: {s: "36039168", l: "Thoracic", v: "미국 통증·신경과학회 근거기반 지침(2022)", t: "늑골 통증·개흉술 후 통증·늑간신경통·흉부 피부분절의 대상포진 후 신경통을 같은 '흉부 신경통' 범주로 다룸", k: "rib pain, post-thoracotomy pain, intercostal neuralgia, and post-herpetic neuralgia located within thoracic dermatomes"}
+    C4: {s: "23038608", l: "Diagnosis", v: "리뷰(2012, 대상포진 후 신경통)", t: "급성 대상포진에서는 피부 발진 없이 신경통이 먼저 나타날 수 있고(무발진 대상포진) 늑간신경통 형태로도 나타남", k: "nerve pain may emerge in the absence of any skin eruption, as in a condition called zoster sine herpete or in the presence of intercostal neuralgia"}
+  open: ["★ 증상 근거가 리뷰 2편 수준(tier D) — 원인별(대상포진·흉추 질환·수술 후·임신) 구분 필요", "통증 양상(전기·타는 듯한)은 출처 문장 없음 — unverified", "옆가슴(chest_lateral) 매핑은 해부(늑간신경이 늑골을 따라 주행) 기반 — 직접 증상 문장 없음(추론층 참고)", "가슴통증 응급 규칙 선통과 연결(C3은 범주 근거일 뿐 응급 배제 근거 아님) — 의사 확정"]
+- id: greater_trochanteric_pain_syndrome
+  ko: 대전자 통증 증후군(둔근 힘줄병증)
+  en: Greater trochanteric pain syndrome / gluteal tendinopathy
+  grp: 팔다리·관절
+  icd10: [M70]
+  spec: [정형외과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [hip, primary, [C1, C2], msk]
+  pain:
+    - ["엉덩이 바깥쪽(대전자 주변) 통증 — 1차 진료의 바깥쪽 엉덩이 통증의 가장 흔한 원인 중 하나", [C1, C2]]
+  sym: []
+  red:
+    - ["관절 내 질환(골관절염 등)·허리에서 오는 연관통도 바깥쪽 엉덩이 통증을 만들 수 있어 진료로 감별", [C3], []]
+  tests: ["진찰(대전자 압통 등, 의료진 시행)"]
+  src: [40223303]
+  C:
+    C1: {s: "40223303", l: "Introduction", v: "체계적 고찰(2025)", t: "둔근 힘줄병증은 1차 진료에서 바깥쪽 엉덩이 통증의 가장 흔한 원인 중 하나", k: "Gluteal tendinopathy is one of the most common reasons for lateral hip pain that presents in general practice"}
+    C2: {s: "40223303", l: "Methods", v: "체계적 고찰(2025)", t: "진단 기준에는 대퇴골 대전자 주변 통증이 포함", k: "pain around the greater femoral trochanter"}
+    C3: {s: "40223303", l: "Methods", v: "체계적 고찰(2025)", t: "다른 바깥쪽 엉덩이 통증 원인(골관절염·대퇴비구 충돌·관절순 병변, 허리 연관통)은 제외 대상으로 기술", k: "or referred pain from the lower back"}
+  open: ["누울 때(患側) 통증 등 환자 보고 양상 문장 미확보", "고관절 골관절염 카드와 영역 겹침 — 감별 질문 필요(추론층 참고)"]
+- id: patellofemoral_pain
+  ko: 슬개대퇴 통증 증후군
+  en: Patellofemoral pain
+  grp: 팔다리·관절
+  icd10: [M22]
+  spec: [정형외과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [knee, primary, [C1], msk]
+  pain:
+    - ["무릎뼈(슬개골) 주위나 뒤쪽 통증이 쪼그려 앉기·계단·달리기·점프처럼 관절에 부하가 걸리는 활동에서 악화", [C1]]
+    - ["외상과 무관한 무릎 앞쪽 통증", [C2]]
+  sym:
+    - [pain_with_use, 쪼그려 앉기·계단에서 악화, [C1]]
+  red:
+    - ["외상 후 무릎이 붓거나 열·발적이 있으면 다른 원인(인대 손상·감염) 평가(근거 확인 필요)", [], []]
+  tests: ["진찰(의료진 시행)"]
+  src: [29324820, 24221245]
+  C:
+    C1: {s: "29324820", l: "Introduction", v: "체계적 고찰(2018)", t: "슬개대퇴 통증은 관절에 부하가 걸리는 활동(쪼그려 앉기·계단·달리기·점프)에서 악화되는 슬개골 주위/뒤 통증으로 재정의", k: "self-reported pain around or behind the patella aggravated by activities that loads the joint"}
+    C2: {s: "29324820", l: "Introduction", v: "체계적 고찰(2018)", t: "외상과 무관하며 쪼그려 앉기·달리기·계단 오르내리기에서 무릎 앞쪽의 넓은 통증", k: "non-traumatic in nature, with diffuse anterior knee pain on activities that load the joint"}
+    C3: {s: "24221245", l: "초록", v: "리뷰(2014)", t: "주로 구조적 변화가 없는 젊은 여성에서 무릎 앞쪽 통증의 원인", k: "predominantly affects young female patients without any structural changes"}
+  open: ["무릎 영역 내 '앞쪽' 하위 영역이 3D 모델에 없음 — 무릎 앞/뒤/안쪽/바깥쪽 세분 필요(추론층 참고)"]
+- id: medial_tibial_stress_syndrome
+  ko: 정강이 통증(내측 경골 스트레스 증후군, 신 스플린트)
+  en: Medial tibial stress syndrome (shin splints)
+  grp: 팔다리·관절
+  icd10: [M76]
+  spec: [정형외과, 재활의학과, 스포츠의학]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [lower_leg_calf, primary, [C1, C2], msk]
+  pain:
+    - ["반복 부하로 생기는 정강이 통증; 진찰에서 경골 뒤·안쪽의 통증과 부기가 확인될 수 있음", [C1, C2]]
+  sym:
+    - [pain_with_use, 운동(달리기) 시 정강이 통증, [C3]]
+  red:
+    - ["한 지점을 누를 때 심한 통증·쉬어도 지속되는 통증은 피로골절 감별 필요(근거 확인 필요)", [], []]
+  tests: ["진찰·필요 시 영상(의료진 판단)"]
+  src: [35949792, 33066291]
+  C:
+    C1: {s: "35949792", l: "초록", v: "리뷰(2022)", t: "반복 스트레스로 생기는 다리(정강이) 통증을 내측 경골 스트레스 증후군이라 함", k: "Leg pain caused by recurrent stressors is known as shin pain, also known as the medial tibial stress syndrome (MTSS)"}
+    C2: {s: "35949792", l: "초록", v: "리뷰(2022)", t: "진찰에서 경골의 뒤·안쪽 통증과 부기가 발견될 수 있음", k: "pain and swelling in the posterior and medial aspects of the tibia"}
+    C3: {s: "33066291", l: "Introduction", v: "체계적 고찰(2020)", t: "내측 경골 스트레스 증후군은 달리기 하는 사람에서 주된 손상(13.2–17.3%)", k: "medial tibial stress syndrome (MTSS) is the main injury occurring in runners"}
+  open: ["피로골절과의 감별 문장 미확보", "종아리 영역(lower_leg_calf)에 DVT·아킬레스건 파열과 함께 매핑 — 감별 질문 필요(추론층 참고)"]
+- id: morton_neuroma
+  ko: 지간신경종(모턴 신경종)
+  en: Morton neuroma
+  grp: 팔다리·관절
+  icd10: [G57]
+  spec: [정형외과, 족부외과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [foot_forefoot_toes, primary, [C1, C2, C3], msk]
+  pain:
+    - ["주로 셋째(다음으로 둘째) 발가락 사이 공간의 발바닥 쪽 앞발 통증이 발가락으로 뻗침", [C1, C2, C3]]
+    - ["타는 듯하거나 찌르는 통증, 조약돌을 밟고 걷는 느낌", [C3, C4]]
+  qual:
+    - [burning, [C3, C4]]
+  sym:
+    - [paresthesia, 앞발·발가락 이상감각, [C4]]
+  red: []
+  tests: ["진찰·필요 시 초음파(의료진 판단)"]
+  src: [30809275, 38334217]
+  C:
+    C1: {s: "30809275", l: "Background", v: "체계적 고찰(2019)", t: "모턴 신경종은 총족저지신경의 압박 신경병증으로 셋째 발가락 사이에 가장 흔하고 다음이 둘째·넷째", k: "most commonly occurring in the third web space, followed by the second and then the fourth"}
+    C2: {s: "30809275", l: "Background", v: "체계적 고찰(2019)", t: "통증 위치는 앞발 발바닥 쪽이 가장 흔하고 다음이 발가락, 발등 쪽 지간", k: "Pain localisation is most common in the plantar aspect of the forefoot, followed by the toe(s) and then the dorsal web space"}
+    C3: {s: "38334217", l: "초록", v: "체계적 고찰(2024)", t: "증상: 발가락 사이에서 발가락으로 뻗치는 타는 듯한/찌르는 통증, 조약돌 위를 걷는 느낌", k: "Symptoms include burning or shooting pain in the webspace that extends to the toes, or the sensation of walking on a pebble"}
+    C4: {s: "30809275", l: "Background", v: "체계적 고찰(2019)", t: "타는 듯한 느낌이나 쑤심 같은 비정상적 앞발 감각을 묘사", k: "People with MN usually describe abnormal forefoot sensations such as a burning or ache"}
+  open: ["앞발 하위 영역(제1중족지관절 vs 2–4 지간) 구분이 3D 모델에 없음 — 통풍과 감별(추론층 참고)"]
+- id: trigger_finger
+  ko: 방아쇠수지(협착성 굴건 건초염)
+  en: Trigger finger (stenosing flexor tenosynovitis)
+  grp: 팔다리·관절
+  icd10: [M65]
+  spec: [정형외과, 수부외과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [wrist_hand, primary, [C1, C2], msk]
+  pain:
+    - ["손가락이 걸리거나 딸깍거리거나 잠기는 증상", [C1]]
+    - ["손바닥 쪽 손가락 뿌리(중수지관절)의 A1 활차가 가장 흔히 침범", [C2]]
+  sym:
+    - [digit_locking, 손가락 걸림·딸깍거림·잠김, [C1, C3]]
+  red: []
+  tests: ["진찰(의료진 시행)"]
+  src: [37705066, 39716186]
+  C:
+    C1: {s: "37705066", l: "Introduction", v: "체계적 고찰(2023)", t: "방아쇠수지는 손가락이 걸리거나 딸깍거리거나 잠기는 흔한 손 질환", k: "characterized by catching, clicking, or locking of the fingers"}
+    C2: {s: "39716186", l: "Anatomy", v: "리뷰(2024)", t: "중수지관절의 A1 활차가 가장 흔히 침범", k: "The A1 pulley at the metacarpophalangeal (MCP) joint is the most commonly involved"}
+    C3: {s: "39716186", l: "Clinical presentation", v: "리뷰(2024)", t: "굽힐 때나 펼 때 손가락이 잠기며 보통 펼 때가 더 아프고 제한됨", k: "Patients may complain of locking of the digit during either flexion or extension"}
+  open: ["당뇨 등 위험인자 문장 미확보"]
+- id: cubital_tunnel_syndrome
+  ko: 주관 증후군(팔꿈치 척골신경 포착)
+  en: Cubital tunnel syndrome (ulnar neuropathy at the elbow)
+  grp: 팔다리·관절
+  icd10: [G56]
+  spec: [정형외과, 수부외과, 신경과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [elbow, primary, [C1], msk]
+    - [wrist_hand, possible, [C1], skin]
+  pain:
+    - ["밤에 넷째·다섯째 손가락 저림, 팔꿈치 통증, 팔꿈치를 오래 굽히면 감각 변화", [C1]]
+  sym:
+    - [paresthesia, 넷째·다섯째 손가락 저림, [C1]]
+    - [limb_weakness, 척골신경 운동 기능 저하, [C2]]
+  red:
+    - ["손 근육 위축·근력 저하가 진행하면 조기 진료(근거 확인 필요)", [], []]
+  tests: ["신경전도검사(의료진 판단)"]
+  src: [40298125, 34667645]
+  C:
+    C1: {s: "40298125", l: "Plain language summary", v: "코크란 체계적 고찰(2025)", t: "팔꿈치 척골신경병증 증상: 밤에 넷째·다섯째 손가락 저림, 팔꿈치 통증, 팔꿈치를 오래 굽히면 감각 변화", k: "Symptoms of UNE are tingling of the fourth and fifth fingers at night, pain in the elbow, and a change in sense of touch if the elbow is bent for a long time"}
+    C2: {s: "34667645", l: "초록", v: "리뷰(2021)", t: "상지에서 두 번째로 흔한 압박 신경병증으로 척골신경의 감각·운동 기능 장애로 나타남", k: "Cubital tunnel syndrome (CuTS) is the second most common compression neuropathy of the upper limb, presenting with disturbance of ulnar nerve sensory and motor function"}
+  open: ["경추 신경근병증(C8)과의 감별 문장 미확보(추론층 참고)"]
+- id: peripheral_artery_disease
+  ko: 말초동맥질환(간헐적 파행)
+  en: Peripheral artery disease (intermittent claudication)
+  grp: 팔다리·관절
+  icd10: [I70]
+  spec: [혈관외과, 순환기내과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [lower_leg_calf, primary, [C1], organ]
+  pain:
+    - ["전형적 간헐적 파행 = 걸을 때 생기는 종아리 통증이 쉬면 10분 안에 사라짐 — 단 이런 전형 증상은 환자의 10–30%뿐", [C1]]
+  sym:
+    - [claudication, 걸을 때 다리 통증(쉬면 호전), [C1, C2]]
+  red:
+    - ["쉬어도 아프거나 발 피부색 변화·상처가 낫지 않으면 조기~당일 진료(근거 확인 필요)", [], []]
+  tests: ["발목상완지수(ABI, 의료진 시행)"]
+  src: [34315230, 38743805]
+  C:
+    C1: {s: "34315230", l: "Clinical presentation", v: "리뷰(Circulation 2021)", t: "전형적 간헐적 파행(운동 시 종아리 통증, 휴식 10분 내 소실)은 10–30%에서만 나타남", k: "Only 10% to 30% have typical intermittent claudication (ie, exertional calf pain resolving within 10 minutes of rest)"}
+    C2: {s: "38743805", l: "Health disparities", v: "ACC/AHA 다학회 지침(2024)", t: "운동 시 다리 증상과 보행 능력 저하는 말초동맥질환의 증상·징후", k: "symptoms and signs of PAD, such as exertional leg symptoms and impairment in walking abilities"}
+    C3: {s: "38743805", l: "Physical examination", v: "ACC/AHA 다학회 지침(2024)", t: "거상 시 창백/하수 시 발적, 비대칭 털 성장, 종아리 근육 위축은 PAD를 시사할 수 있음", k: "elevation pallor/dependent rubor, asymmetric hair growth, and calf muscle atrophy, may be suggestive of PAD"}
+  open: ["안정 시 통증·궤양(만성 위협 하지 허혈) 문장 미확보", "요추관 협착증의 신경성 파행과 감별 질문 필요(추론층 참고)"]
+- id: lumbar_spinal_stenosis
+  ko: 요추관 협착증(신경성 파행)
+  en: Lumbar spinal stenosis (neurogenic claudication)
+  grp: 등·허리
+  icd10: [M48]
+  spec: [정형외과, 신경외과, 재활의학과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [back_sacral_buttock, primary, [C1], msk]
+    - [leg_posterior_radiating, primary, [C1, C3], msk]
+    - [back_lumbar, possible, [C1], msk]
+    - [thigh, possible, [C3], msk]
+    - [groin, possible, [C3], msk]
+  pain:
+    - ["엉덩이나 다리 통증(허리통증은 있을 수도 없을 수도) — 서기·걷기·허리 펴기로 악화, 앞으로 숙이기·앉기·눕기로 호전", [C1, C2]]
+    - ["신경성 파행은 엉덩이·사타구니·허벅지 앞쪽과 다리 뒤쪽을 따라 발까지 뻗치는 증상", [C3]]
+  sym:
+    - [claudication, 걸으면 다리가 아프고 앉거나 숙이면 호전, [C2, C4]]
+    - [radiation_leg, 다리로 뻗치는 통증, [C3]]
+  red:
+    - ["안장 부위 감각 이상·배뇨/배변 이상·진행하는 근력 저하 → 응급 규칙 우선", [], [RF-CAUDA-EQUINA]]
+  tests: ["MRI(의료진 판단)"]
+  src: [26727925, 20227646]
+  C:
+    C1: {s: "26727925", l: "초록", v: "리뷰(2016)", t: "요추관 협착증은 허리통증 유무와 관계없이 엉덩이나 하지의 통증 증후군", k: "Lumbar spinal stenosis is a clinical syndrome of pain in the buttocks or lower extremities, with or without back pain"}
+    C2: {s: "26727925", l: "초록", v: "리뷰(2016)", t: "서기·걷기·허리 펴기로 악화되고 앞으로 숙이기·앉기·눕기로 호전", k: "often exacerbated by standing, walking, or lumbar extension and relieved by forward flexion, sitting, or recumbency"}
+    C3: {s: "20227646", l: "Clinical presentation", v: "리뷰(2010)", t: "신경성 파행은 엉덩이·사타구니·허벅지 앞쪽, 다리 뒤쪽을 따라 발까지 뻗치는 다리 증상", k: "Neurogenic claudication refers to leg symptoms encompassing the buttock, groin, and anterior thigh, as well as radiation down the posterior part of the leg to the feet"}
+    C4: {s: "20227646", l: "Clinical presentation", v: "리뷰(2010)", t: "핵심 특징은 자세와의 관계: 허리를 펴면 통증 증가, 굽히면 감소", k: "A key feature of neurogenic claudication is its relationship to the patient's posture where lumbar extension increases and flexion decreases pain"}
+  open: ["레드플래그 문구는 마미증후군 규칙 연결만(이 카드 자체 claim 없음)", "말초동맥질환과 파행 감별(추론층 참고)"]
+- id: testicular_torsion
+  ko: 고환 염전
+  en: Testicular torsion
+  grp: 복부·골반
+  icd10: [N44]
+  spec: [비뇨의학과, 응급의학과, 소아외과]
+  urg: emergency
+  urg_c: [C1, C2, C3]
+  tier: B
+  reg:
+    - [scrotum_testis, primary, [C4], organ]
+  pain:
+    - ["보통 한쪽 음낭의 심한 급성 통증과 오심·구토로 나타남", [C4]]
+    - ["6시간 이내 치료 시 97.2%에서 고환 절제를 피할 수 있으나 48시간 이후에는 7.4%로 떨어짐", [C3, C6]]
+  qual:
+    - [sudden_severe, [C4, C5]]
+  sym:
+    - [nausea_vomiting, 오심·구토, [C4, C5]]
+    - [scrotal_swelling, 음낭 부종, [C5]]
+  red:
+    - ["갑자기 생긴 한쪽 음낭(고환) 통증 → 즉시 응급(시간이 고환 보존을 좌우)", [C1, C2, C3], [RF-SCROTUM-ACUTE]]
+  tests: ["도플러 초음파·수술적 탐색(의료진 판단 — 영상 때문에 수술이 지연되면 안 된다는 견해 있음, 확인 필요)"]
+  src: [40352219, 25598931, 34043256, 33116959]
+  C:
+    C1: {s: "40352219", l: "Introduction", v: "체계적 고찰·메타분석(2025)", t: "고환 염전은 정삭이 꼬여 고환 허혈 위험이 있는 비뇨기 응급", k: "Testicular torsion is a critical urological emergency caused by the twisting of the spermatic cord"}
+    C2: {s: "25598931", l: "Testicular torsion", v: "리뷰(대한비뇨의학회지 Korean J Urol 2015)", t: "급성 음낭 통증은 고환 염전을 배제하기 위해 신속한 처치가 필요한 응급", k: "In its acute form, scrotal pain is a medical emergency requiring prompt attention to rule out testicular torsion"}
+    C3: {s: "40352219", l: "Introduction", v: "체계적 고찰·메타분석(2025)", t: "첫 6시간 내 치료하면 97.2%에서 고환 절제를 피할 수 있음", k: "can prevent the need for orchiectomy in 97.2% of cases when treated within the first six hours"}
+    C4: {s: "34043256", l: "Testicular torsion", v: "리뷰(2021)", t: "고환 염전 환자는 보통 한쪽 음낭의 심한 급성 통증, 오심, 구토로 내원", k: "patients with testicular torsion usually present with symptoms of severe acute unilateral scrotal pain, nausea, and vomiting"}
+    C6: {s: "40352219", l: "Introduction", v: "체계적 고찰·메타분석(2025)", t: "48시간이 지나면 그 비율이 7.4%로 크게 떨어짐", k: "this rate significantly drops to 7.4% after 48 hours"}
+    C5: {s: "33116959", l: "History", v: "리뷰(2020, 응급실)", t: "24시간 이내 갑자기 생긴 심한 한쪽 고환 통증과 오심·구토·음낭 부종·압통 등이 의심을 높임", k: "a sudden onset of severe unilateral testicular pain of less than a 24-hour duration associated with one or more of the following; nausea, vomiting, scrotal swelling"}
+  open: ["★ 응급 — 비뇨의학과·응급의학과 확정 필수", "어린 소아는 복통으로만 호소할 수 있다는 보고(추론층 INF 참고) — 하복부 통증 남아 질문 문구 필요", "사춘기 호발 연령 문장 미확보"]
+- id: anal_fissure
+  ko: 치열(항문열창)
+  en: Anal fissure
+  grp: 복부·골반
+  icd10: [K60]
+  spec: [외과(대장항문), 가정의학과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [perineum_saddle, primary, [C1, C2], skin]
+  pain:
+    - ["배변할 때의 통증과 항문 출혈이 주 증상", [C1]]
+    - ["약 90%가 항문 뒤쪽 정중앙에 생김", [C2]]
+  qual:
+    - [sharp, []]
+  sym:
+    - [pain_on_defecation, 배변 시 통증, [C1]]
+    - [gi_bleeding, 항문 출혈(선홍색), [C1]]
+  red:
+    - ["혈변이 많거나 체중 감소·빈혈·배변 습관 변화가 동반되면 다른 원인(대장 질환) 평가 — 진료 권고", [], []]
+  tests: ["항문 진찰(의료진 시행)"]
+  src: [38017243]
+  C:
+    C1: {s: "38017243", l: "Introduction", v: "체계적 고찰·메타분석(2023)", t: "만성 치열의 주 증상은 배변 시 통증과 직장 출혈", k: "The presenting complaint of chronic anal fissure is pain during defection, rectal bleeding"}
+    C2: {s: "38017243", l: "Introduction", v: "체계적 고찰·메타분석(2023)", t: "치열의 약 90%는 항문 뒤쪽 정중앙, 8–25%는 앞쪽 정중앙", k: "Approximately 90% of anal fissures are found in the posterior midline"}
+  open: ["출처 문장의 'defection'은 원문 오탈자(defecation) — 그대로 인용", "회음부 영역(perineum_saddle)에 마미증후군과 함께 매핑 — 의미가 전혀 다름(감각 저하 vs 배변통). UI에서 질문으로 분리 필요", "급성 치열 문장 미확보(만성 기준)"]
+- id: axial_spondyloarthritis
+  ko: 축성 척추관절염(강직척추염 포함)
+  en: Axial spondyloarthritis
+  grp: 등·허리
+  icd10: [M45]
+  spec: [류마티스내과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [back_lumbar, primary, [C1, C2], msk]
+    - [back_sacral_buttock, primary, [C1, C3], msk]
+  pain:
+    - ["천장관절·척추 염증으로 염증성 허리통증·뻣뻣함이 생기는 만성 염증성 류마티스 질환(한국 류마티스학회)", [C1]]
+    - ["45세 이전에 시작하는 3개월 이상 허리통증, 서서히 시작, 운동하면 좋아지고 쉬어도 좋아지지 않음, 밤에 아프고 일어나면 나아짐", [C2]]
+    - ["번갈아 나타나는 엉덩이 통증도 척추관절염 특징", [C3]]
+  sym:
+    - [morning_stiffness, 뻣뻣함, [C1]]
+    - [night_pain, 야간 통증, [C2]]
+    - [eye_redness, 포도막염(눈 충혈·통증) 동반 가능, [C4]]
+  red: []
+  tests: ["혈액검사(CRP·HLA-B27)·천장관절 MRI(의료진 판단)"]
+  src: [42815559, 33105312]
+  C:
+    C1: {s: "42815559", l: "Introduction", v: "대한류마티스학회 축성 척추관절염 치료 권고(2026 개정)", t: "축성 척추관절염은 천장관절·척추 염증으로 염증성 허리통증·뻣뻣함·진행성 구조 손상을 일으키는 만성 염증성 류마티스 질환", k: "characterized by inflammation of the sacroiliac joints and spine, resulting in inflammatory back pain, stiffness, and progressive structural damage"}
+    C2: {s: "33105312", l: "Clinical manifestations", v: "리뷰(2021)", t: "45세 이전에 시작하는 허리통증이 흔하며 만성(>3개월)·서서히 시작·운동 시 호전·야간 발생·휴식 시 호전 없음이 특징", k: "Patients with axSpA commonly present with back pain that starts before 45 years of age"}
+    C3: {s: "33105312", l: "Diagnosis", v: "리뷰(2021)", t: "척추관절염 특징에 번갈아 나타나는 엉덩이 통증·지염·비대칭 관절염 등이 포함", k: "Spondyloarthritis features include alternating buttock pain, dactylitis, asymmetrical arthritis"}
+    C4: {s: "42815559", l: "Introduction", v: "대한류마티스학회 권고(2026)", t: "포도막염·건선·염증성 장질환 같은 근골격 외 증상도 흔함", k: "Extra-musculoskeletal manifestations such as uveitis, psoriasis, and inflammatory bowel disease (IBD) are also common"}
+  open: ["한국 권고(42815559)는 치료 중심 — 증상 특징(C2·C3)은 국외 리뷰", "비특이적 요통·요추관 협착증과 감별 질문(나이·운동 반응·자세) — 추론층 참고"]
+- id: postherpetic_neuralgia
+  ko: 대상포진 후 신경통
+  en: Postherpetic neuralgia
+  grp: 흉부
+  icd10: [B02]
+  spec: [통증의학과, 피부과, 신경과]
+  urg: routine
+  urg_c: []
+  tier: B
+  reg:
+    - [trunk_dermatomal, primary, [C2, C3], skin]
+  pain:
+    - ["대상포진 발진이 나은 뒤에도 지속되는 통증; 발진 후 90일 넘게 지속되면 대상포진 후 신경통으로 정의(대한통증학회)", [C1, C2]]
+    - ["지속적인 찌르는·타는 듯한 통증과 여러 감각 이상", [C4]]
+    - ["대개 한쪽의 피부분절(띠 모양)에 국한", [C3]]
+  qual:
+    - [burning, [C4]]
+    - [sharp, [C4]]
+  sym:
+    - [allodynia, 스치기만 해도 아픔(이질통), [C5]]
+    - [sleep_disturbance, 수면 방해, [C3]]
+  red: []
+  tests: ["병력(이전 대상포진 발진 부위·시기) 확인(의료진)"]
+  src: [41887754, 23038608, 39101621]
+  C:
+    C1: {s: "41887754", l: "초록", v: "대한통증학회 난치성 PHN 진료지침(2026)", t: "대상포진 후 신경통은 대상포진 피부 병변이 사라진 뒤에도 지속되는 통증", k: "Postherpetic neuralgia (PHN) is persistent pain that occurs after the resolution of skin lesions caused by the reactivation of the herpes zoster virus"}
+    C2: {s: "41887754", l: "Introduction", v: "대한통증학회 지침(2026)", t: "발진 후 30일까지 급성, 30–90일 아급성, 90일 넘게 지속되면 PHN으로 정의", k: "pain persisting beyond 90 days is defined as PHN"}
+    C3: {s: "23038608", l: "Diagnosis", v: "리뷰(2012)", t: "PHN 통증은 보통 한쪽 피부분절에 국한되고 간헐적·만성이며 수면을 방해할 만큼 심함", k: "In PHN, the pain is typically discretely localized and unilateral (i.e. dermatomal), intermittent, chronic and sufficiently intense to interfere with sleep"}
+    C4: {s: "39101621", l: "Introduction", v: "리뷰(2024)", t: "지속적인 날카롭고 타는 듯한, 찌르는 통증과 여러 비정상 감각 증상을 보이는 신경병성 통증", k: "PHN is a classic neuropathic pain syndrome characterized by persistent sharp, burning, or stabbing pain with multiple abnormal sensory symptoms"}
+    C5: {s: "23038608", l: "Diagnosis", v: "리뷰(2012)", t: "PHN 위험인자: 고령, 심한 전구 통증, 심한 발진, 삼차신경·상완신경총 부위 대상포진, 이질통", k: "advanced age, severe prodromal pain, severe rash, AHZ localized in the trigeminal dermatomes and brachial plexus, and symptoms of allodynia"}
+  open: ["얼굴(삼차신경) PHN은 face 영역 매핑 추가 필요 — 이번엔 몸통 피부분절만", "앱 통증 기록(같은 부위 과거 대상포진)과 연결하는 규칙은 추론층(INF) — 검증 전 사용 금지"]
+- id: acute_gastroenteritis
+  ko: 급성 위장관염
+  en: Acute gastroenteritis
+  grp: 복부·골반
+  icd10: [A09]
+  spec: [내과, 가정의학과, 감염내과]
+  urg: routine
+  urg_c: []
+  tier: C
+  reg:
+    - [abd_diffuse, primary, [C2], organ]
+  pain:
+    - ["대부분 갑작스러운 설사로 시작하며, 감염성 설사는 오심·구토·복통을 동반(한국 지침)", [C1, C2]]
+  sym:
+    - [diarrhea, 설사, [C1]]
+    - [nausea_vomiting, 오심·구토, [C2]]
+  red:
+    - ["혈변·고열·심한 탈수(소변 감소·어지러움), 노인·면역저하자 → 진료 권고(근거 확인 필요)", [], []]
+  tests: ["대변검사(의료진 판단)"]
+  src: [31271003]
+  C:
+    C1: {s: "31271003", l: "Introduction", v: "대한감염학회 등 한국 급성 위장관염 항생제 지침(2019)", t: "급성 위장관염 대부분은 급성 설사로 나타남", k: "most cases of acute gastroenteritis present as acute-onset diarrhea"}
+    C2: {s: "31271003", l: "Introduction", v: "한국 급성 위장관염 지침(2019)", t: "감염이 원인이면서 오심·구토·복통을 동반하는 설사를 감염성 설사라 함(복통 부위는 미특정)", k: "When diarrhea is caused by a source of infection and is accompanied by nausea, vomiting, and abdominal pain, it is referred to as infectious diarrhea"}
+  open: ["복통 부위 미특정 — abd_diffuse(위치 불분명)로만 연결", "충수염 초기와의 감별(통증 이동 질문) — 추론층 참고", "레드플래그 문장 미확보"]

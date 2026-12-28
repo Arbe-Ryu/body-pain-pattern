@@ -1,0 +1,237 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kb/condition_card",
+ "title": "Condition card front matter",
+ "type": "object",
+ "required": [
+  "kb_id",
+  "kb_version",
+  "doc_type",
+  "status",
+  "review_status",
+  "reviewers",
+  "clinical_review",
+  "condition",
+  "body_mapping",
+  "features",
+  "recommendation",
+  "claims",
+  "sources",
+  "evidence_tier_app",
+  "safety",
+  "open_questions"
+ ],
+ "properties": {
+  "review_status": {
+   "enum": [
+    "draft",
+    "in_review",
+    "approved",
+    "released",
+    "rejected"
+   ]
+  },
+  "reviewers": {
+   "type": "array"
+  },
+  "kb_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "doc_type": {
+   "const": "condition_card"
+  },
+  "status": {
+   "enum": [
+    "DRAFT_NOT_FOR_RELEASE",
+    "RELEASED"
+   ]
+  },
+  "condition": {
+   "type": "object",
+   "required": [
+    "name_ko",
+    "name_en",
+    "icd10_family"
+   ],
+   "properties": {
+    "icd10_family": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "pattern": "^[A-Z]\\d{2}$"
+     }
+    }
+   }
+  },
+  "body_mapping": {
+   "type": "object",
+   "required": [
+    "regions",
+    "pain_quality",
+    "referred_regions"
+   ],
+   "properties": {
+    "regions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "role",
+       "claims",
+       "evidence"
+      ],
+      "properties": {
+       "role": {
+        "enum": [
+         "primary",
+         "initial",
+         "possible"
+        ]
+       },
+       "claims": {
+        "type": "array"
+       },
+       "evidence": {
+        "enum": [
+         "sourced",
+         "unverified"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "features": {
+   "type": "object",
+   "required": [
+    "pain_pattern",
+    "associated_symptoms",
+    "red_flags",
+    "tests_to_confirm_by_clinician"
+   ]
+  },
+  "recommendation": {
+   "type": "object",
+   "required": [
+    "specialties",
+    "urgency",
+    "urgency_ko",
+    "urgency_status"
+   ],
+   "properties": {
+    "urgency": {
+     "enum": [
+      "emergency",
+      "same_day",
+      "within_days",
+      "routine"
+     ]
+    },
+    "urgency_ko": {
+     "enum": [
+      "응급",
+      "당일",
+      "수일내",
+      "일반"
+     ]
+    },
+    "urgency_status": {
+     "type": "string"
+    }
+   }
+  },
+  "claims": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "source_id",
+     "pmid",
+     "location",
+     "source_level",
+     "summary_ko",
+     "grounding"
+    ],
+    "properties": {
+     "id": {
+      "pattern": "^C\\d+$"
+     },
+     "source_id": {
+      "pattern": "^SRC-(PMID-\\d+|WEB-[a-z0-9_]+)$"
+     },
+     "pmid": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "grounding": {
+      "enum": [
+       "verified_in_fulltext",
+       "verified_in_abstract",
+       "inherited_unverified",
+       "not_found",
+       "not_checked",
+       "verified_in_web_text"
+      ]
+     },
+     "anchor_phrase": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "pmid",
+     "url",
+     "year",
+     "citation",
+     "license",
+     "reuse"
+    ],
+    "properties": {
+     "reuse": {
+      "enum": [
+       "excerpt_with_attribution",
+       "summary_and_link_only"
+      ]
+     }
+    }
+   }
+  },
+  "evidence_tier_app": {
+   "enum": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  "safety": {
+   "type": "object",
+   "required": [
+    "llm_override_of_urgency"
+   ],
+   "properties": {
+    "llm_override_of_urgency": {
+     "const": "forbidden"
+    }
+   }
+  }
+ }
+}

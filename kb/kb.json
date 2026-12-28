@@ -1,0 +1,21 @@
+{
+ "kb_version": "0.3.0",
+ "bundle_kind": "release",
+ "built_at": "2026-11-27T11:17:06+09:00",
+ "release_gate": "review_status approved|released + reviewers + approved_at + 모든 claim verified",
+ "counts": {
+  "cards": 0,
+  "red_flag_rules": 0,
+  "regions": 0,
+  "sources": 0
+ },
+ "sha256": "c1c0b843a90c421df743b21a72b2fcaa04e30954db632f2b13ae5a24400e4098",
+ "cards": [],
+ "red_flag_rules": [],
+ "regions": [],
+ "sources": [],
+ "indexes": {
+  "region_to_conditions": {},
+  "symptom_to_conditions": {}
+ }
+}

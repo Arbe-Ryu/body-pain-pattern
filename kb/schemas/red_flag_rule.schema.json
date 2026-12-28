@@ -1,0 +1,160 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kb/red_flag_rule",
+ "title": "Red-flag rule front matter",
+ "type": "object",
+ "required": [
+  "kb_id",
+  "rule_id",
+  "kb_version",
+  "doc_type",
+  "status",
+  "review_status",
+  "reviewers",
+  "rule_type",
+  "trigger",
+  "output",
+  "claims",
+  "sources",
+  "safety"
+ ],
+ "properties": {
+  "review_status": {
+   "enum": [
+    "draft",
+    "in_review",
+    "approved",
+    "released",
+    "rejected"
+   ]
+  },
+  "reviewers": {
+   "type": "array"
+  },
+  "kb_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "doc_type": {
+   "const": "red_flag_rule"
+  },
+  "rule_type": {
+   "const": "deterministic"
+  },
+  "trigger": {
+   "type": "object",
+   "required": [
+    "logic",
+    "conditions"
+   ],
+   "properties": {
+    "logic": {
+     "enum": [
+      "ANY",
+      "ALL"
+     ]
+    },
+    "conditions": {
+     "type": "array",
+     "minItems": 1
+    }
+   }
+  },
+  "output": {
+   "type": "object",
+   "required": [
+    "screen",
+    "message_id",
+    "draft_message_ko",
+    "message_status",
+    "actions",
+    "llm_override"
+   ],
+   "properties": {
+    "screen": {
+     "enum": [
+      "EMERGENCY_STOP",
+      "SAME_DAY_ALERT"
+     ]
+    },
+    "llm_override": {
+     "const": "forbidden"
+    },
+    "message_status": {
+     "const": "draft_pending_physician_approval"
+    }
+   }
+  },
+  "claims": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "source_id",
+     "pmid",
+     "location",
+     "source_level",
+     "summary_ko",
+     "grounding"
+    ],
+    "properties": {
+     "id": {
+      "pattern": "^C\\d+$"
+     },
+     "source_id": {
+      "pattern": "^SRC-(PMID-\\d+|WEB-[a-z0-9_]+)$"
+     },
+     "pmid": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "grounding": {
+      "enum": [
+       "verified_in_fulltext",
+       "verified_in_abstract",
+       "inherited_unverified",
+       "not_found",
+       "not_checked",
+       "verified_in_web_text"
+      ]
+     },
+     "anchor_phrase": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "pmid",
+     "url",
+     "year",
+     "citation",
+     "license",
+     "reuse"
+    ],
+    "properties": {
+     "reuse": {
+      "enum": [
+       "excerpt_with_attribution",
+       "summary_and_link_only"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

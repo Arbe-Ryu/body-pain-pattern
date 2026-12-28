@@ -1,0 +1,44 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kb/region_index",
+ "title": "region_to_conditions.json",
+ "type": "object",
+ "required": [
+  "kb_version",
+  "status",
+  "regions"
+ ],
+ "properties": {
+  "regions": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "label_ko",
+     "conditions"
+    ],
+    "properties": {
+     "conditions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "condition_id",
+        "role",
+        "evidence"
+       ],
+       "properties": {
+        "evidence": {
+         "enum": [
+          "sourced",
+          "unverified"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

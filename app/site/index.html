@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030B1A">
+<meta name="robots" content="noindex,nofollow">
+<title>Pain-to-Clinic (가칭) · 테스트 버전</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="P2C 테스트">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><span class="logo"></span><b>Pain-to-Clinic</b><span class="wt">가칭</span><span class="badge-test">TEST</span></div>
+    <button class="icon-btn" id="btnProfile" aria-label="성별 다시 선택" hidden></button>
+  </header>
+  <nav class="tabbar" id="tabbar" hidden>
+    <button data-tab="body" class="on"><i class="ti ti-body"></i><span>몸에 표시</span></button>
+    <button data-tab="text"><i class="ti ti-text"></i><span>증상 설명</span></button>
+    <button data-tab="results"><i class="ti ti-res"></i><span>결과</span></button>
+    <button data-tab="history"><i class="ti ti-hist"></i><span>기록</span></button>
+    <button data-tab="pattern"><i class="ti ti-pat"></i><span>패턴</span></button>
+  </nav>
+  <div id="banner"></div>
+  <main id="view"></main>
+  <div class="disclaimer" id="disclaimer" role="note">
+    <b>테스트 버전</b> · 의학적 진단이 아닙니다 · 모든 의학 내용은 <b>의사 검수 전 초안</b> · 개발은 임상 의사와 협업으로 진행
+  </div>
+  <div id="sheet" class="sheet" hidden><div class="sheet-bg" data-close></div><div class="sheet-panel" id="sheetPanel"></div></div>
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script src="data/kb-data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/charts.js"></script>
+<script src="app.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/history.js"></script>
+<script src="js/recheck.js"></script>
+<script src="js/pattern.js"></script>
+<script src="js/datatools.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+{
+ "note": "PMC/PubMed에 없는 공개 웹 본문(가이드라인 출판사 사이트 등)으로 근거 문구를 대조한 기록. 원문 스냅샷은 저작권 때문에 저장소에 두지 않고 URL·해시·확인 문구만 기록.",
+ "verified_anchors": [
+  {
+   "owner": "acute_coronary_syndrome",
+   "claim": "C3",
+   "anchor_phrase": "should be transported urgently to the ED, ideally by EMS",
+   "pmid": "34709879",
+   "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2021/2021-Chest-Pain-Guideline-Slide-Set-PDF-102821.pdf",
+   "snapshot_id": "aha2021_chest_slides",
+   "snapshot_sha256": "522806a52fb3f0916eebdff3ab12c480019c4fb604b97401db01f796bd929216",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "acute_coronary_syndrome",
+   "claim": "C4",
+   "anchor_phrase": "an ECG should be acquired and reviewed for STEMI within 10 minutes of arrival",
+   "pmid": "34709879",
+   "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2021/2021-Chest-Pain-Guideline-Slide-Set-PDF-102821.pdf",
+   "snapshot_id": "aha2021_chest_slides",
+   "snapshot_sha256": "522806a52fb3f0916eebdff3ab12c480019c4fb604b97401db01f796bd929216",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "acute_coronary_syndrome",
+   "claim": "C5",
+   "anchor_phrase": "Anginal symptoms are perceived as retrosternal chest discomfort",
+   "pmid": "34709879",
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001029",
+   "snapshot_id": "aha2021_chest_table3",
+   "snapshot_sha256": "7d85a0b974ddc342cb2a12d5b3ee43e6c2a8c6bdbdc262cdb3ba7f4eba1cc5d8",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "acute_coronary_syndrome",
+   "claim": "C6",
+   "anchor_phrase": "Common symptoms associated with myocardial ischemia include, but are not limited to, dyspnea, palpitations, diaphoresis, lightheadedness, presyncope or syncope, upper abdominal pain, or heartburn unrelated to meals and nausea or vomiting",
+   "pmid": "34709879",
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001029",
+   "snapshot_id": "aha2021_chest_table3",
+   "snapshot_sha256": "7d85a0b974ddc342cb2a12d5b3ee43e6c2a8c6bdbdc262cdb3ba7f4eba1cc5d8",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "acute_coronary_syndrome",
+   "claim": "C7",
+   "anchor_phrase": "Occurrence at rest or with minimal exertion associated with anginal symptoms usually indicates ACS",
+   "pmid": "34709879",
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001029",
+   "snapshot_id": "aha2021_chest_table3",
+   "snapshot_sha256": "7d85a0b974ddc342cb2a12d5b3ee43e6c2a8c6bdbdc262cdb3ba7f4eba1cc5d8",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "acute_coronary_syndrome",
+   "claim": "C8",
+   "anchor_phrase": "They may also report a location other than the chest, including the shoulder, arm, neck, back, upper abdomen, or jaw",
+   "pmid": "34709879",
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001029",
+   "snapshot_id": "aha2021_chest_table3",
+   "snapshot_sha256": "7d85a0b974ddc342cb2a12d5b3ee43e6c2a8c6bdbdc262cdb3ba7f4eba1cc5d8",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "acute_coronary_syndrome",
+   "claim": "C9",
+   "anchor_phrase": "심근 허혈에 의한 통증은 특징적으로 심부(deep)에서 느껴지고, 보통 미만성(diffuse)이므로 아픈 부위를 특정할(localize) 수 없다",
+   "pmid": "web:kjm_chest_pain_2023",
+   "url": "https://ekjm.org/journal/view.php?number=25842&viewtype=pubreader",
+   "snapshot_id": "kjm_chest_pain_2023",
+   "snapshot_sha256": "0d1aa064fbcf0082c626a990d975a605e821016f43fbbee57ada2cafbf3c287f",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "acute_coronary_syndrome",
+   "claim": "C10",
+   "anchor_phrase": "심근 허혈성 통증일 가능성이 높다고 할 수 있다",
+   "pmid": "web:kjm_chest_pain_2023",
+   "url": "https://ekjm.org/journal/view.php?number=25842&viewtype=pubreader",
+   "snapshot_id": "kjm_chest_pain_2023",
+   "snapshot_sha256": "0d1aa064fbcf0082c626a990d975a605e821016f43fbbee57ada2cafbf3c287f",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "acute_coronary_syndrome",
+   "claim": "C11",
+   "anchor_phrase": "심근 허혈성 통증일 가능성이 낮다고 할 수 있다",
+   "pmid": "web:kjm_chest_pain_2023",
+   "url": "https://ekjm.org/journal/view.php?number=25842&viewtype=pubreader",
+   "snapshot_id": "kjm_chest_pain_2023",
+   "snapshot_sha256": "0d1aa064fbcf0082c626a990d975a605e821016f43fbbee57ada2cafbf3c287f",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "acute_aortic_dissection",
+   "claim": "C3",
+   "anchor_phrase": "Sudden onset of ripping chest pain (with radiation to the upper or lower back) is unlikely to be anginal and is suspicious of an acute aortic syndrome",
+   "pmid": "34709879",
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001029",
+   "snapshot_id": "aha2021_chest_table3",
+   "snapshot_sha256": "7d85a0b974ddc342cb2a12d5b3ee43e6c2a8c6bdbdc262cdb3ba7f4eba1cc5d8",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "acute_aortic_dissection",
+   "claim": "C4",
+   "anchor_phrase": "대동맥 박리를 우선 고려해 볼 수 있다",
+   "pmid": "web:kjm_chest_pain_2023",
+   "url": "https://ekjm.org/journal/view.php?number=25842&viewtype=pubreader",
+   "snapshot_id": "kjm_chest_pain_2023",
+   "snapshot_sha256": "0d1aa064fbcf0082c626a990d975a605e821016f43fbbee57ada2cafbf3c287f",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "pulmonary_embolism",
+   "claim": "C4",
+   "anchor_phrase": "빈맥, 호흡 곤란, 흡기 시 통증이 동반될 경우 우선적으로 의심해 볼 수 있다",
+   "pmid": "web:kjm_chest_pain_2023",
+   "url": "https://ekjm.org/journal/view.php?number=25842&viewtype=pubreader",
+   "snapshot_id": "kjm_chest_pain_2023",
+   "snapshot_sha256": "0d1aa064fbcf0082c626a990d975a605e821016f43fbbee57ada2cafbf3c287f",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "acute_pericarditis",
+   "claim": "C3",
+   "anchor_phrase": "Sharp chest pain that increases with inspiration and lying supine is unlikely related to ischemic heart disease",
+   "pmid": "34709879",
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001029",
+   "snapshot_id": "aha2021_chest_table3",
+   "snapshot_sha256": "7d85a0b974ddc342cb2a12d5b3ee43e6c2a8c6bdbdc262cdb3ba7f4eba1cc5d8",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "migraine",
+   "claim": "C5",
+   "anchor_phrase": "편측 위치, 박동성 양상, 중등도 이상의 강도, 일상 신체 활동에 의해 악화되는 경향 중 최소 두 가지",
+   "pmid": "web:kdca_migraine",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6557",
+   "snapshot_id": "kdca_migraine",
+   "snapshot_sha256": "ca944fcfed1299a034cff776e8a3bf007a3747dbde22114ba049def3618d2a54",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "migraine",
+   "claim": "C6",
+   "anchor_phrase": "편두통 환자의 90%는 메스꺼움을, 50%는 구토를 경험합니다",
+   "pmid": "web:kdca_migraine",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6557",
+   "snapshot_id": "kdca_migraine",
+   "snapshot_sha256": "ca944fcfed1299a034cff776e8a3bf007a3747dbde22114ba049def3618d2a54",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "migraine",
+   "claim": "C7",
+   "anchor_phrase": "번쩍이게 보이거나 까만 점이 보이는 시각 조짐이 가장 흔하고",
+   "pmid": "web:kdca_migraine",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6557",
+   "snapshot_id": "kdca_migraine",
+   "snapshot_sha256": "ca944fcfed1299a034cff776e8a3bf007a3747dbde22114ba049def3618d2a54",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "migraine",
+   "claim": "C8",
+   "anchor_phrase": "뇌출혈 등의 뇌 질환과 편두통을 구분하기 위해 필요에 따라 뇌 MRI(또는 CT)",
+   "pmid": "web:kdca_migraine",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6557",
+   "snapshot_id": "kdca_migraine",
+   "snapshot_sha256": "ca944fcfed1299a034cff776e8a3bf007a3747dbde22114ba049def3618d2a54",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "RF-CHEST-ACUTE",
+   "claim": "C1",
+   "anchor_phrase": "should be transported urgently to the ED, ideally by EMS",
+   "pmid": "34709879",
+   "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2021/2021-Chest-Pain-Guideline-Slide-Set-PDF-102821.pdf",
+   "snapshot_id": "aha2021_chest_slides",
+   "snapshot_sha256": "522806a52fb3f0916eebdff3ab12c480019c4fb604b97401db01f796bd929216",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "RF-CHEST-ACUTE",
+   "claim": "C2",
+   "anchor_phrase": "Common symptoms associated with myocardial ischemia include, but are not limited to, dyspnea, palpitations, diaphoresis, lightheadedness, presyncope or syncope, upper abdominal pain, or heartburn unrelated to meals and nausea or vomiting",
+   "pmid": "34709879",
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001029",
+   "snapshot_id": "aha2021_chest_table3",
+   "snapshot_sha256": "7d85a0b974ddc342cb2a12d5b3ee43e6c2a8c6bdbdc262cdb3ba7f4eba1cc5d8",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "RF-CHEST-ACUTE",
+   "claim": "C8",
+   "anchor_phrase": "대표적인 질환으로는 급성 심근경색증(myocardial infarction), 대동맥 박리(aortic dissection), 폐동맥 색전(pulmonary embolism) 등이 있다",
+   "pmid": "web:kjm_chest_pain_2023",
+   "url": "https://ekjm.org/journal/view.php?number=25842&viewtype=pubreader",
+   "snapshot_id": "kjm_chest_pain_2023",
+   "snapshot_sha256": "0d1aa064fbcf0082c626a990d975a605e821016f43fbbee57ada2cafbf3c287f",
+   "retrieved_on": "2026-11-26"
+  },
+  {
+   "owner": "RF-CHEST-ACUTE",
+   "claim": "C9",
+   "anchor_phrase": "an ECG should be acquired and reviewed for STEMI within 10 minutes of arrival",
+   "pmid": "34709879",
+   "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2021/2021-Chest-Pain-Guideline-Slide-Set-PDF-102821.pdf",
+   "snapshot_id": "aha2021_chest_slides",
+   "snapshot_sha256": "522806a52fb3f0916eebdff3ab12c480019c4fb604b97401db01f796bd929216",
+   "retrieved_on": "2026-11-26"
+  }
+ ]
+}

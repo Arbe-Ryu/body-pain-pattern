@@ -1,0 +1,30 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kb/inference",
+ "title": "Inference (AI-derived hypothesis) front matter — never a verified claim",
+ "type": "object",
+ "required": ["kb_id", "inference_id", "type", "doc_type", "label", "display", "kb_version", "status", "review_status", "reviewers", "release_policy",
+              "inference_kind", "title_ko", "hypothesis_ko", "targets", "premises", "reasoning_chain_ko", "confidence", "confidence_rationale_ko", "would_confirm_ko", "would_refute_ko"],
+ "properties": {
+  "kb_id": {"pattern": "^KB-INF-INF-[0-9]{3}$"},
+  "inference_id": {"pattern": "^INF-[0-9]{3}$"},
+  "type": {"const": "inference"},
+  "doc_type": {"const": "inference"},
+  "label": {"const": "추론 (AI 추론, 검증되지 않음)"},
+  "display": {"type": "object", "required": ["banner_ko", "must_show_label", "user_facing"],
+              "properties": {"must_show_label": {"const": true}, "user_facing": {"const": false}, "banner_ko": {"type": "string", "pattern": "추론 \\(AI 추론, 검증되지 않음\\)"}}},
+  "status": {"const": "INFERENCE_NOT_FOR_RELEASE"},
+  "review_status": {"enum": ["draft", "in_review", "rejected"]},
+  "reviewers": {"type": "array"},
+  "inference_kind": {"enum": ["region_condition", "symptom_cluster", "referred_pain", "differential_link", "red_flag_candidate", "layer_mapping"]},
+  "premises": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["id", "source_id", "location", "quote", "summary_ko", "grounding"],
+               "properties": {"id": {"pattern": "^P\\d+$"}, "source_id": {"pattern": "^SRC-(PMID-\\d+|WEB-[a-z0-9_]+)$"}, "quote": {"type": "string", "minLength": 8},
+                              "grounding": {"enum": ["verified_in_fulltext", "verified_in_abstract", "verified_in_web_text"]}}}},
+  "reasoning_chain_ko": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+  "confidence": {"enum": ["low", "med", "high"]},
+  "confidence_rationale_ko": {"type": "string", "minLength": 5},
+  "would_confirm_ko": {"type": "array", "minItems": 1},
+  "would_refute_ko": {"type": "array", "minItems": 1},
+  "targets": {"type": "object", "required": ["conditions", "regions", "symptoms"]}
+ }
+}

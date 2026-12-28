@@ -1,0 +1,67 @@
+# 신체 영역 정의. layers: skin(체표)/msk(근골격)/organ(장기). 구조명은 표준 해부학 수준 — 해부학자 검수 전, FMA ID는 TODO.
+# anatomy_basis: 체표 영역 체계는 StatPearls 복부 진찰(구조 문서 §2.3 인용). 구조 목록은 미검수 표준 해부.
+- {id: abd9_right_hypochondriac, scheme: abdomen_nine_region, ko: 우측 늑하부(오른쪽 윗배 옆), en: Right hypochondriac region, quad: [RUQ], lat: right,
+   organ: [간 오른엽, 담낭, 우측 결장 굴곡(간만곡), 우측 신장 상부], msk: [하부 늑골(7-12), 횡격막 우측], skin: [오른쪽 늑골궁 아래 피부]}
+- {id: abd9_epigastric, scheme: abdomen_nine_region, ko: 상복부(명치), en: Epigastric region, quad: [RUQ, LUQ], lat: midline,
+   organ: [위, 십이지장, 췌장 두부·체부, 간 왼엽, 복부 대동맥, 식도 하부(인접)], msk: [검상돌기, 늑골궁], skin: [명치 부위 피부]}
+- {id: abd9_left_hypochondriac, scheme: abdomen_nine_region, ko: 좌측 늑하부(왼쪽 윗배 옆), en: Left hypochondriac region, quad: [LUQ], lat: left,
+   organ: [비장, 위 저부, 췌장 미부, 좌측 결장 굴곡(비만곡), 좌측 신장 상부], msk: [하부 늑골(7-12), 횡격막 좌측], skin: [왼쪽 늑골궁 아래 피부]}
+- {id: abd9_right_lumbar, scheme: abdomen_nine_region, ko: 우측 옆구리(요부), en: Right lumbar (flank) region, quad: [RUQ, RLQ], lat: right,
+   organ: [상행결장, 우측 신장·요관], msk: [요추 횡돌기, 복벽 근육], skin: [오른쪽 옆구리 피부]}
+- {id: abd9_umbilical, scheme: abdomen_nine_region, ko: 배꼽 주변, en: Umbilical region, quad: [RUQ, LUQ, RLQ, LLQ], lat: midline,
+   organ: [소장(공장·회장), 십이지장 하부, 복부 대동맥·하대정맥, 장간막], msk: [복직근, 배꼽 탈장 부위], skin: [배꼽 주변 피부]}
+- {id: abd9_left_lumbar, scheme: abdomen_nine_region, ko: 좌측 옆구리(요부), en: Left lumbar (flank) region, quad: [LUQ, LLQ], lat: left,
+   organ: [하행결장, 좌측 신장·요관], msk: [요추 횡돌기, 복벽 근육], skin: [왼쪽 옆구리 피부]}
+- {id: abd9_right_iliac, scheme: abdomen_nine_region, ko: 우측 장골부(오른쪽 아랫배), en: Right iliac region, quad: [RLQ], lat: right,
+   organ: [충수, 맹장, 말단 회장, 우측 난소·난관(여성), 우측 요관 하부], msk: [장골, 장요근, 서혜인대 위쪽 복벽], skin: [오른쪽 아랫배 피부]}
+- {id: abd9_hypogastric, scheme: abdomen_nine_region, ko: 하복부(치골 위), en: Hypogastric (suprapubic) region, quad: [RLQ, LLQ], lat: midline,
+   organ: [방광, 자궁(여성), S상 결장 일부, 직장 상부, 전립선(남성, 하부 인접)], msk: [치골결합, 복직근 하부], skin: [치골 위 피부]}
+- {id: abd9_left_iliac, scheme: abdomen_nine_region, ko: 좌측 장골부(왼쪽 아랫배), en: Left iliac region, quad: [LLQ], lat: left,
+   organ: [S상 결장, 하행결장 하부, 좌측 난소·난관(여성), 좌측 요관 하부], msk: [장골, 장요근, 서혜인대 위쪽 복벽], skin: [왼쪽 아랫배 피부]}
+- {id: abd_diffuse, scheme: abdomen_special, ko: 복부 전체/위치 불분명, en: Diffuse abdomen, quad: [RUQ, LUQ, RLQ, LLQ], lat: bilateral,
+   organ: [복강 전체(복막)], msk: [복벽], skin: [복부 전체]}
+- {id: groin, scheme: abdomen_special, ko: 사타구니(서혜부), en: Groin / inguinal region, quad: [RLQ, LLQ], lat: either,
+   organ: [서혜관 내용물, 대퇴관, 림프절], msk: [서혜인대, 치골 결절, 고관절 전면], skin: [사타구니 피부]}
+- {id: perineum_saddle, scheme: pelvis, ko: 회음부(안장 부위), en: Perineum / saddle area, quad: [], lat: midline,
+   organ: [항문 관, 외생식기, 요도], msk: [골반저 근육], skin: [회음부·항문 주변 피부(S2-S4 영역)]}
+- {id: scrotum_testis, scheme: pelvis, ko: 음낭·고환, en: Scrotum / testis, quad: [], lat: either,
+   organ: [고환, 부고환, 정삭], msk: [], skin: [음낭 피부]}
+- {id: chest_retrosternal, scheme: thorax, ko: 가슴 중앙(흉골 뒤), en: Retrosternal / central chest, lat: midline,
+   organ: [심장, 흉부 대동맥, 식도, 기관·기관지 분지부, 종격동], msk: [흉골, 늑연골 접합부], skin: [흉골 위 피부]}
+- {id: chest_left, scheme: thorax, ko: 좌측 가슴(전면), en: Left anterior chest, lat: left,
+   organ: [심장 좌심실·심첨부, 좌폐, 심낭, 흉막], msk: [좌측 늑골·늑연골, 흉근], skin: [왼쪽 가슴 피부]}
+- {id: chest_right, scheme: thorax, ko: 우측 가슴(전면), en: Right anterior chest, lat: right,
+   organ: [우폐, 흉막, 간 상부(횡격막 아래), 심장 우측], msk: [우측 늑골·늑연골, 흉근], skin: [오른쪽 가슴 피부]}
+- {id: chest_lateral, scheme: thorax, ko: 옆가슴(갈비뼈 옆), en: Lateral chest wall / ribs, lat: either,
+   organ: [폐 외측, 흉막], msk: [늑골, 늑간근, 전거근], skin: [옆가슴 피부, 늑간 신경 분포]}
+- {id: chest_upper_back, scheme: thorax, ko: 등 윗부분(견갑 사이·흉추), en: Upper/mid back (interscapular, thoracic spine), lat: midline,
+   organ: [흉부 대동맥(하행), 식도(후방), 폐 후부], msk: [흉추, 견갑골, 능형근, 늑척추관절], skin: [등 윗부분 피부]}
+- {id: trunk_dermatomal, scheme: dermatome, ko: 몸통 한쪽의 띠 모양 피부 영역(피부분절), en: Unilateral trunk dermatomal band, lat: either,
+   organ: [], msk: [늑간 신경 경로], skin: [흉부·복부 피부분절(T1-L1)]}
+- {id: head_frontal, scheme: head, ko: 이마, en: Frontal head, lat: either, organ: [전두동], msk: [전두골], skin: [이마 피부]}
+- {id: head_temporal, scheme: head, ko: 관자놀이(측두부), en: Temporal head, lat: either, organ: [측두동맥(천측두동맥)], msk: [측두근, 측두골], skin: [관자놀이 피부]}
+- {id: head_vertex, scheme: head, ko: 정수리, en: Vertex, lat: midline, organ: [], msk: [두개골], skin: [정수리 피부]}
+- {id: head_occipital, scheme: head, ko: 뒤통수(후두부), en: Occipital head, lat: either, organ: [], msk: [후두골, 상부 경추 근육], skin: [뒤통수 피부(후두신경 분포)]}
+- {id: head_global, scheme: head, ko: 머리 전체/띠 두르듯, en: Diffuse / band-like head, lat: bilateral, organ: [], msk: [두개 주위 근육], skin: [머리 전체]}
+- {id: face_periorbital, scheme: face, ko: 눈 주위·눈 뒤, en: Periorbital / retro-orbital, lat: either, organ: [안구, 안와, 전방각], msk: [안와 뼈], skin: [눈 주위 피부]}
+- {id: face_maxillary, scheme: face, ko: 볼·광대(상악) 부위, en: Cheek / maxillary area, lat: either, organ: [상악동, 사골동, 치아(상악)], msk: [상악골, 관골], skin: [볼 피부(삼차신경 V2)]}
+- {id: face_jaw, scheme: face, ko: 턱·턱관절·귀 앞, en: Jaw / TMJ, lat: either, organ: [턱관절], msk: [하악골, 저작근(교근·측두근)], skin: [턱·귀 앞 피부(삼차신경 V3)]}
+- {id: ear, scheme: face, ko: 귀, en: Ear, lat: either, organ: [외이도, 중이, 고막], msk: [유양돌기], skin: [귓바퀴]}
+- {id: throat, scheme: neck, ko: 목구멍(인후), en: Throat / pharynx, lat: midline, organ: [인두, 편도, 후두], msk: [설골], skin: []}
+- {id: neck_anterior, scheme: neck, ko: 목 앞쪽, en: Anterior neck, lat: either, organ: [갑상선, 경동맥, 림프절], msk: [], skin: [목 앞 피부]}
+- {id: neck_posterior, scheme: neck, ko: 목 뒤·어깨 윗쪽(경추), en: Posterior neck (cervical spine), lat: either, organ: [척수(경수), 척추동맥], msk: [경추, 경추 주위 근육, 승모근 상부], skin: [목 뒤 피부]}
+- {id: back_lumbar, scheme: back, ko: 허리(요추부), en: Lumbar back, lat: either, organ: [신장(후방), 요추 신경근, 마미], msk: [요추, 추간판, 후관절, 요방형근, 척추기립근], skin: [허리 피부]}
+- {id: back_sacral_buttock, scheme: back, ko: 엉치·엉덩이(천장관절 부위), en: Sacral / buttock / SI region, lat: either, organ: [], msk: [천골, 천장관절, 둔근, 이상근], skin: [엉덩이 피부]}
+- {id: leg_posterior_radiating, scheme: limb, ko: 다리 뒤·바깥쪽으로 뻗치는 통증(좌골신경 경로), en: Posterior/lateral leg (sciatic / lumbosacral root distribution), lat: either, organ: [좌골신경], msk: [], skin: [L4-S1 피부분절 경로(경계는 확률적 힌트)]}
+- {id: shoulder, scheme: limb, ko: 어깨, en: Shoulder, lat: either, organ: [], msk: [견관절, 회전근개, 견봉, 쇄골, 견갑골], skin: [어깨 피부]}
+- {id: upper_arm, scheme: limb, ko: 위팔, en: Upper arm, lat: either, organ: [], msk: [상완골, 이두근, 삼두근], skin: [위팔 피부]}
+- {id: elbow, scheme: limb, ko: 팔꿈치, en: Elbow, lat: either, organ: [], msk: [주관절, 외측상과(신전근 건), 내측상과], skin: [팔꿈치 피부]}
+- {id: forearm, scheme: limb, ko: 아래팔, en: Forearm, lat: either, organ: [], msk: [요골, 척골, 전완 근육], skin: [아래팔 피부]}
+- {id: wrist_hand, scheme: limb, ko: 손목·손·손가락, en: Wrist / hand / fingers, lat: either, organ: [], msk: [수근관, 정중신경, 수근골, 중수지 관절], skin: [손바닥·손등·손가락 피부]}
+- {id: hip, scheme: limb, ko: 고관절·엉덩이 옆, en: Hip, lat: either, organ: [], msk: [고관절, 대전자, 장요근, 외전근], skin: [엉덩이 옆 피부]}
+- {id: thigh, scheme: limb, ko: 허벅지, en: Thigh, lat: either, organ: [대퇴 혈관], msk: [대퇴골, 대퇴사두근, 햄스트링], skin: [허벅지 피부]}
+- {id: knee, scheme: limb, ko: 무릎, en: Knee, lat: either, organ: [], msk: [슬관절, 반월상연골, 전·후십자인대, 측부인대, 슬개골], skin: [무릎 피부]}
+- {id: lower_leg_calf, scheme: limb, ko: 종아리·정강이, en: Lower leg / calf, lat: either, organ: [종아리 심부정맥(후경골·비골·장딴지 정맥)], msk: [경골, 비골, 비복근, 가자미근], skin: [종아리 피부]}
+- {id: ankle, scheme: limb, ko: 발목, en: Ankle, lat: either, organ: [], msk: [거퇴관절, 외측 인대, 아킬레스건, 거골], skin: [발목 피부]}
+- {id: foot_heel_plantar, scheme: limb, ko: 발뒤꿈치·발바닥, en: Heel / plantar foot, lat: either, organ: [], msk: [종골, 족저근막, 아킬레스건 부착부], skin: [발바닥 피부]}
+- {id: foot_forefoot_toes, scheme: limb, ko: 발등·앞발·발가락, en: Forefoot / toes, lat: either, organ: [], msk: [중족골, 제1중족지 관절, 발가락 관절], skin: [발등·발가락 피부]}
